@@ -72,7 +72,7 @@ export default function AboutPage() {
             <li className="flex items-start gap-2">
               <span className="h-2 w-2 rounded-full bg-rose-400 mt-1.5 shrink-0" />
               <div>
-                <strong className="text-white">National Holidays (Mandatory Pan-India):</strong>
+                <strong className="text-white">National Holidays:</strong>
                 <p className="text-xs text-neutral-400 mt-0.5">
                   Three national festivals are observed nationwide as dry days: Republic Day (26 January), Independence Day (15 August), and Mahatma Gandhi Jayanti (2 October).
                 </p>
@@ -99,9 +99,9 @@ export default function AboutPage() {
             <li className="flex items-start gap-2">
               <span className="h-2 w-2 rounded-full bg-purple-400 mt-1.5 shrink-0" />
               <div>
-                <strong className="text-white">State-Specific &amp; Statutory Prohibition:</strong>
+                <strong className="text-white">State-Specific &amp; Total Prohibition:</strong>
                 <p className="text-xs text-neutral-400 mt-0.5">
-                  States like Gujarat, Bihar, and Nagaland maintain total statutory alcohol prohibition (special restricted regimes apply in Mizoram and Lakshadweep — check local rules). States like Kerala mandate a dry day on the 1st of every month statewide.
+                  States like Gujarat, Bihar, and Nagaland maintain total alcohol prohibition (special restricted regimes apply in Mizoram and Lakshadweep — check local rules). Some states, such as Kerala, have traditionally closed liquor outlets on the 1st of each month.
                 </p>
               </div>
             </li>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 Sources We Use:
               </h3>
               <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-400">
-                <li><strong className="text-neutral-200">State Excise Notifications &amp; Orders:</strong> Circulars, annual dry-day lists, and statutory orders issued by state governments and union territory excise departments.</li>
+                <li><strong className="text-neutral-200">State Excise Notifications &amp; Orders:</strong> Circulars, annual dry-day lists, and orders issued by state governments and union territory excise departments.</li>
                 <li><strong className="text-neutral-200">Election Commission Statutory Orders:</strong> Notifications issued under Section 135C of the Representation of the People Act, 1951 by the Election Commission of India (ECI) and State Election Commissions, mandating liquor sale bans in polling areas 48 hours prior to poll close and on counting days.</li>
                 <li><strong className="text-neutral-200">News Reports &amp; Prior-Year Schedules:</strong> Major national and state news outlets or previous-year schedules when an order has not yet been published.</li>
               </ul>
@@ -164,7 +164,7 @@ export default function AboutPage() {
                 Status Labels:
               </h3>
               <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-400">
-                <li><strong className="text-rose-400">Official order:</strong> Backed by a linked state excise order, government circular, or standing statutory prohibition.</li>
+                <li><strong className="text-rose-400">Official order:</strong> Backed by a linked state excise order, government circular, or standing state prohibition.</li>
                 <li><strong className="text-rose-300">News report:</strong> Backed by a linked news report with publisher attribution.</li>
                 <li><strong className="text-amber-400">Expected, not yet announced:</strong> Listed from recurring rules or prior-year schedules while an official announcement is still pending.</li>
                 <li><strong className="text-emerald-400">Open / Not Dry:</strong> No dry day entry listed for the date; standard state excise hours apply.</li>

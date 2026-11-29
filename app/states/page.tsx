@@ -107,7 +107,7 @@ export default function StatesIndexPage() {
     '@type': 'CollectionPage',
     name: 'DryCheck India All States and Union Territories Directory',
     description:
-      'Official directory covering alcohol laws, retail shop timings, statutory dry days, legal drinking age, and excise notifications across all 36 Indian States and Union Territories.',
+      'Official directory covering alcohol laws, retail shop timings, scheduled dry days, legal drinking age, and excise notifications across all 36 Indian States and Union Territories.',
     url: `${SITE_URL}/states`,
     publisher: {
       '@type': 'Organization',
@@ -175,7 +175,7 @@ export default function StatesIndexPage() {
           {/* Quick Regulatory Highlights Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div className="rounded-xl border border-rose-900/40 bg-rose-950/20 p-3.5">
-              <span className="text-xs text-rose-300 font-medium block">Statutory Prohibition</span>
+              <span className="text-xs text-rose-300 font-medium block">Total Prohibition</span>
               <span className="text-xl sm:text-2xl font-bold text-rose-200 mt-1 block">
                 {prohibitionStates.length} States / UTs
               </span>
@@ -234,7 +234,7 @@ export default function StatesIndexPage() {
         <section className="mt-14 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 text-xs text-neutral-400 space-y-3 leading-relaxed">
           <div className="flex items-center gap-2 text-neutral-200 font-semibold text-sm">
             <Scale className="h-4 w-4 text-amber-400" />
-            <span>Constitutional Mandate &bull; Seventh Schedule (Entry 8, State List)</span>
+            <span>Constitutional Authority &bull; Seventh Schedule (Entry 8, State List)</span>
           </div>
           <p>
             Under Article 246 and the Seventh Schedule of the Indian Constitution, state legislatures possess exclusive power
@@ -244,7 +244,7 @@ export default function StatesIndexPage() {
             are declared autonomously via respective state excise gazettes.
           </p>
           <p>
-            Always verify real-time notifications with local District Magistrates, Collectors, and State Excise Commissionerates
+            Verify real-time notifications with local District Magistrates, Collectors, and State Excise Commissionerates
             before planning interstate transit or retail purchases.
           </p>
         </section>

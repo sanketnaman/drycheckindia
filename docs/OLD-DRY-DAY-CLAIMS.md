@@ -61,6 +61,9 @@ States archived: **36** | Total saved claims: **47**
 - **statutorySummary (1st-of-month claim)**: Kerala manages alcohol distribution through the state-owned Kerala State Beverages Corporation (KSBC / BEVCO) and Consumerfed. Private retail liquor shops are prohibited. Standard retail outlets operate between 10:00 AM and 9:00 PM. Uniquely, the 1st of every calendar month is a mandatory statutory dry day ("Pay Day Rule") across the entire state. The legal drinking age in Kerala is 23 years under the Abkari Act.
 - **FAQ (Why is the 1st of every month a dry day in Kerala?)**: Known as the "Pay Day Rule", Kerala enforces a statutory dry day on the first calendar day of every month across the state to protect household wages and prevent immediate alcohol spending on salary days.
 - **FAQ (Are traditional Toddy Shops open on dry days in Kerala?)**: No. Licensed Toddy Shops (TS) that tap and sell fresh coconut and palm toddy must remain completely shut on all official dry days, including the 1st of every month.
+- **lib/state-matrix-data.ts (specialNotice)**: The 1st of every calendar month is a mandatory statewide dry day under Foreign Liquor Rule 7A.
+- **app/about/page.tsx**: States like Kerala mandate a dry day on the 1st of every month statewide.
+- **lib/state-excise-profiles.ts (FAQ question softened)**: Why is the 1st of every month a dry day in Kerala?
 
 ### ladakh
 - **standingDryDaysSummary**: Mandatory dry days in Ladakh include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Buddha Purnima, and Ladakh UT Foundation Day (31 Oct). Election dates observe 48-hour bans.

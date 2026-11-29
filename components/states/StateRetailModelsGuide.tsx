@@ -65,7 +65,7 @@ export default function StateRetailModelsGuide() {
         <p className="text-xs sm:text-sm text-neutral-400 mt-1 max-w-3xl leading-relaxed">
           How alcohol is bought and sold across Indian states depends on three distinct regulatory frameworks:
           complete State Corporation monopolies (e.g. TASMAC, BEVCO), open licensed private auctions (e.g. UP, Haryana),
-          or total statutory prohibition (e.g. Bihar, Gujarat).
+          or total prohibition (e.g. Bihar, Gujarat).
         </p>
         <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2 mt-3">
           General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.

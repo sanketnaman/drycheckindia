@@ -682,7 +682,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "districtAndCityNuances": "Pilgrimage zones surrounding Sabarimala (Pathanamthitta district) and Guruvayur observe local alcohol-free restrictions during temple festivals. Kochi and Thiruvananthapuram feature high-end star hotel lounges.",
     "bespokeFaqs": [
       {
-        "question": "Why is the 1st of every month a dry day in Kerala?",
+        "question": "Is the 1st of every month a dry day in Kerala?",
         "answer": "Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar above for listed dates."
       },
       {

@@ -8,5 +8,5 @@
 export const EDITOR_NAME = "Naman Sinha";
 export const EDITOR_ROLE = "Editor & Lead Researcher";
 export const EDITOR_BIO =
-  "Lead editor and researcher tracking alcohol excise laws, state gazette notifications, and statutory holiday orders across India. Compiles independent regulatory updates for citizens and travelers without promoting or facilitating alcohol consumption.";
+  "Lead editor and researcher tracking alcohol excise laws, state excise notifications, and holiday orders across India. Compiles independent regulatory updates for citizens and travelers without promoting or facilitating alcohol consumption.";
 export const CONTACT_EMAIL = "support@drycheck.in";

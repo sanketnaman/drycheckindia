@@ -1,7 +1,7 @@
 /**
  * Authoritative All-India State & UT Regulatory Comparison Dataset.
  *
- * Provides structured statutory drinking age, retail operating hours,
+ * Provides structured legal drinking age, retail operating hours,
  * legal personal possession limits, and retail distribution models
  * for all 36 States and Union Territories of India.
  */
@@ -74,7 +74,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     drinkingAgeNote: 'Total Prohibition enacted April 2016',
     retailHours: 'Closed (100% Total Prohibition)',
     possessionLimit: '0 Litres (Non-bailable criminal offence)',
-    retailModel: 'Total Statutory Prohibition',
+    retailModel: 'Total Prohibition',
     primaryAgency: 'Prohibition, Excise & Registration Dept',
     specialNotice: 'Carrying liquor across borders into Bihar leads to vehicle confiscation and arrest under Bihar Prohibition and Excise Act, 2016.',
   },
@@ -118,7 +118,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     region: 'North',
     status: 'Open',
     legalDrinkingAge: 25,
-    drinkingAgeNote: 'Statutory age 25 under Delhi Excise Act, 2009',
+    drinkingAgeNote: 'Legal drinking age 25 under Delhi Excise Act, 2009',
     retailHours: '10:00 AM – 10:00 PM',
     possessionLimit: '9 Litres IMFL / Wine, 18 Litres Beer',
     retailModel: '100% Government Undertakings (DTTDC, DSIIDC, DCCWS, DSCSC)',
@@ -147,7 +147,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     drinkingAgeNote: 'Total Prohibition enacted May 1960',
     retailHours: 'Closed (Special e-Permits for tourists & GIFT City only)',
     possessionLimit: '0 Litres (Permit required for authorized visitors)',
-    retailModel: 'Statutory Prohibition with Tourism / Health Permits',
+    retailModel: 'Prohibition with Tourism / Health Permits',
     primaryAgency: 'Directorate of Prohibition and Excise, Gujarat',
     specialNotice: 'Domestic and international tourists can apply for a 30-day digital liquor permit to purchase regulated quotas from designated luxury hotel shops. GIFT City permits authorized employees to consume on premises.',
   },
@@ -218,12 +218,12 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     region: 'South',
     status: 'Open',
     legalDrinkingAge: 23,
-    drinkingAgeNote: 'Statutory age raised from 21 to 23 in 2017',
+    drinkingAgeNote: 'Legal drinking age raised from 21 to 23 in 2017',
     retailHours: '10:00 AM – 9:00 PM',
     possessionLimit: '3 Litres IMFL, 7.8 Litres Beer',
     retailModel: '100% State Corporation Monopoly (BEVCO & Consumerfed)',
     primaryAgency: 'Kerala State Beverages Corporation (BEVCO)',
-    specialNotice: 'The 1st of every calendar month is a mandatory statewide dry day under Foreign Liquor Rule 7A.',
+    specialNotice: 'Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar for listed dates.',
   },
   {
     slug: 'ladakh',
@@ -306,7 +306,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     drinkingAgeNote: 'Prohibition re-enacted under MLPC Act, 2019',
     retailHours: 'Closed (Total Prohibition)',
     possessionLimit: '0 Litres (Prohibited)',
-    retailModel: 'Statutory Total Prohibition',
+    retailModel: 'Total Prohibition',
     primaryAgency: 'Excise & Narcotics Department, Mizoram',
     specialNotice: 'Total prohibition was re-imposed in 2019 under the Mizoram Liquor (Prohibition) Act, replacing the earlier regulated permit system.',
   },
@@ -319,7 +319,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     drinkingAgeNote: 'Total Prohibition under NLTP Act, 1989',
     retailHours: 'Closed (100% Total Prohibition)',
     possessionLimit: '0 Litres (Non-bailable criminal offense)',
-    retailModel: 'Total Statutory Prohibition',
+    retailModel: 'Total Prohibition',
     primaryAgency: 'Nagaland Excise & Police Department',
     specialNotice: 'Nagaland Liquor Total Prohibition (NLTP) Act 1989 bans manufacture, sale, possession, and transit across the state.',
   },
@@ -466,7 +466,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'How much alcohol can I legally carry from one state to another in India by road?',
     answer:
-      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By statutory default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), Delhi Excise Rule 20 allows an individual to bring at most one sealed 750ml bottle from Haryana or Uttar Pradesh for personal consumption. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
+      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), Delhi Excise Rule 20 allows an individual to bring at most one sealed 750ml bottle from Haryana or Uttar Pradesh for personal consumption. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
   },
   {
     question: 'Can we take alcohol from Goa to Karnataka or Maharashtra?',
@@ -506,7 +506,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'Which Indian states and union territories are completely dry (Total Prohibition)?',
     answer:
-      'Currently, five Indian jurisdictions enforce complete statutory prohibition: \n1. Bihar: Enacted total prohibition in April 2016 under the Bihar Prohibition and Excise Act. \n2. Gujarat: Total prohibition since state inception in 1960 under the Bombay Prohibition (Gujarat Amendment) Act (exemptions exist only via digital tourist permits in star hotels and designated GIFT City zones). \n3. Nagaland: Enacted in 1989 under the Nagaland Liquor Total Prohibition (NLTP) Act. \n4. Mizoram: Re-enacted total prohibition under the Mizoram Liquor (Prohibition) Act, 2019. \n5. Lakshadweep: 100% dry across all inhabited islands (only the resort at uninhabited Bangaram Island serves alcohol exclusively to international and domestic tourists).',
+      'Currently, five Indian jurisdictions enforce total prohibition: \n1. Bihar: Enacted total prohibition in April 2016 under the Bihar Prohibition and Excise Act. \n2. Gujarat: Total prohibition since state inception in 1960 under the Bombay Prohibition (Gujarat Amendment) Act (exemptions exist only via digital tourist permits in star hotels and designated GIFT City zones). \n3. Nagaland: Enacted in 1989 under the Nagaland Liquor Total Prohibition (NLTP) Act. \n4. Mizoram: Re-enacted total prohibition under the Mizoram Liquor (Prohibition) Act, 2019. \n5. Lakshadweep: 100% dry across all inhabited islands (only the resort at uninhabited Bangaram Island serves alcohol exclusively to international and domestic tourists).',
   },
 ];
 
