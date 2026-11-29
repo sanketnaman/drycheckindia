@@ -23,7 +23,7 @@ const nextConfig = {
         has: [
           {
             type: 'host',
-            value: '(.*)\\.workers\\.dev',
+            value: 'drycheckindia\\.nick-sanket2007\\.workers\\.dev',
           },
         ],
         destination: 'https://drycheck.in/:path*',
