@@ -14,7 +14,6 @@ interface GroupedDryDay {
 interface UpcomingDryDaysProps {
   groups: GroupedDryDay[];
   datasetEmpty?: boolean;
-  dataUnavailable?: boolean;
 }
 
 export default function UpcomingDryDays({

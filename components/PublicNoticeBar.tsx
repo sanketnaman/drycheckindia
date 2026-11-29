@@ -13,10 +13,8 @@ const NOTICE_SEVERITY_META: Record<NoticeSeverity, { label: string; badge: strin
 };
 
 /**
- * Published public notices (from public_notices, fetched server-side).
+ * Published public notices (from `data/notices.ts`).
  *
- * - Never renders on admin routes (pathname check runs during SSR too, so
- *   there is no flash of notice on /admin/*).
  * - State-scoped notices only appear on their /india/<slug> page; global
  *   notices (state = null) appear everywhere else.
  */
@@ -24,7 +22,6 @@ export default function PublicNoticeBar({ notices }: { notices: PublicNotice[] }
   const pathname = usePathname();
 
   if (notices.length === 0) return null;
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) return null;
 
   const stateSlug = pathname.startsWith('/india/')
     ? pathname.slice('/india/'.length).replace(/\/+$/, '')

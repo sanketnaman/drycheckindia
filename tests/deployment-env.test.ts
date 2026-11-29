@@ -2,20 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 
-import { SUPABASE_ENV_VARS } from '@/lib/supabase/config';
-
-/**
- * Guards for how this app gets its environment on Cloudflare Workers Builds.
- *
- * `next build` statically inlines `process.env.NEXT_PUBLIC_*` into the
- * middleware, server and browser bundles. Workers Builds checks out a clean
- * tree, so the gitignored `.env*` files are never present there — the values
- * MUST be supplied as Workers Builds "Build variables and secrets" or the
- * deployed Worker permanently contains empty/placeholder configuration.
- * Setting them only as runtime Variables/Secrets cannot fix that, because the
- * deployed bundles never read those names back from `process.env`.
- */
-
 const ROOT = path.resolve(__dirname, '..');
 
 function read(relativePath: string): string {
@@ -29,7 +15,7 @@ function stripComments(source: string): string {
 /** Application source files (tests and fixtures excluded) as absolute paths. */
 function appSourceFiles(): string[] {
   const files: string[] = [];
-  for (const target of ['middleware.ts', 'next.config.mjs', 'open-next.config.ts']) {
+  for (const target of ['next.config.mjs', 'open-next.config.ts']) {
     files.push(path.join(ROOT, target));
   }
   for (const dir of ['app', 'lib', 'components', 'hooks']) {
@@ -42,44 +28,34 @@ function appSourceFiles(): string[] {
 }
 
 describe('Cloudflare deployment environment contract', () => {
-  test('local .env files stay gitignored so only dashboard Build variables reach Workers Builds', () => {
+  test('local .env files stay gitignored', () => {
     const gitignore = read('.gitignore');
     expect(gitignore).toMatch(/^\.env\*$/m);
     expect(gitignore).toMatch(/^!\.env\.example$/m);
   });
 
-  test('.env.example documents the exact variable names the application reads', () => {
+  test('.env.example documents active public environment variables without Supabase keys', () => {
     const example = read('.env.example');
-    expect(example).toContain(SUPABASE_ENV_VARS.url);
-    expect(example).toContain(SUPABASE_ENV_VARS.key);
+    expect(example).toContain('NEXT_PUBLIC_SITE_URL');
+    expect(example).toContain('NEXT_PUBLIC_ADS_ENABLED');
+    expect(example).toContain('NEXT_PUBLIC_GA_MEASUREMENT_ID');
+    expect(example).not.toContain('SUPABASE');
   });
 
-  test('Supabase variables are read only via static member expressions so Next.js inlines them at build', () => {
-    // A dynamic `process.env[name]` lookup would silently resolve to
-    // `undefined` in browser bundles and defeat build-time inlining, which is
-    // exactly the failure mode that surfaces as
-    // "Supabase is not configured for this deployment." in production.
+  test('environment variables are read only via static member expressions so Next.js inlines them at build', () => {
     for (const file of appSourceFiles()) {
       const code = stripComments(fs.readFileSync(file, 'utf8'));
       expect(code, file).not.toMatch(/process\.env\s*\[/);
       expect(code, file).not.toMatch(/process\.env\s*\(\s*/);
     }
-
-    const config = stripComments(read('lib/supabase/config.ts'));
-    expect(config).toContain('process.env.NEXT_PUBLIC_SUPABASE_URL');
-    expect(config).toContain('process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
   });
 
-  test('SUPABASE_SERVICE_ROLE_KEY is never referenced by application code or the Wrangler config', () => {
-    // The admin backend authenticates with the browser-safe publishable key
-    // and RLS; no runtime secret is required today. If server code ever needs
-    // the service-role key it must be added as a Worker runtime Secret (never
-    // NEXT_PUBLIC_, never a plain dashboard variable, never wrangler vars).
+  test('no Supabase or service-role key references remain in application code or Wrangler config', () => {
     for (const file of appSourceFiles()) {
       const code = stripComments(fs.readFileSync(file, 'utf8'));
-      expect(code, file).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+      expect(code, file).not.toContain('SUPABASE_');
     }
-    expect(read('wrangler.jsonc')).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+    expect(read('wrangler.jsonc')).not.toContain('SUPABASE_');
   });
 
   test('workers.dev default domains are noindexed via next.config.mjs and public/_headers to prevent duplicate content', () => {

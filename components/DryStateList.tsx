@@ -21,7 +21,6 @@ interface DryStateListProps {
   emptyMessage?: string;
   isTomorrow?: boolean;
   datasetEmpty?: boolean;
-  dataUnavailable?: boolean;
 }
 
 export default function DryStateList({

@@ -11,7 +11,7 @@ interface HeroAnswerProps {
   /** Primary answer copy — a short word ("Always") or a full sentence. */
   answer: string;
   englishAnswer?: string;
-  statusType: 'dry' | 'not_dry' | 'maybe' | 'unavailable';
+  statusType: 'dry' | 'not_dry' | 'maybe';
   secondaryLine: string;
   todayDateIST: string;
   tomorrowDateIST: string;
@@ -63,14 +63,6 @@ export default function HeroAnswer({
       bgGlow: 'bg-amber-500/10 shadow-[0_0_24px_rgba(245,158,11,0.15)]',
       badgeBg: 'bg-amber-950/80 border-amber-700/60 text-amber-300',
       subtext: 'Expected, not yet announced',
-      icon: HelpCircle,
-    },
-    unavailable: {
-      color: 'text-neutral-300',
-      border: 'border-neutral-600/40',
-      bgGlow: 'bg-neutral-800/30',
-      badgeBg: 'bg-neutral-900/80 border-neutral-700/60 text-neutral-300',
-      subtext: 'Status retrieve nahi ho pa raha',
       icon: HelpCircle,
     },
   }[statusType];

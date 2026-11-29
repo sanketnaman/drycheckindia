@@ -309,7 +309,7 @@ export default async function StatePage({ params }: Props) {
         <HeroAnswer
           headline={`Is today a dry day in ${state.name}${STATE_H1_ALIASES[state.slug] || ''}?`}
           answer={heroAnswer}
-          statusType={todayStatus}
+          statusType={todayStatus === 'unavailable' ? 'not_dry' : todayStatus}
           secondaryLine={secondaryLine}
           todayDateIST={todayIST}
           tomorrowDateIST={tomorrowIST}

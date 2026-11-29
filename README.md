@@ -27,10 +27,11 @@ A fast, mobile-first Next.js application that tells visitors whether today (and 
 
 ## 📊 Data Sources & Architecture
 
-DryCheck India reads all dry-day dates, statuses, and regimes for public pages from static TypeScript data files in the repository:
+DryCheck India has no database and no admin panel. All dry-day dates, statuses, and regimes live in static TypeScript data files in the repository:
 
 ### 1. Static State Data (`data/states/*.ts` via `data/index.ts`)
 - **Per-State Dry-Day Records:** Each state/UT has its own module in `data/states/<slug>.ts`, typed against `StateData` (`data/types.ts`) and validated with `npm run data:check`.
+- **Adding or Updating Entries:** Follow [`docs/DATA-ENTRY.md`](docs/DATA-ENTRY.md) to convert entries into `data/states/<slug>.ts` and run `npm run data:check`.
 - **Public Read Layer (`lib/public-drydays.ts`):** Builds the public dataset synchronously from `data/index.ts` and reads active notices from `data/notices.ts`.
 
 ### 2. Bundled Metadata
@@ -44,12 +45,8 @@ DryCheck India reads all dry-day dates, statuses, and regimes for public pages f
 | Variable | Description | Scope |
 | :--- | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical production site URL (`https://drycheck.in`) | Public / Client |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (`https://<project-ref>.supabase.co`) | Public / Client |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable/anon key | Public / Client |
 | `NEXT_PUBLIC_ADS_ENABLED` | Optional flag (`"true"` / `"false"`) to toggle ad slot placeholders | Public / Client |
-
-> **Note on Admin Authentication:**  
-> Admin routes (`/admin/*`) require `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In addition, authorized admin accounts must have an entry in the Supabase `admin_users` table with their `user_id`. Unauthenticated users are redirected to `/admin/login`, and non-admin authenticated users receive a forbidden response.
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional GA4 Measurement ID (e.g. `G-XXXXXXXXXX`) | Public / Client |
 
 ---
 
@@ -75,7 +72,7 @@ DryCheck India reads all dry-day dates, statuses, and regimes for public pages f
    ```bash
    cp .env.example .env.local
    ```
-   Configure `NEXT_PUBLIC_SITE_URL="https://drycheck.in"`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+   Configure `NEXT_PUBLIC_SITE_URL="https://drycheck.in"` (and optionally `NEXT_PUBLIC_ADS_ENABLED` / `NEXT_PUBLIC_GA_MEASUREMENT_ID`).
 
 4. Start development server:
    ```bash

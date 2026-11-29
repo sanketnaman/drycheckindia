@@ -30,8 +30,7 @@ YYYY-MM-DD | occasion | statewide or partial: Area1, Area2 | official/news/expec
 When converting entries into `data/states/<state-slug>.ts`:
 
 1. Add or update the entry in the corresponding `data/states/<state-slug>.ts` file and update `lastVerified` to the current IST date (`YYYY-MM-DD`).
-2. Remove the `// AUTO-GENERATED from Supabase backup. Remove this line once you edit by hand.` header line from that file so `npm run data:generate` will not overwrite your manual edits.
-3. Run the validator to confirm schema, source/note rules, and uniqueness:
+2. Run the validator to confirm schema, source/note rules, and uniqueness:
 
 ```bash
 npm run data:check

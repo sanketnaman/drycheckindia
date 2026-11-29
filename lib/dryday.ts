@@ -328,7 +328,6 @@ export function getStatusHeadline(
     if (status === 'dry') return regional.dry;
     if (status === 'not_dry') return regional.not_dry;
     if (status === 'maybe') return 'Likely dry day (not yet announced)';
-    if (status === 'unavailable') return 'Status check nahi ho pa raha hai.';
   }
 
   switch (status) {
@@ -339,7 +338,7 @@ export function getStatusHeadline(
     case 'maybe':
       return 'Likely dry day (not yet announced)';
     case 'unavailable':
-      return 'Status check nahi ho pa raha hai.';
+      return "Choose your state to check today's status";
     default:
       return 'Nahi, theka band nahi hai.';
   }
@@ -360,14 +359,9 @@ export function getStatusEnglish(
     case 'maybe':
       return 'Likely dry day (not yet announced)';
     case 'unavailable':
-      return 'Status currently unavailable';
+      return "Choose your state to check today's status";
   }
 }
-
-export const DATA_UNAVAILABLE_SECONDARY =
-  'Dry day status is temporarily unavailable. Please check again shortly.';
-export const DATA_UNAVAILABLE_LIST_MESSAGE =
-  'Dry day schedule is temporarily unavailable.';
 
 /** Human-readable source label for a DryDay status. */
 export function getEntryStatusLabel(status: DryDayStatus): string {
@@ -399,8 +393,8 @@ export function getNationwideStatus(
   dateIST: string,
   entries?: DryDayEntry[]
 ): {
-  status: PublicStatus;
-  label: 'Yes' | 'No' | 'Maybe' | 'Status not verified';
+  status: 'dry' | 'not_dry' | 'maybe';
+  label: 'Yes' | 'No' | 'Maybe';
   dryCount: number;
   maybeCount: number;
   totalStates: number;
@@ -646,8 +640,6 @@ export function getDeterministicSecondaryLine(
     } else {
       return "(Likely dry today — confirm locally)";
     }
-  } else if (todayStatus === 'unavailable') {
-    return "(Status temporarily unavailable)";
   } else {
     if (tomorrowStatus === 'dry') {
       return BUT_TOMORROW_IS_VARIANTS[hash % BUT_TOMORROW_IS_VARIANTS.length];

@@ -5,7 +5,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  transpilePackages: ['motion'],
   async redirects() {
     return [
       {

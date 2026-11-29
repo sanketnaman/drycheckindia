@@ -75,7 +75,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${SITE_URL}/dry-days/${rawSlug}`;
   const fullTitle = `${title} | DryCheck India`;
   const today = todayIST();
-  const isPastDate = dateIST < today;
+  const hasNonProhibitionDryState = getStatesDryOn(dateIST).some(
+    ({ state }) => state.regime !== 'prohibition'
+  );
+  const shouldIndex = dateIST >= today && hasNonProhibitionDryState;
 
   return {
     title,
@@ -83,13 +86,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: isPastDate
+    robots: shouldIndex
       ? {
-          index: false,
+          index: true,
           follow: true,
         }
       : {
-          index: true,
+          index: false,
           follow: true,
         },
     openGraph: {

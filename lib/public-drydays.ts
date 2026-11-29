@@ -6,11 +6,7 @@ import { getAllStates, todayIST } from '@/data/index';
 import { notices, type NoticeSeverity } from '@/data/notices';
 import type { DryDayEntry } from '@/lib/dryday';
 
-export type PublicDatasetErrorReason = 'browser' | 'unconfigured' | 'fetch_failed';
-
-export type PublicDataset =
-  | { ok: true; entries: DryDayEntry[] }
-  | { ok: false; entries: DryDayEntry[]; reason: PublicDatasetErrorReason };
+export type PublicDataset = { ok: true; entries: DryDayEntry[] };
 
 export interface PublicNotice {
   id: string;

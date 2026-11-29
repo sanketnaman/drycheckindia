@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { getStateBySlug, getStatus, getTodayIST, type DryDayEntry } from '@/lib/dryday';
 import { MapPin } from 'lucide-react';
 
@@ -18,11 +19,8 @@ const REGION_MAP: Record<string, string> = {
 
 export default function LocationBanner({
   entries,
-  dataUnavailable = false,
 }: {
   entries: DryDayEntry[];
-  /** True when the public dataset fetch failed — the status is unknown. */
-  dataUnavailable?: boolean;
 }) {
   const [stateSlug, setStateSlug] = useState<string | null>(null);
 
@@ -30,7 +28,6 @@ export default function LocationBanner({
   useEffect(() => {
     const r = (window as unknown as { __REGION_CODE?: string }).__REGION_CODE;
     if (r && REGION_MAP[r]) {
-      // Sync from external system (window region header) once after mount
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStateSlug(REGION_MAP[r]);
     }
@@ -40,20 +37,33 @@ export default function LocationBanner({
 
   const state = getStateBySlug(stateSlug);
   const todayIST = getTodayIST();
-  const status = dataUnavailable
-    ? 'unavailable'
-    : state
-    ? getStatus(state.slug, todayIST, entries)
-    : 'maybe';
+  const status = state ? getStatus(state.slug, todayIST, entries) : 'unavailable';
 
-  const label = state?.prohibition === true
+  if (!state || status === 'unavailable') {
+    return (
+      <div className="w-full mb-2 rounded-xl border border-amber-500/30 bg-amber-500/5 px-3 py-2.5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-h-[44px]">
+          <MapPin className="h-4 w-4 text-amber-400 shrink-0" />
+          <span className="text-xs sm:text-sm text-neutral-200">
+            Choose your state to check today&apos;s status
+          </span>
+        </div>
+        <Link
+          href="/states"
+          className="text-xs font-semibold text-amber-400 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 rounded-lg px-2.5 py-1.5 transition-colors min-h-[36px] inline-flex items-center shrink-0"
+        >
+          Browse States
+        </Link>
+      </div>
+    );
+  }
+
+  const label = state.prohibition === true
     ? 'Year-round prohibition'
     : status === 'dry'
     ? 'Haan — aaj theka band'
     : status === 'maybe'
     ? 'Likely dry (not yet announced)'
-    : status === 'unavailable'
-    ? 'Status unavailable'
     : 'Nahi — theka khula';
 
   return (
@@ -61,15 +71,14 @@ export default function LocationBanner({
       <div className="flex items-center gap-2 min-h-[44px]">
         <MapPin className="h-4 w-4 text-amber-400 shrink-0" />
         <span className="text-xs sm:text-sm text-neutral-200">
-          Aap <strong className="text-amber-400">{state?.name || 'is region'}</strong> mein ho? Aaj ka status yahin hai.
+          Aap <strong className="text-amber-400">{state.name}</strong> mein ho? Aaj ka status yahin hai.
         </span>
       </div>
       <div className="flex items-center gap-2 shrink-0">
         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border min-h-[28px] inline-flex items-center ${
-          state?.prohibition === true ? 'bg-rose-950/80 text-rose-300 border-rose-800/60' :
+          state.prohibition === true ? 'bg-rose-950/80 text-rose-300 border-rose-800/60' :
           status === 'dry' ? 'bg-rose-950/80 text-rose-300 border-rose-800/60' :
           status === 'maybe' ? 'bg-amber-950/80 text-amber-300 border-amber-800/60' :
-          status === 'unavailable' ? 'bg-neutral-800/80 text-neutral-300 border-neutral-600/60' :
           'bg-emerald-950/80 text-emerald-300 border-emerald-800/60'
         }`}>
           {label}
