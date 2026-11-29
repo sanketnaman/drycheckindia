@@ -16,6 +16,7 @@ import {
   getStatusHeadline,
   getStatusEnglish,
   formatDateDisplay,
+  dateToSlug,
   SITE_URL,
   type PublicStatus,
 } from '@/lib/dryday';
@@ -123,6 +124,7 @@ export default async function HomePage() {
         <DryStateList
           title="Dry Today In:"
           dateDisplay={formattedToday}
+          dateSlug={dateToSlug(todayIST)}
           items={dryStatesToday}
           datasetEmpty={datasetEmpty}
           emptyMessage={listEmptyMessage}
@@ -131,6 +133,7 @@ export default async function HomePage() {
         <DryStateList
           title="Dry Tomorrow In:"
           dateDisplay={formattedTomorrow}
+          dateSlug={dateToSlug(tomorrowIST)}
           items={dryStatesTomorrow}
           datasetEmpty={datasetEmpty}
           emptyMessage={listEmptyMessage}

@@ -139,12 +139,21 @@ export default async function DatePage({ params }: Props) {
   const isAllIndia =
     nonProhibitionCount > 0 && eventDryDays.length === nonProhibitionCount;
 
-  const hasConfirmedOrReported = eventDryDays.some(
+  const confirmedOrReportedDays = eventDryDays.filter(
     ({ entry }) => entry.status === 'confirmed' || entry.status === 'reported'
   );
+  const expectedDays = eventDryDays.filter(
+    ({ entry }) => entry.status !== 'confirmed' && entry.status !== 'reported'
+  );
+  const hasConfirmedOrReported = confirmedOrReportedDays.length > 0;
   const onlyExpected =
-    eventDryDays.length > 0 &&
-    eventDryDays.every(({ entry }) => entry.status === 'expected');
+    eventDryDays.length > 0 && expectedDays.length === eventDryDays.length;
+
+  const formatCappedNames = (list: typeof eventDryDays) => {
+    const names = list.map((item) => item.state.name);
+    if (names.length <= 8) return names.join(', ');
+    return `${names.slice(0, 8).join(', ')} +${names.length - 8} more`;
+  };
 
   const primaryReason =
     eventDryDays[0]?.entry.occasion ||
@@ -207,13 +216,15 @@ export default async function DatePage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      {
+        {
         '@type': 'Question',
         name: `Is ${formattedDate} a dry day in India?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: isAllIndia
-            ? `${formattedDate} is listed across all open states in observance of ${primaryReason}.`
+          text: onlyExpected
+            ? `${formattedDate} is expected in ${eventDryDays.length} state(s) (not yet announced) for ${primaryReason}. Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) are always dry.`
+            : isAllIndia
+            ? `${formattedDate} is listed across all open states for ${primaryReason}.`
             : eventDryDays.length > 0
             ? `${formattedDate} has dry day listings in ${eventDryDays.length} state(s): ${eventDryDays.map((s) => s.state.name).join(', ')} (${primaryReason}). Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) are always dry.`
             : `No dry days are listed on ${formattedDate} for open states. Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) remain dry year-round.`,
@@ -304,12 +315,12 @@ export default async function DatePage({ params }: Props) {
           )}
 
           <p className="mt-2 text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
-            {isAllIndia
-              ? `Pan-India dry day listed in observance of ${primaryReason}.`
-              : eventDryDays.length > 0
-              ? `${eventDryDays.length} Indian ${
-                  eventDryDays.length === 1 ? 'state/UT has' : 'states/UTs have'
-                } a dry day listing on this date (${primaryReason}).`
+            {onlyExpected
+              ? `Expected in ${expectedDays.length} ${expectedDays.length === 1 ? 'state' : 'states'} (not yet announced) (${primaryReason}).`
+              : isAllIndia
+              ? `Dry day in all ${confirmedOrReportedDays.length} open/partial states for ${primaryReason}.`
+              : hasConfirmedOrReported
+              ? `Dry day in ${confirmedOrReportedDays.length} ${confirmedOrReportedDays.length === 1 ? 'state' : 'states'} (${primaryReason}).`
               : 'No date-specific dry days scheduled for open states on this date. Statutory prohibition states remain dry year-round.'}
           </p>
         </div>
@@ -318,13 +329,23 @@ export default async function DatePage({ params }: Props) {
           <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
             Nationwide Impact
           </div>
-          <div className="mt-1.5 text-3xl sm:text-4xl font-black text-rose-400">
-            {isAllIndia
-              ? 'All India Dry Day'
-              : `${eventDryDays.length} ${eventDryDays.length === 1 ? 'State' : 'States'} Listed`}
+          <div
+            className={`mt-1.5 text-3xl sm:text-4xl font-black ${
+              onlyExpected ? 'text-amber-400' : 'text-rose-400'
+            }`}
+          >
+            {onlyExpected
+              ? `Expected in ${expectedDays.length} ${expectedDays.length === 1 ? 'State' : 'States'} (not yet announced)`
+              : isAllIndia
+              ? `Dry day in ${confirmedOrReportedDays.length} States`
+              : hasConfirmedOrReported
+              ? `Dry day in ${confirmedOrReportedDays.length} ${confirmedOrReportedDays.length === 1 ? 'State' : 'States'}`
+              : '0 States Listed'}
           </div>
           <p className="mt-1 text-xs text-neutral-300">
-            {eventDryDays.length > 0
+            {onlyExpected
+              ? `Expected, not yet announced • ${primaryReason}`
+              : eventDryDays.length > 0
               ? `${primaryReason} • State and regional dry day schedule`
               : 'No event-based dry days listed for this date'}
           </p>
@@ -333,16 +354,32 @@ export default async function DatePage({ params }: Props) {
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
             <h2 className="text-sm sm:text-base font-bold text-white">
-              States &amp; UTs Observing Dry Day on {formattedDate}
+              {onlyExpected
+                ? `Expected in ${expectedDays.length} ${expectedDays.length === 1 ? 'state' : 'states'} (not yet announced)`
+                : hasConfirmedOrReported
+                ? `Dry day in ${confirmedOrReportedDays.length} ${confirmedOrReportedDays.length === 1 ? 'state' : 'states'}`
+                : `States & UTs Status on ${formattedDate}`}
             </h2>
             <span className="text-xs font-mono text-neutral-400">
               {eventDryDays.length} {eventDryDays.length === 1 ? 'Region' : 'Regions'}
             </span>
           </div>
 
+          {onlyExpected && (
+            <p className="mt-3 text-xs text-neutral-300 leading-relaxed">
+              Expected in {expectedDays.length} {expectedDays.length === 1 ? 'state' : 'states'} (not yet announced): {formatCappedNames(expectedDays)}
+            </p>
+          )}
+
+          {hasConfirmedOrReported && (
+            <p className="mt-3 text-xs text-neutral-300 leading-relaxed">
+              Dry day in {confirmedOrReportedDays.length} {confirmedOrReportedDays.length === 1 ? 'state' : 'states'}: {formatCappedNames(confirmedOrReportedDays)}
+            </p>
+          )}
+
           {eventDryDays.length > 0 ? (
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {eventDryDays.map(({ state, entry }) => {
+              {(hasConfirmedOrReported ? confirmedOrReportedDays : expectedDays).map(({ state, entry }) => {
                 const stateMeta = getStateBySlug(state.slug);
                 const isExpected = entry.status === 'expected';
                 const isReported = entry.status === 'reported';
@@ -373,7 +410,7 @@ export default async function DatePage({ params }: Props) {
                             : 'bg-rose-950/80 text-rose-300 border-rose-800/60'
                         }`}
                       >
-                        {isExpected ? 'Likely dry day' : 'Dry Day'}
+                        {isExpected ? 'Expected, not yet announced' : 'Dry Day'}
                       </span>
                     </div>
 
@@ -426,6 +463,55 @@ export default async function DatePage({ params }: Props) {
           ) : (
             <div className="mt-3 p-4 rounded-xl border border-neutral-800 bg-neutral-950/40 text-center text-xs text-neutral-400">
               No dry days scheduled for open states on this date.
+            </div>
+          )}
+
+          {hasConfirmedOrReported && expectedDays.length > 0 && (
+            <div className="mt-5 pt-4 border-t border-neutral-800/70">
+              <h3 className="text-xs sm:text-sm font-bold text-amber-300 mb-1">
+                Expected, not yet announced ({expectedDays.length})
+              </h3>
+              <p className="text-xs text-neutral-300 mb-3">
+                Expected, not yet announced: {formatCappedNames(expectedDays)}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {expectedDays.map(({ state, entry }) => {
+                  const stateMeta = getStateBySlug(state.slug);
+                  return (
+                    <div
+                      key={state.slug}
+                      className="p-3.5 rounded-xl border border-neutral-800 bg-neutral-950 flex flex-col justify-between gap-2.5"
+                    >
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <Link
+                            href={`/india/${state.slug}`}
+                            className="text-sm font-semibold text-white hover:text-amber-400 transition-colors"
+                          >
+                            {state.name}
+                          </Link>
+                          <span className="block text-xs text-neutral-500">
+                            {stateMeta?.region ?? 'India'} Region
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border bg-amber-950/80 text-amber-300 border-amber-800/60">
+                          Expected, not yet announced
+                        </span>
+                      </div>
+                      <div className="pt-2 border-t border-neutral-800/60 text-xs text-neutral-400">
+                        <span className="font-medium text-neutral-300 block truncate">
+                          {entry.occasion}
+                        </span>
+                        {entry.note && (
+                          <span className="block text-[10px] text-neutral-400 mt-0.5">
+                            {entry.note}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 

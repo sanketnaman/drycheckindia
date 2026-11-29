@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CalendarDays, ChevronRight, Globe } from 'lucide-react';
-import { DryDayEntry, getEntryStatusLabel } from '@/lib/dryday';
+import { DryDayEntry, getEntryStatusLabel, getStateBySlug } from '@/lib/dryday';
 
 interface GroupedDryDay {
   date: string;
@@ -14,6 +14,46 @@ interface GroupedDryDay {
 interface UpcomingDryDaysProps {
   groups: GroupedDryDay[];
   datasetEmpty?: boolean;
+}
+
+function uniqueStateNames(entries: DryDayEntry[]): string[] {
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const entry of entries) {
+    if (seen.has(entry.state)) continue;
+    seen.add(entry.state);
+    names.push(getStateBySlug(entry.state)?.name ?? entry.state);
+  }
+  return names;
+}
+
+function StateSummaryLine({
+  prefix,
+  names,
+  dateSlug,
+}: {
+  prefix: string;
+  names: string[];
+  dateSlug: string;
+}) {
+  const visible = names.slice(0, 8);
+  const extraCount = names.length - visible.length;
+  return (
+    <span className="block">
+      {prefix}: {visible.join(', ')}
+      {extraCount > 0 && (
+        <>
+          {' '}
+          <Link
+            href={`/dry-days/${dateSlug}`}
+            className="text-amber-400 hover:underline font-medium"
+          >
+            +{extraCount} more
+          </Link>
+        </>
+      )}
+    </span>
+  );
 }
 
 export default function UpcomingDryDays({
@@ -48,12 +88,18 @@ export default function UpcomingDryDays({
           {groups.map((group) => {
             const primaryEntry = group.entries[0];
             const isNational = group.isNational;
-            const hasExpected = group.entries.some(
+            const confirmedOrReported = group.entries.filter(
+              (e) => e.status === 'confirmed' || e.status === 'reported'
+            );
+            const expectedOnly = group.entries.filter(
               (e) => e.status === 'expected' || e.status === 'pending'
             );
+            const confirmedNames = uniqueStateNames(confirmedOrReported);
+            const expectedNames = uniqueStateNames(expectedOnly);
+            const allExpected = confirmedNames.length === 0 && expectedNames.length > 0;
             const primaryStatusLabel = primaryEntry
               ? getEntryStatusLabel(primaryEntry.status)
-              : 'Festival';
+              : 'Official order';
 
             return (
               <div
@@ -75,12 +121,12 @@ export default function UpcomingDryDays({
                       <h3 className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors">
                         {primaryEntry?.reason}
                       </h3>
-                      {isNational ? (
+                      {isNational && !allExpected ? (
                         <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-rose-950/80 text-rose-300 border border-rose-800/60">
                           <Globe className="h-2.5 w-2.5" />
                           Pan-India National Holiday
                         </span>
-                      ) : hasExpected ? (
+                      ) : expectedOnly.length > 0 && allExpected ? (
                         <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800/60">
                           {primaryStatusLabel}
                         </span>
@@ -90,12 +136,37 @@ export default function UpcomingDryDays({
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-neutral-400 mt-1">
-                      {group.displayDate} &bull;{' '}
-                      {isNational
-                        ? 'All 36 States & UTs'
-                        : `${group.statesCount} ${group.statesCount === 1 ? 'state' : 'states'} observing (${group.entries.map((e) => e.state).join(', ')})`}
-                    </span>
+                    <div className="text-xs text-neutral-400 mt-1 space-y-0.5">
+                      <span className="block">{group.displayDate}</span>
+                      {isNational ? (
+                        <span className="block">
+                          {allExpected
+                            ? 'Expected in All 36 States & UTs (not yet announced)'
+                            : 'Dry day in All 36 States & UTs'}
+                        </span>
+                      ) : confirmedNames.length > 0 ? (
+                        <>
+                          <StateSummaryLine
+                            prefix={`Dry day in ${confirmedNames.length} ${confirmedNames.length === 1 ? 'state' : 'states'}`}
+                            names={confirmedNames}
+                            dateSlug={group.slug}
+                          />
+                          {expectedNames.length > 0 && (
+                            <StateSummaryLine
+                              prefix={`Expected, not yet announced (${expectedNames.length})`}
+                              names={expectedNames}
+                              dateSlug={group.slug}
+                            />
+                          )}
+                        </>
+                      ) : (
+                        <StateSummaryLine
+                          prefix={`Expected in ${expectedNames.length} ${expectedNames.length === 1 ? 'state' : 'states'} (not yet announced)`}
+                          names={expectedNames}
+                          dateSlug={group.slug}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
 

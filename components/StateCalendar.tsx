@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 import {
   DryDayEntry,
@@ -8,7 +5,7 @@ import {
   getEntryStatusLabel,
   getTodayIST,
 } from '@/lib/dryday';
-import { Calendar, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, ExternalLink, ChevronDown } from 'lucide-react';
 
 interface StateCalendarProps {
   stateName: string;
@@ -65,9 +62,6 @@ export default function StateCalendar({
   const firstPopulatedIdx = months.findIndex(
     (m) => (entriesByMonth.get(m.key) ?? []).length > 0
   );
-  const [openMonth, setOpenMonth] = useState<number>(
-    firstPopulatedIdx >= 0 ? firstPopulatedIdx : 0
-  );
 
   return (
     <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-6">
@@ -98,129 +92,133 @@ export default function StateCalendar({
         <div className="mt-4 space-y-2">
           {months.map((month, idx) => {
             const monthEntries = entriesByMonth.get(month.key) || [];
-            const isOpen = openMonth === idx;
+            if (monthEntries.length === 0) {
+              return (
+                <details
+                  key={month.key}
+                  className="group rounded-xl border border-neutral-800/80 bg-neutral-950 overflow-hidden"
+                >
+                  <summary className="list-none cursor-pointer w-full flex items-center justify-between p-3.5 sm:px-4 text-left hover:bg-neutral-900 transition-colors min-h-[44px]">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-sm font-bold text-white">{month.label}</span>
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-500">
+                        0 dry days
+                      </span>
+                    </div>
+                    <ChevronDown className="h-4 w-4 text-neutral-400 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="p-3 sm:p-4 pt-1 border-t border-neutral-800/60 bg-neutral-950/40">
+                    <div className="py-3 text-center text-xs text-neutral-400">
+                      No dry days listed for {month.label} in {stateName}.
+                    </div>
+                  </div>
+                </details>
+              );
+            }
 
             return (
-              <div
+              <details
                 key={month.key}
-                className="rounded-xl border border-neutral-800/80 bg-neutral-950 overflow-hidden"
+                open={idx === firstPopulatedIdx}
+                className="group rounded-xl border border-neutral-800/80 bg-neutral-950 overflow-hidden"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenMonth(isOpen ? -1 : idx)}
-                  className="w-full flex items-center justify-between p-3.5 sm:px-4 text-left hover:bg-neutral-900 transition-colors min-h-[44px]"
-                  aria-expanded={isOpen}
-                >
+                <summary className="list-none cursor-pointer w-full flex items-center justify-between p-3.5 sm:px-4 text-left hover:bg-neutral-900 transition-colors min-h-[44px]">
                   <div className="flex items-center gap-2.5">
                     <span className="text-sm font-bold text-white">{month.label}</span>
-                    <span
-                      className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
-                        monthEntries.length > 0
-                          ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30 font-semibold'
-                          : 'bg-neutral-900 text-neutral-500'
-                      }`}
-                    >
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 font-semibold">
                       {monthEntries.length} {monthEntries.length === 1 ? 'dry day' : 'dry days'}
                     </span>
                   </div>
 
-                  <div className="flex items-center text-neutral-400">
-                    {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                  </div>
-                </button>
+                  <ChevronDown className="h-4 w-4 text-neutral-400 transition-transform group-open:rotate-180" />
+                </summary>
 
-                {isOpen && (
-                  <div className="p-3 sm:p-4 pt-1 border-t border-neutral-800/60 bg-neutral-950/40">
-                    {monthEntries.length === 0 ? (
-                      <div className="py-3 text-center text-xs text-neutral-400">
-                        No dry days listed for {month.label} in {stateName}.
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
-                        {monthEntries.map((entry, eIdx) => {
-                          const dateSlug = dateToSlug(entry.date);
-                          const isConfirmed = entry.status === 'confirmed';
-                          const isReported = entry.status === 'reported';
-                          const isExpected = entry.status === 'expected' || entry.status === 'pending';
-                          const statusLabel = getEntryStatusLabel(entry.status);
+                <div className="p-3 sm:p-4 pt-1 border-t border-neutral-800/60 bg-neutral-950/40">
+                  <div className="space-y-2">
+                    {monthEntries.map((entry, eIdx) => {
+                      const dateSlug = dateToSlug(entry.date);
+                      const isConfirmed = entry.status === 'confirmed';
+                      const isReported = entry.status === 'reported';
+                      const isExpected = entry.status === 'expected' || entry.status === 'pending';
+                      const statusLabel = getEntryStatusLabel(entry.status);
+                      const [yr, , dy] = entry.date.split('-');
+                      const displayDate = `${Number(dy)} ${month.shortMonth} ${yr}`;
 
-                          return (
-                            <div
-                              key={`${entry.date}-${eIdx}`}
-                              className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border border-neutral-800/80 bg-neutral-900/80 gap-2"
-                            >
-                              <div className="flex items-start sm:items-center gap-3">
-                                <span className="text-xs font-mono px-2 py-1 rounded bg-neutral-950 text-amber-400 font-bold shrink-0">
-                                  {entry.date.split('-')[2]} {month.shortMonth}
+                      return (
+                        <div
+                          key={`${entry.date}-${eIdx}`}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border border-neutral-800/80 bg-neutral-900/80 gap-2"
+                        >
+                          <div className="flex items-start sm:items-center gap-3">
+                            <span className="text-xs font-mono px-2 py-1 rounded bg-neutral-950 text-amber-400 font-bold shrink-0">
+                              {displayDate}
+                            </span>
+                            <div>
+                              <Link
+                                href={`/dry-days/${dateSlug}`}
+                                className="text-xs sm:text-sm font-semibold text-white hover:text-amber-400 transition-colors"
+                              >
+                                {entry.reason}
+                              </Link>
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400 mt-0.5">
+                                <span>
+                                  {entry.type === 'local'
+                                    ? `Partial${entry.locality ? `: ${entry.locality}` : ''}`
+                                    : 'Statewide'}
                                 </span>
-                                <div>
-                                  <Link
-                                    href={`/dry-days/${dateSlug}`}
-                                    className="text-xs sm:text-sm font-semibold text-white hover:text-amber-400 transition-colors"
-                                  >
-                                    {entry.reason}
-                                  </Link>
-                                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400 mt-0.5">
-                                    <span>
-                                      {entry.type === 'local'
-                                        ? `Partial${entry.locality ? `: ${entry.locality}` : ''}`
-                                        : 'Statewide'}
-                                    </span>
-                                    {entry.hours && (
-                                      <>
-                                        <span>&bull;</span>
-                                        <span>{entry.hours}</span>
-                                      </>
-                                    )}
+                                {entry.hours && (
+                                  <>
                                     <span>&bull;</span>
-                                    {isConfirmed ? (
-                                      <span className="text-rose-400 font-medium">{statusLabel}</span>
-                                    ) : isReported ? (
-                                      <span className="text-rose-300 font-medium">
-                                        {statusLabel}
-                                        {entry.sourcePublisher ? ` (${entry.sourcePublisher})` : ''}
-                                      </span>
-                                    ) : (
-                                      <span className="text-amber-400 font-medium">{statusLabel}</span>
-                                    )}
-                                  </div>
-                                  {isExpected && entry.sourceNote && (
-                                    <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
-                                  )}
-                                </div>
+                                    <span>{entry.hours}</span>
+                                  </>
+                                )}
+                                <span>&bull;</span>
+                                {isConfirmed ? (
+                                  <span className="text-rose-400 font-medium">{statusLabel}</span>
+                                ) : isReported ? (
+                                  <span className="text-rose-300 font-medium">
+                                    {statusLabel}
+                                    {entry.sourcePublisher ? ` (${entry.sourcePublisher})` : ''}
+                                  </span>
+                                ) : (
+                                  <span className="text-amber-400 font-medium">{statusLabel}</span>
+                                )}
                               </div>
-
-                              <div className="flex items-center gap-3 justify-end pt-1 sm:pt-0 text-xs">
-                                {!isExpected && entry.sourceUrl ? (
-                                  <a
-                                    href={entry.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-amber-400 hover:underline min-h-[36px]"
-                                  >
-                                    <span>
-                                      {isReported && entry.sourcePublisher
-                                        ? entry.sourcePublisher
-                                        : 'Source'}
-                                    </span>
-                                    <ExternalLink className="h-3 w-3" />
-                                  </a>
-                                ) : null}
-                                <Link
-                                  href={`/dry-days/${dateSlug}`}
-                                  className="text-neutral-400 hover:text-white transition-colors min-h-[36px] flex items-center"
-                                >
-                                  Details &rarr;
-                                </Link>
-                              </div>
+                              {isExpected && entry.sourceNote && (
+                                <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
+                              )}
                             </div>
-                          );
-                        })}
-                      </div>
-                    )}
+                          </div>
+
+                          <div className="flex items-center gap-3 justify-end pt-1 sm:pt-0 text-xs">
+                            {!isExpected && entry.sourceUrl ? (
+                              <a
+                                href={entry.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-amber-400 hover:underline min-h-[36px]"
+                              >
+                                <span>
+                                  {isReported && entry.sourcePublisher
+                                    ? entry.sourcePublisher
+                                    : 'Source'}
+                                </span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ) : null}
+                            <Link
+                              href={`/dry-days/${dateSlug}`}
+                              className="text-neutral-400 hover:text-white transition-colors min-h-[36px] flex items-center"
+                            >
+                              Details &rarr;
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
-              </div>
+                </div>
+              </details>
             );
           })}
         </div>
