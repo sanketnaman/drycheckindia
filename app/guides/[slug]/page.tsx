@@ -196,8 +196,6 @@ export default async function GuideDetailPage({ params }: Props) {
         </nav>
       </div>
 
-      <AdSlot id={`guide-top-${guide.slug}`} />
-
       {/* Editorial Attribution & Freshness Metadata */}
       <div className="mx-auto w-full max-w-4xl px-3 sm:px-6 text-xs text-neutral-400 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-3 mb-4">
         <Link
@@ -215,6 +213,10 @@ export default async function GuideDetailPage({ params }: Props) {
 
       {/* Hero Banner (Featured Image or Dynamic Placeholder) */}
       <GuideHeroBanner guide={guide} imageSrc={guide.heroBannerImage} />
+
+      <div className="mx-auto w-full max-w-4xl px-3 sm:px-6">
+        <AdSlot id={`guide-top-${guide.slug}`} />
+      </div>
 
       {/* Primary Reciprocal State Link Banner */}
       {guide.stateSlug && guide.stateSlug !== 'all' && (
@@ -327,10 +329,19 @@ export default async function GuideDetailPage({ params }: Props) {
                     )}
                   </div>
                   <div className="mt-3 pt-2 border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400">
-                    <span className="flex items-center gap-1 truncate max-w-[170px]">
-                      <Clock className="h-3 w-3 text-amber-500 shrink-0" />
-                      <span className="truncate">{st.prohibition ? 'Closed permanently' : timing.retailHours}</span>
-                    </span>
+                    {st.prohibition ? (
+                      <span className="flex items-center gap-1 truncate max-w-[170px]">
+                        <Clock className="h-3 w-3 text-amber-500 shrink-0" />
+                        <span className="truncate">Closed permanently</span>
+                      </span>
+                    ) : timing ? (
+                      <span className="flex items-center gap-1 truncate max-w-[170px]">
+                        <Clock className="h-3 w-3 text-amber-500 shrink-0" />
+                        <span className="truncate">{timing.retailHours}</span>
+                      </span>
+                    ) : (
+                      <span className="text-neutral-500">State dry day calendar</span>
+                    )}
                     <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">
                       &rarr;
                     </span>

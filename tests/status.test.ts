@@ -12,6 +12,8 @@ import {
   isStatewideApplicable,
   getStateBySlug,
   getTodayIST,
+  isDatePageIndexable,
+  getStateExciseTimings,
   type DryDayEntry,
 } from '@/lib/dryday';
 
@@ -342,5 +344,19 @@ describe('Statutory prohibition & partial-prohibition regimes', () => {
     const gujarat = getStateBySlug('gujarat');
     const next30 = gujarat?.prohibition ? [] : getNextDryDays('gujarat', '2026-12-01', 30);
     expect(next30).toEqual([]);
+  });
+});
+
+describe('SEO helpers — indexability & excise timings', () => {
+  test('isDatePageIndexable requires future/today IST and confirmed/reported non-prohibition entry', () => {
+    expect(isDatePageIndexable('2026-10-27', '2026-11-29')).toBe(false);
+    expect(isDatePageIndexable('2026-12-01', '2026-11-29')).toBe(false); // Kerala 2026-12-01 is 'expected'
+    expect(isDatePageIndexable('2026-12-25', '2026-11-29')).toBe(false); // No non-prohibition entries
+  });
+
+  test('getStateExciseTimings returns timings for listed states and undefined for unlisted states', () => {
+    expect(getStateExciseTimings('delhi')?.retailHours).toBeTruthy();
+    expect(getStateExciseTimings('bihar')).toBeUndefined();
+    expect(getStateExciseTimings('assam')).toBeUndefined();
   });
 });

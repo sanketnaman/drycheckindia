@@ -70,6 +70,9 @@ export const revalidate = 86400;
 
 export default function StatesIndexPage() {
   const allStates = getAllStates();
+  const prohibitionStates = allStates.filter((s) => s.regime === 'prohibition');
+  const partialStates = allStates.filter((s) => s.regime === 'partial-prohibition');
+  const openStates = allStates.filter((s) => s.regime === 'open');
 
   const stateProfiles: Record<string, { actName?: string }> = {};
   const stateTimings: Record<string, { retailHours?: string }> = {};
@@ -77,7 +80,7 @@ export default function StatesIndexPage() {
     const prof = getStateExciseProfile(st.slug);
     stateProfiles[st.slug] = { actName: prof?.actName };
     const timing = getStateExciseTimings(st.slug);
-    stateTimings[st.slug] = { retailHours: timing.retailHours };
+    stateTimings[st.slug] = timing ? { retailHours: timing.retailHours } : {};
   }
 
   const breadcrumbSchema = {
@@ -171,25 +174,37 @@ export default function StatesIndexPage() {
 
           {/* Quick Regulatory Highlights Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-3.5">
-              <span className="text-xs text-neutral-400 font-medium block">Total Jurisdictions</span>
-              <span className="text-xl sm:text-2xl font-bold text-white mt-1 block">36</span>
-              <span className="text-[11px] text-neutral-500">28 States + 8 UTs</span>
-            </div>
             <div className="rounded-xl border border-rose-900/40 bg-rose-950/20 p-3.5">
               <span className="text-xs text-rose-300 font-medium block">Statutory Prohibition</span>
-              <span className="text-xl sm:text-2xl font-bold text-rose-200 mt-1 block">5 States / UTs</span>
-              <span className="text-[11px] text-rose-400/80">Bihar, Gujarat, Nagaland, MZ, LD</span>
+              <span className="text-xl sm:text-2xl font-bold text-rose-200 mt-1 block">
+                {prohibitionStates.length} States / UTs
+              </span>
+              <span className="text-[11px] text-rose-400/80">
+                {prohibitionStates.map((s) => s.name).join(', ')}
+              </span>
+            </div>
+            <div className="rounded-xl border border-amber-900/40 bg-amber-950/20 p-3.5">
+              <span className="text-xs text-amber-300 font-medium block">Partial Prohibition</span>
+              <span className="text-xl sm:text-2xl font-bold text-amber-200 mt-1 block">
+                {partialStates.length} States / UTs
+              </span>
+              <span className="text-[11px] text-amber-400/80">
+                {partialStates.map((s) => s.name).join(', ')}
+              </span>
             </div>
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-3.5">
-              <span className="text-xs text-neutral-400 font-medium block">Regulated Markets</span>
-              <span className="text-xl sm:text-2xl font-bold text-amber-400 mt-1 block">31 States / UTs</span>
+              <span className="text-xs text-neutral-400 font-medium block">Open Markets</span>
+              <span className="text-xl sm:text-2xl font-bold text-white mt-1 block">
+                {openStates.length} States / UTs
+              </span>
               <span className="text-[11px] text-neutral-500">Scheduled dry days</span>
             </div>
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-3.5">
               <span className="text-xs text-neutral-400 font-medium block">National Dry Days</span>
-              <span className="text-xl sm:text-2xl font-bold text-emerald-400 mt-1 block">3 Mandatory</span>
-              <span className="text-[11px] text-neutral-500">26 Jan, 15 Aug, 2 Oct</span>
+              <span className="text-xl sm:text-2xl font-bold text-emerald-400 mt-1 block">3 Holidays</span>
+              <span className="text-[11px] text-neutral-500">
+                3 national holidays usually observed as dry days (26 Jan, 15 Aug, 2 Oct)
+              </span>
             </div>
           </div>
         </header>

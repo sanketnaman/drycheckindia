@@ -16,11 +16,9 @@ import {
   getEntriesForStateOnDate,
   getEntryStatusLabel,
   getNextDryDays,
-  getDeterministicSecondaryLine,
   formatDateDisplay,
   dateToSlug,
   PARTIAL_PROHIBITION_LABEL,
-  getStateMajorCities,
   getStateExciseTimings,
   getStatePageTitle,
   getStateDescription,
@@ -155,9 +153,15 @@ export default async function StatePage({ params }: Props) {
     ? 'Likely dry'
     : 'No';
 
+  const todaySourceLabel =
+    todayEntry?.status === 'reported' ? 'News report' : 'Official order';
   const secondaryLine = isProhibition
-    ? `Total statutory prohibition in ${state.name}. Alcohol is prohibited 365 days a year.`
-    : getDeterministicSecondaryLine(todayStatus, tomorrowStatus, `${todayIST}-${state.slug}`);
+    ? `${state.name}: prohibition state, liquor sale is banned`
+    : todayStatus === 'dry'
+    ? `${state.name}: dry day today (${todaySourceLabel}: ${todayEntry?.reason ?? 'Notified dry day'})`
+    : todayStatus === 'maybe'
+    ? `${state.name}: likely dry day (not yet announced): ${todayEntry?.reason ?? 'Expected dry day'}`
+    : `${state.name}: no dry day listed for today`;
 
   const next30Days = isProhibition ? [] : getNextDryDays(state.slug, todayIST, 30, entries);
 
@@ -165,7 +169,6 @@ export default async function StatePage({ params }: Props) {
     (e) => e.state === state.slug || e.state === 'all'
   );
 
-  const majorCities = getStateMajorCities(state.slug);
   const timingInfo = getStateExciseTimings(state.slug);
 
   const formattedToday = formatDateDisplay(todayIST, { showDayOfWeek: true });
@@ -241,7 +244,7 @@ export default async function StatePage({ params }: Props) {
             ? `No, retail wine shops and thekas in ${state.name} are closed today (${formattedToday}).`
             : todayStatus === 'maybe'
             ? `Likely dry day (not yet announced) in ${state.name}; confirm with your local shop or state excise department.`
-            : `Yes, licensed retail wine shops and thekas in ${state.name} operate today (${formattedToday}) during standard excise hours (${timingInfo.retailHours}).`,
+            : `Yes, licensed retail wine shops and thekas in ${state.name} operate today (${formattedToday})${timingInfo ? ` during typical excise hours (${timingInfo.retailHours})` : ''}.`,
         },
       },
       ...bespokeFaqItems,
@@ -256,7 +259,7 @@ export default async function StatePage({ params }: Props) {
             ? `Nahi, aaj (${formattedToday}) ${state.name} me dry day hone ke karan retail theke aur wine shops band hain.`
             : todayStatus === 'maybe'
             ? `Aaj (${formattedToday}) ${state.name} me likely dry day hai (official order abhi announce nahi hua hai).`
-            : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai. Sabhi licensed theke aur wine shops apne nirdharit samay (${timingInfo.retailHours}) par khule hain.`,
+            : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai. Sabhi licensed theke aur wine shops${timingInfo ? ` (${timingInfo.retailHours})` : ''} khule hain.`,
         },
       },
       {
@@ -302,8 +305,6 @@ export default async function StatePage({ params }: Props) {
           <ChevronRight className="h-3.5 w-3.5 mx-1.5 text-neutral-600" />
           <span className="text-amber-400 font-medium">{state.name}</span>
         </nav>
-
-        <AdSlot id={`state-top-${state.slug}`} />
 
         {/* Hero Section with clear H1 */}
         <HeroAnswer
@@ -432,8 +433,10 @@ export default async function StatePage({ params }: Props) {
           </div>
         </div>
 
-        {/* Retail Theka & Bar Operating Hours Card (hidden for prohibition states) */}
-        {!isProhibition && (
+        <AdSlot id={`state-top-${state.slug}`} />
+
+        {/* Retail Theka & Bar Operating Hours Card (only for states with explicit timing entries) */}
+        {!isProhibition && timingInfo && (
           <section className="my-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800/80">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
@@ -457,7 +460,7 @@ export default async function StatePage({ params }: Props) {
               </span>
             </div>
 
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-neutral-950/80 border border-neutral-800/80">
                 <span className="text-neutral-400 block text-[11px]">Retail Wine Shop / Theka Hours</span>
                 <span className="font-semibold text-white mt-1 block text-xs sm:text-sm">
@@ -470,16 +473,13 @@ export default async function StatePage({ params }: Props) {
                   {timingInfo.barHours}
                 </span>
               </div>
-              <div className="p-3 rounded-lg bg-neutral-950/80 border border-neutral-800/80">
-                <span className="text-neutral-400 block text-[11px]">Statutory Legal Drinking Age</span>
-                <span className="font-semibold text-amber-400 mt-1 block text-xs sm:text-sm">
-                  {timingInfo.legalAge} Years Minimum
-                </span>
-              </div>
             </div>
 
+            <p className="mt-2.5 text-[11px] text-neutral-400">
+              Typical hours, may vary by district. Check locally.
+            </p>
             {timingInfo.notes && (
-              <p className="mt-2.5 text-[11px] text-neutral-400 italic">
+              <p className="mt-1.5 text-[11px] text-neutral-400 italic">
                 * Note: {timingInfo.notes}
               </p>
             )}
@@ -663,6 +663,9 @@ export default async function StatePage({ params }: Props) {
           <div className="text-xs sm:text-sm text-neutral-300 space-y-5 leading-relaxed">
             {exciseProfile ? (
               <>
+                <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2">
+                  General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.
+                </p>
                 {/* 1. Statutory Summary & Governance */}
                 <div>
                   <h3 className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5 font-semibold">
@@ -777,17 +780,24 @@ export default async function StatePage({ params }: Props) {
                 </div>
               </>
             ) : state.prohibition ? (
-              <p>
-                {state.name} is under statutory alcohol prohibition. The possession, sale, transport, and consumption of liquor is prohibited by law.
-              </p>
+              <>
+                <p>
+                  {state.name} is under statutory alcohol prohibition. The possession, sale, transport, and consumption of liquor is prohibited by law.
+                </p>
+                <p className="text-neutral-400 text-xs">
+                  National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, 48-hour dry curfews are enforced prior to election voting in designated constituencies.
+                </p>
+              </>
             ) : (
-              <p>
-                In {state.name}, dry days and sale restrictions are notified by state excise authorities. On notified dates, licensed retail liquor shops and commercial establishments remain closed in accordance with official orders.
-              </p>
+              <>
+                <p>
+                  In {state.name}, dry days and sale restrictions are notified by state excise authorities. On notified dates, licensed retail liquor shops and commercial establishments remain closed in accordance with official orders.
+                </p>
+                <p className="text-neutral-400 text-xs">
+                  National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, 48-hour dry curfews are enforced prior to election voting in designated constituencies.
+                </p>
+              </>
             )}
-            <p className="text-neutral-400 text-xs">
-              National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, 48-hour dry curfews are enforced prior to election voting in designated constituencies.
-            </p>
             {state.slug === 'kerala' && (
               <p className="text-xs text-neutral-300 pt-1">
                 For detailed legal analysis of election-related alcohol closures in Kerala, read our guide:{' '}
@@ -920,41 +930,11 @@ export default async function StatePage({ params }: Props) {
                 .
               </p>
             )}
-            {(state.slug === 'punjab' || state.slug === 'haryana' || state.slug === 'chandigarh') && (
-              <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Guru Nanak Jayanti (24 Nov), Punjab Excise Act vends closure, and Chandigarh border rules, read our guide:{' '}
-                <Link
-                  href="/guides/guru-nanak-jayanti-2026-dry-day"
-                  className="text-amber-400 underline font-medium hover:text-white"
-                >
-                  Guru Nanak Jayanti 2026 Dry Day: State Rules &amp; Liquor Vend Closures (24 Nov)
-                </Link>
-                .
-              </p>
-            )}
             <div className="text-xs text-neutral-400 pt-2 border-t border-neutral-800/60 mt-3 space-y-1.5">
               <p className="font-medium text-neutral-300">
                 Planning ahead for upcoming festival dates and year-end celebrations? Check our editorial guides:
               </p>
               <ul className="list-disc list-inside space-y-1 text-neutral-300">
-                <li>
-                  <Link
-                    href="/guides/november-dry-days-2026"
-                    className="text-amber-400 underline font-medium hover:text-white"
-                  >
-                    November Dry Days 2026: All-India Calendar
-                  </Link>{' '}
-                  &bull; Statewide dry day schedules
-                </li>
-                <li>
-                  <Link
-                    href="/guides/guru-nanak-jayanti-2026-dry-day"
-                    className="text-amber-400 underline font-medium hover:text-white"
-                  >
-                    Guru Nanak Jayanti 2026 Dry Day (24 Nov)
-                  </Link>{' '}
-                  &bull; Northern states, Punjab &amp; NCR vend closures
-                </li>
                 <li>
                   <Link
                     href="/guides/christmas-2026-dry-day"
@@ -977,32 +957,6 @@ export default async function StatePage({ params }: Props) {
             </div>
           </div>
         </section>
-
-        {/* Major Cities & Districts Covered */}
-        {majorCities.length > 0 && (
-          <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
-            <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-2">
-              <MapPin className="h-4 w-4 text-amber-400" />
-              <span>Districts &amp; Major Cities Covered in {state.name}</span>
-            </h2>
-            <p className="text-xs text-neutral-300 mb-3 leading-relaxed">
-              Official dry-day notifications, festival closures, and operating hours in {state.name} apply across all municipal corporations, revenue districts, and urban centres, including:
-            </p>
-            <div className="flex flex-wrap gap-1.5 mb-3">
-              {majorCities.map((city) => (
-                <span
-                  key={city}
-                  className="px-2.5 py-1 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300 text-xs font-medium"
-                >
-                  {city}
-                </span>
-              ))}
-            </div>
-            <p className="text-[11px] text-neutral-400">
-              Whether you are checking if wine shops or thekas are open today in {majorCities.slice(0, 3).join(', ')}, or other towns, confirm locally with your licensed shop or {state.name} Excise Department before making plans.
-            </p>
-          </section>
-        )}
 
         {/* State Regulatory Guides Section */}
         {publishedGuides.length > 0 && (

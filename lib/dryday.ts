@@ -10,6 +10,7 @@ import {
   addDays,
   getAllStates as getStaticAllStates,
   getState as getStaticState,
+  getStatesDryOn,
   todayIST,
 } from '@/data/index';
 import type { DryDay, SourceKind, StateData } from '@/data/types';
@@ -569,199 +570,24 @@ export function getUpcomingDryDaysGrouped(
   return result;
 }
 
-const AND_SO_IS_TOMORROW_VARIANTS = [
-  "(Kal bhi sookha: chai piyo)",
-  "(And tomorrow too: stay hydrated)",
-  "(Kal bhi band: fridge check)",
-  "(Tomorrow too: liver says shukriya)",
-  "(Kal bhi dry: no tension)",
-  "(And tomorrow too: pure peace)",
-  "(Kal bhi tala: plan smartly)",
-  "(Tomorrow also dry: double rest)",
-  "(Kal bhi band: shanti shanti)",
-  "(Tomorrow too: ginger tea time)",
-];
-
-const BUT_TOMORROW_IS_VARIANTS = [
-  "(Lekin kal sookha: stock up)",
-  "(Tomorrow is dry: last orders)",
-  "(Kal band hoga: plan now)",
-  "(Tomorrow shutters drop: be prepared)",
-  "(Lekin kal tala: buy tonight)",
-  "(Tomorrow dry: warn your friends)",
-  "(Kal dry day: wrap up)",
-  "(Tomorrow is locked: grab supplies)",
-  "(Lekin kal curfew: buy early)",
-];
-
-const TOMORROW_OPENS_VARIANTS = [
-  "(Lekin kal khula hai: relief)",
-  "(Tomorrow shutters lift: cheers ahead)",
-  "(Kal azaadi: bas ek raat)",
-  "(Tomorrow is open: almost there)",
-  "(Kal sab theek: hold on)",
-  "(Tomorrow open: dawn brings cheer)",
-  "(Lekin kal mauka: patience pays)",
-  "(Tomorrow open: sunrise resumes action)",
-];
-
-const TOMORROW_MAYBE_VARIANTS = [
-  "(Kal ka suspense: check updates)",
-  "(Tomorrow might be dry: stay tuned)",
-  "(Kal ka pata nahi: likely dry)",
-  "(Tomorrow's pending: order awaited soon)",
-  "(Kal ka chakkar: check local updates)",
-  "(Tomorrow uncertain: confirm locally)",
-  "(Kal shayad: watch this space)",
-  "(Tomorrow's a toss: check back)",
-  "(Kal ka daav: announcement awaited)",
-];
-
-export function getDeterministicSecondaryLine(
-  todayStatus: PublicStatus,
-  tomorrowStatus: PublicStatus,
-  dateStr: string
-): string {
-  const hash = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-
-  if (todayStatus === 'dry') {
-    if (tomorrowStatus === 'dry') {
-      return AND_SO_IS_TOMORROW_VARIANTS[hash % AND_SO_IS_TOMORROW_VARIANTS.length];
-    } else if (tomorrowStatus === 'maybe') {
-      return TOMORROW_MAYBE_VARIANTS[hash % TOMORROW_MAYBE_VARIANTS.length];
-    } else {
-      return TOMORROW_OPENS_VARIANTS[hash % TOMORROW_OPENS_VARIANTS.length];
-    }
-  } else if (todayStatus === 'maybe') {
-    if (tomorrowStatus === 'dry') {
-      return BUT_TOMORROW_IS_VARIANTS[hash % BUT_TOMORROW_IS_VARIANTS.length];
-    } else if (tomorrowStatus === 'maybe') {
-      return TOMORROW_MAYBE_VARIANTS[hash % TOMORROW_MAYBE_VARIANTS.length];
-    } else {
-      return "(Likely dry today — confirm locally)";
-    }
-  } else {
-    if (tomorrowStatus === 'dry') {
-      return BUT_TOMORROW_IS_VARIANTS[hash % BUT_TOMORROW_IS_VARIANTS.length];
-    } else if (tomorrowStatus === 'maybe') {
-      return TOMORROW_MAYBE_VARIANTS[hash % TOMORROW_MAYBE_VARIANTS.length];
-    } else {
-      const openVariants = [
-        "(Neither today nor tomorrow: cheers)",
-        "(All clear today and tomorrow)",
-        "(Sab khula hai: smooth sailing)",
-        "(No dry day ahead: relax)",
-        "(Dono din azaadi: enjoy responsibly)",
-        "(No locks today or tomorrow)",
-        "(Kal parso sab set hai)",
-        "(Clear skies for your glass)",
-      ];
-      return openVariants[hash % openVariants.length];
-    }
+/**
+ * Returns true when `/dry-days/<date>` should be indexed: `dateIST` is today or
+ * in the future (IST) and at least one non-prohibition state has a confirmed or
+ * reported dry-day entry on that date.
+ */
+export function isDatePageIndexable(
+  dateIST: string,
+  referenceTodayIST = todayIST()
+): boolean {
+  if (dateIST < referenceTodayIST) {
+    return false;
   }
+  return getStatesDryOn(dateIST).some(
+    ({ state, entry }) =>
+      state.regime !== 'prohibition' &&
+      (entry.status === 'confirmed' || entry.status === 'reported')
+  );
 }
-
-export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; tone: string } {
-  const hash = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-
-  const quips = [
-    {
-      tone: "The Desi Philosopher",
-      rhyme: [
-        "Jab shutter gire aur theka soona,",
-        "Chai samosa bane dildaar doona.",
-        "Ek din ka sanyam, ek din ka intazaar,",
-        "Kal fir se khilega rounaq-e-bazaar.",
-      ],
-    },
-    {
-      tone: "The Capital Nightowl",
-      rhyme: [
-        "Today the locks keep vigil tight,",
-        "Under the starry Delhi night.",
-        "No clinking glass, no pouring cheer,",
-        "Tomorrow brings your favorite beer.",
-      ],
-    },
-    {
-      tone: "The Streetwise Poet",
-      rhyme: [
-        "Hawa mein khamoshi, counter par tala,",
-        "Kismat ne dry day ka panna nikala.",
-        "Subah ki pehli kiran ke saath,",
-        "Botal aur pyali karenge baat.",
-      ],
-    },
-    {
-      tone: "The Sensible Host",
-      rhyme: [
-        "When the notice marks the quiet day,",
-        "Put your thirsty plans away.",
-        "Save the cash, hydrate the soul,",
-        "Tomorrow welcomes back the bowl.",
-      ],
-    },
-    {
-      tone: "The Mohalla Chronicler",
-      rhyme: [
-        "Tala laga hai chaar chaukhedi,",
-        "Sookha din hai, sabko hidayat di.",
-        "Bas ek raat ki baat hai dost,",
-        "Kal shaam karenge jamkar toast.",
-      ],
-    },
-    {
-      tone: "The Midnight Pragmatist",
-      rhyme: [
-        "The calendar rules the evening mood,",
-        "Pair your soda with spicy food.",
-        "Patience is bitter, the rules are wise,",
-        "Tomorrow the shutters again will rise.",
-      ],
-    },
-  ];
-
-  return quips[hash % quips.length];
-}
-
-export const STATE_MAJOR_CITIES: Record<string, string[]> = {
-  'uttar-pradesh': ['Lucknow', 'Noida', 'Greater Noida', 'Ghaziabad', 'Kanpur', 'Varanasi', 'Agra', 'Prayagraj', 'Meerut', 'Bareilly', 'Aligarh', 'Gorakhpur', 'Mathura', 'Ayodhya'],
-  'maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Thane', 'Chhatrapati Sambhajinagar', 'Amravati', 'Solapur', 'Kalyan', 'Dombivli', 'Navi Mumbai', 'Kolhapur', 'Chandrapur'],
-  'delhi': ['New Delhi', 'South Delhi', 'Connaught Place', 'Dwarka', 'Rohini', 'Saket', 'Karol Bagh', 'Lajpat Nagar', 'Mayur Vihar', 'Chandni Chowk'],
-  'rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Bikaner', 'Ajmer', 'Mount Abu', 'Alwar', 'Bhilwara', 'Bharatpur'],
-  'karnataka': ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi', 'Dharwad', 'Belagavi', 'Ballari', 'Vijayapura', 'Kalaburagi'],
-  'tamil-nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli', 'Salem', 'Tirunelveli', 'Erode', 'Vellore'],
-  'kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode', 'Thrissur', 'Kollam', 'Alappuzha', 'Palakkad', 'Kannur', 'Kottayam'],
-  'haryana': ['Gurugram', 'Faridabad', 'Panipat', 'Ambala', 'Karnal', 'Panchkula', 'Sonipat', 'Rohtak', 'Hisar'],
-  'west-bengal': ['Kolkata', 'Howrah', 'Siliguri', 'Durgapur', 'Asansol', 'Kharagpur', 'Darjeeling', 'Bardhaman'],
-  'telangana': ['Hyderabad', 'Secunderabad', 'Warangal', 'Nizamabad', 'Khammam', 'Karimnagar'],
-  'andhra-pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Nellore', 'Kurnool', 'Rajahmundry'],
-  'punjab': ['Amritsar', 'Ludhiana', 'Jalandhar', 'Patiala', 'Bathinda', 'Mohali', 'Pathankot'],
-  'madhya-pradesh': ['Bhopal', 'Indore', 'Gwalior', 'Jabalpur', 'Ujjain', 'Sagar', 'Rewa'],
-  'chhattisgarh': ['Raipur', 'Bhilai', 'Bilaspur', 'Korba', 'Durg', 'Rajnandgaon'],
-  'jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Deoghar', 'Hazaribagh'],
-  'odisha': ['Bhubaneswar', 'Cuttack', 'Rourkela', 'Puri', 'Sambalpur', 'Berhampur'],
-  'uttarakhand': ['Dehradun', 'Haridwar', 'Rishikesh', 'Haldwani', 'Roorkee', 'Nainital', 'Mussoorie'],
-  'himachal-pradesh': ['Shimla', 'Dharamshala', 'Manali', 'Mandi', 'Solan', 'Kullu', 'Baddi'],
-  'goa': ['Panaji', 'Margao', 'Vasco da Gama', 'Mapusa', 'Calangute', 'Candolim', 'Ponda'],
-  'puducherry': ['Pondicherry City', 'Karaikal', 'Mahe', 'Yanam'],
-  'chandigarh': ['Chandigarh Sector 17', 'Sector 22', 'Sector 35', 'Manimajra'],
-  'dadra-and-nagar-haveli-and-daman-and-diu': ['Daman', 'Diu', 'Silvassa'],
-  'jammu-and-kashmir': ['Srinagar', 'Jammu', 'Anantnag', 'Baramulla', 'Kathua', 'Udhampur'],
-  'ladakh': ['Leh', 'Kargil'],
-  'assam': ['Guwahati', 'Silchar', 'Dibrugarh', 'Jorhat', 'Nagaon', 'Tinsukia'],
-  'sikkim': ['Gangtok', 'Namchi', 'Geyzing', 'Mangan'],
-  'meghalaya': ['Shillong', 'Tura', 'Jowai', 'Cherrapunji'],
-  'tripura': ['Agartala', 'Udaipur', 'Dharmanagar'],
-  'manipur': ['Imphal', 'Churachandpur', 'Thoubal'],
-  'arunachal-pradesh': ['Itanagar', 'Naharlagun', 'Pasighat', 'Tawang'],
-  'andaman-and-nicobar-islands': ['Port Blair', 'Havelock Island', 'Neil Island'],
-  'bihar': ['Patna', 'Gaya', 'Bhagalpur', 'Muzaffarpur', 'Purnia'],
-  'gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Gandhinagar', 'GIFT City'],
-  'nagaland': ['Kohima', 'Dimapur', 'Mokokchung'],
-  'mizoram': ['Aizawl', 'Lunglei', 'Champhai'],
-  'lakshadweep': ['Kavaratti', 'Agatti', 'Andrott', 'Bangaram Island'],
-};
 
 export interface StateTimingInfo {
   retailHours: string;
@@ -833,19 +659,8 @@ export const STATE_EXCISE_TIMINGS: Record<string, StateTimingInfo> = {
   },
 };
 
-export function getStateMajorCities(stateSlug: string): string[] {
-  return STATE_MAJOR_CITIES[stateSlug] || [];
-}
-
-export function getStateExciseTimings(stateSlug: string): StateTimingInfo {
-  return (
-    STATE_EXCISE_TIMINGS[stateSlug] || {
-      retailHours: '10:00 AM – 10:00 PM',
-      barHours: '11:00 AM – 11:00 PM',
-      legalAge: 21,
-      notes: 'Standard state excise regulations and municipal operating limits apply.',
-    }
-  );
+export function getStateExciseTimings(stateSlug: string): StateTimingInfo | undefined {
+  return STATE_EXCISE_TIMINGS[stateSlug];
 }
 
 export const STATE_TITLE_ALIASES: Record<string, string> = {

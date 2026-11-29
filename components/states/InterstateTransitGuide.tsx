@@ -19,6 +19,9 @@ export default function InterstateTransitGuide() {
           across state lines is heavily regulated. Understanding statutory checkposts, DGCA aviation baggage limits,
           and Railway bans prevents vehicle confiscation and criminal arrest.
         </p>
+        <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2 mt-3">
+          General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.
+        </p>
       </div>
 
       {/* 3 Transit Pillars Grid */}

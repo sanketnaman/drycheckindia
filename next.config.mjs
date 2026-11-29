@@ -22,6 +22,17 @@ const nextConfig = {
         source: '/:path*',
         has: [
           {
+            type: 'host',
+            value: '(.*)\\.workers\\.dev',
+          },
+        ],
+        destination: 'https://drycheck.in/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
             type: 'header',
             key: 'x-forwarded-proto',
             value: 'http',

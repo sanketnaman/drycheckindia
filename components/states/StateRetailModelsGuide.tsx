@@ -63,6 +63,9 @@ export default function StateRetailModelsGuide() {
           complete State Corporation monopolies (e.g. TASMAC, BEVCO), open licensed private auctions (e.g. UP, Haryana),
           or total statutory prohibition (e.g. Bihar, Gujarat).
         </p>
+        <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2 mt-3">
+          General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">

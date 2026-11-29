@@ -11,7 +11,6 @@ import {
   getTodayIST,
   getTomorrowIST,
   getNationwideStatus,
-  getDeterministicSecondaryLine,
   getDryStatesOn,
   getUpcomingDryDaysGrouped,
   getStatusHeadline,
@@ -73,11 +72,15 @@ export default async function HomePage() {
 
   const secondaryLine = datasetEmpty
     ? 'No dry-day entries scheduled yet. Check individual state calendars for updates.'
-    : getDeterministicSecondaryLine(
-        todayNationwide.status,
-        tomorrowNationwide.status,
-        todayIST
-      );
+    : heroStatus === 'dry'
+    ? 'Pan-India dry day today across all states and union territories'
+    : todayNationwide.dryCount > 0 && todayNationwide.maybeCount > 0
+    ? `Dry day today in ${todayNationwide.dryCount} ${todayNationwide.dryCount === 1 ? 'state' : 'states'} (plus ${todayNationwide.maybeCount} likely)`
+    : todayNationwide.dryCount > 0
+    ? `Dry day today in ${todayNationwide.dryCount} ${todayNationwide.dryCount === 1 ? 'state' : 'states'}`
+    : todayNationwide.maybeCount > 0
+    ? `Likely dry day today in ${todayNationwide.maybeCount} ${todayNationwide.maybeCount === 1 ? 'state' : 'states'} (not yet announced)`
+    : 'No dry day listed for today in any state';
 
   const dryStatesToday = getDryStatesOn(todayIST, entries);
   const dryStatesTomorrow = getDryStatesOn(tomorrowIST, entries);
@@ -104,8 +107,6 @@ export default async function HomePage() {
       <JsonLd data={websiteSchema} />
 
       <div className="mx-auto w-full max-w-4xl px-3 sm:px-6 pt-1 pb-12">
-        <AdSlot id="home-top" />
-
         <LocationBanner entries={entries} />
 
         <HeroAnswer
@@ -127,8 +128,6 @@ export default async function HomePage() {
           emptyMessage={listEmptyMessage}
         />
 
-        <AdSlot id="home-middle" />
-
         <DryStateList
           title="Dry Tomorrow In:"
           dateDisplay={formattedTomorrow}
@@ -137,6 +136,8 @@ export default async function HomePage() {
           emptyMessage={listEmptyMessage}
           isTomorrow
         />
+
+        <AdSlot id="home-top" />
 
         <UpcomingDryDays
           groups={upcoming4Weeks}

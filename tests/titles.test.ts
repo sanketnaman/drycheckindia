@@ -66,18 +66,18 @@ describe('Page Title & Metadata Formatting', () => {
     expect(preBrand).toBe('Is 2 October 2026 a Dry Day in India? State List');
   });
 
-  test('date pages index only future dates with non-prohibition entries and noindex past or empty dates', async () => {
+  test('date pages index only future dates with confirmed/reported non-prohibition entries and noindex past, expected-only, or empty dates', async () => {
     // 27 October 2026 is in the past
     const pastMeta = await generateDateMetadata({
       params: Promise.resolve({ date: '27-october-2026' }),
     });
     expect(pastMeta.robots).toEqual({ index: false, follow: true });
 
-    // 1 December 2026 is today/future and has Kerala's dry day entry
-    const activeFutureMeta = await generateDateMetadata({
+    // 1 December 2026 has only an 'expected' entry (Kerala) -> noindex, follow
+    const expectedOnlyFutureMeta = await generateDateMetadata({
       params: Promise.resolve({ date: '1-december-2026' }),
     });
-    expect(activeFutureMeta.robots).toEqual({ index: true, follow: true });
+    expect(expectedOnlyFutureMeta.robots).toEqual({ index: false, follow: true });
 
     // 25 December 2026 is in the future but has no non-prohibition state entries
     const emptyFutureMeta = await generateDateMetadata({

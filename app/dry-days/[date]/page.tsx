@@ -4,7 +4,7 @@ import Link from 'next/link';
 import AdSlot from '@/components/AdSlot';
 import JsonLd from '@/components/JsonLd';
 import Disclaimer from '@/components/Disclaimer';
-import { getAllStates as getAllStaticStates, getStatesDryOn, todayIST } from '@/data/index';
+import { getAllStates as getAllStaticStates, getStatesDryOn } from '@/data/index';
 import {
   slugToDate,
   dateToSlug,
@@ -12,6 +12,7 @@ import {
   getStatusHeadline,
   getStateBySlug,
   getEntryStatusLabel,
+  isDatePageIndexable,
 } from '@/lib/dryday';
 import { getPublicDataset, getPublicEntries } from '@/lib/public-drydays';
 import {
@@ -74,11 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonicalUrl = `${SITE_URL}/dry-days/${rawSlug}`;
   const fullTitle = `${title} | DryCheck India`;
-  const today = todayIST();
-  const hasNonProhibitionDryState = getStatesDryOn(dateIST).some(
-    ({ state }) => state.regime !== 'prohibition'
-  );
-  const shouldIndex = dateIST >= today && hasNonProhibitionDryState;
+  const shouldIndex = isDatePageIndexable(dateIST);
 
   return {
     title,
@@ -290,8 +287,6 @@ export default async function DatePage({ params }: Props) {
           <span className="text-amber-400 font-medium">{formattedDate}</span>
         </nav>
 
-        <AdSlot id={`date-top-${rawSlug}`} />
-
         <div className="my-4 text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-xs text-neutral-300 mb-2">
             <Calendar className="h-3.5 w-3.5 text-amber-400" />
@@ -456,6 +451,8 @@ export default async function DatePage({ params }: Props) {
             </div>
           )}
         </section>
+
+        <AdSlot id={`date-top-${rawSlug}`} />
 
         <Disclaimer />
 

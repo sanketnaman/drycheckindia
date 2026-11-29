@@ -1,5 +1,10 @@
 import { MetadataRoute } from 'next';
-import { getAllStates, dateToSlug, slugToDate, getTodayIST } from '@/lib/dryday';
+import {
+  getAllStates,
+  dateToSlug,
+  slugToDate,
+  isDatePageIndexable,
+} from '@/lib/dryday';
 import { getPublicEntries } from '@/lib/public-drydays';
 import { getPublishedGuides } from '@/lib/guides';
 
@@ -9,111 +14,52 @@ const SITE_URL = 'https://drycheck.in';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const todayIST = getTodayIST();
-
-  // Static routes with verified content timestamps
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: '2026-11-23T00:00:00.000Z',
-      changeFrequency: 'hourly',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/states`,
-      lastModified: '2026-11-23T00:00:00.000Z',
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/guides`,
-      lastModified: '2026-11-23T00:00:00.000Z',
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: '2026-11-16T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: '2026-11-16T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/privacy-policy`,
-      lastModified: '2026-11-16T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${SITE_URL}/terms`,
-      lastModified: '2026-11-16T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
+    { url: SITE_URL },
+    { url: `${SITE_URL}/states` },
+    { url: `${SITE_URL}/guides` },
+    { url: `${SITE_URL}/about` },
+    { url: `${SITE_URL}/contact` },
+    { url: `${SITE_URL}/privacy-policy` },
+    { url: `${SITE_URL}/terms` },
   ];
 
   // Published State & UT Guides with genuine editorial update dates
   const publishedGuides = getPublishedGuides();
   const guideRoutes: MetadataRoute.Sitemap = publishedGuides.map((guide) => {
-    let guideLastMod = '2026-11-16T00:00:00.000Z';
     const parsed = Date.parse(guide.lastUpdatedDate);
-    if (!Number.isNaN(parsed)) {
-      guideLastMod = new Date(parsed).toISOString();
-    }
     return {
       url: `${SITE_URL}/guides/${guide.slug}`,
-      lastModified: guideLastMod,
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      ...(!Number.isNaN(parsed)
+        ? { lastModified: new Date(parsed).toISOString() }
+        : {}),
     };
   });
 
-  // State routes: updated with comprehensive state-specific excise frameworks
+  // State routes: lastModified sourced from each state's lastVerified date
   const states = getAllStates();
   const stateRoutes: MetadataRoute.Sitemap = states.map((state) => {
+    const parsed = state.lastVerified ? Date.parse(state.lastVerified) : NaN;
     return {
       url: `${SITE_URL}/india/${state.slug}`,
-      lastModified: '2026-11-23T00:00:00.000Z',
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      ...(!Number.isNaN(parsed)
+        ? { lastModified: new Date(parsed).toISOString() }
+        : {}),
     };
   });
 
-  // Date routes: only include current and upcoming active dates to prevent stale past-date indexing penalties
+  // Date routes: include only dates matching the shared indexability rule
   const entries = await getPublicEntries();
-  const dateMap = new Map<string, string | undefined>();
-  for (const entry of entries) {
-    const slug = dateToSlug(entry.date);
-    if (!dateMap.has(slug)) {
-      dateMap.set(slug, (entry as { updatedAt?: string }).updatedAt);
-    }
-  }
+  const dateSlugs = Array.from(new Set(entries.map((entry) => dateToSlug(entry.date))));
 
-  const dateRoutes: MetadataRoute.Sitemap = Array.from(dateMap.entries())
-    .filter(([dateSlug]) => {
+  const dateRoutes: MetadataRoute.Sitemap = dateSlugs
+    .filter((dateSlug) => {
       const dateStr = slugToDate(dateSlug);
-      return dateStr ? dateStr >= todayIST : true;
+      return dateStr ? isDatePageIndexable(dateStr) : false;
     })
-    .map(([dateSlug, lastUpdate]) => {
-      let dateLastMod: string | undefined;
-      if (lastUpdate) {
-        const parsed = Date.parse(lastUpdate);
-        if (!Number.isNaN(parsed)) {
-          dateLastMod = new Date(parsed).toISOString();
-        }
-      }
-      return {
-        url: `${SITE_URL}/dry-days/${dateSlug}`,
-        ...(dateLastMod ? { lastModified: dateLastMod } : {}),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      };
-    });
+    .map((dateSlug) => ({
+      url: `${SITE_URL}/dry-days/${dateSlug}`,
+    }));
 
   return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...dateRoutes];
 }

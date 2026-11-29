@@ -8,7 +8,7 @@ export default {
   dryDays: [
     {
       date: "2026-12-01",
-      occasion: "1st day of every English calendar month",
+      occasion: "Monthly dry day (1st of the month)",
       scope: "statewide",
       status: "expected",
       note: "Carried over from old database, source pending",

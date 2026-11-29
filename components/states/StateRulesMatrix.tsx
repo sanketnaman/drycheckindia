@@ -4,14 +4,36 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, ChevronRight, ShieldAlert, Clock, Scale, Info, CheckCircle2, XCircle } from 'lucide-react';
 import { ALL_STATES_RULES_DATA, StateRuleItem } from '@/lib/state-matrix-data';
+import { getState } from '@/data/index';
+import type { StateData } from '@/data/types';
+
+function regimeToMatrixStatus(regime?: StateData['regime']): StateRuleItem['status'] {
+  if (regime === 'prohibition') return 'Prohibited';
+  if (regime === 'partial-prohibition') return 'Partial';
+  return 'Open';
+}
 
 export default function StateRulesMatrix() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAgeFilter, setSelectedAgeFilter] = useState<string>('all');
   const [selectedRegionFilter, setSelectedRegionFilter] = useState<string>('all');
 
+  const matrixRows = useMemo(
+    () =>
+      ALL_STATES_RULES_DATA.map((st) => ({
+        ...st,
+        status: regimeToMatrixStatus(getState(st.slug)?.regime),
+      })),
+    []
+  );
+
+  const prohibitedCount = useMemo(
+    () => matrixRows.filter((st) => st.status === 'Prohibited').length,
+    [matrixRows]
+  );
+
   const filteredStates = useMemo(() => {
-    return ALL_STATES_RULES_DATA.filter((st) => {
+    return matrixRows.filter((st) => {
       // Search match
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -39,7 +61,7 @@ export default function StateRulesMatrix() {
 
       return matchesSearch && matchesAge && matchesRegion;
     });
-  }, [searchQuery, selectedAgeFilter, selectedRegionFilter]);
+  }, [matrixRows, searchQuery, selectedAgeFilter, selectedRegionFilter]);
 
   return (
     <section className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4 sm:p-6 backdrop-blur-sm">
@@ -80,7 +102,7 @@ export default function StateRulesMatrix() {
           { label: 'Age 18 (Goa, HP, Sikkim...)', value: '18' },
           { label: 'Age 21 (UP, Karnataka, WB...)', value: '21' },
           { label: 'Age 25 (Delhi, Maharashtra*)', value: '25' },
-          { label: 'Total Prohibition (5)', value: 'prohibited' },
+          { label: `Total Prohibition (${prohibitedCount})`, value: 'prohibited' },
         ].map((chip) => (
           <button
             key={chip.value}
@@ -177,10 +199,15 @@ export default function StateRulesMatrix() {
                         <ShieldAlert className="h-3 w-3 text-rose-400" />
                         Prohibited
                       </span>
+                    ) : st.status === 'Partial' ? (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-950/60 border border-amber-800/50 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                        <Info className="h-3 w-3 text-amber-400" />
+                        Partial
+                      </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-md bg-emerald-950/50 border border-emerald-800/40 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
                         <CheckCircle2 className="h-3 w-3 text-emerald-400" />
-                        Regulated
+                        Open
                       </span>
                     )}
                   </td>

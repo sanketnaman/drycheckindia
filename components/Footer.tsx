@@ -1,29 +1,11 @@
 import Link from 'next/link';
-import { getDeterministicFooterQuip, getTodayIST } from '@/lib/dryday';
-import { Sparkles, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/lib/site-config';
 
 export default function Footer() {
-  const todayIST = getTodayIST();
-  const { rhyme, tone } = getDeterministicFooterQuip(todayIST);
-
   return (
     <footer className="w-full border-t border-neutral-800/80 bg-neutral-950 mt-12 pb-12 pt-8 text-neutral-400">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Daily Quip */}
-        <div className="mb-8 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-400">
-            <Sparkles className="h-3 w-3" />
-            <span>DryCheck Daily Verse &bull; {tone}</span>
-          </div>
-          <blockquote className="mt-3 space-y-1 text-sm sm:text-base italic text-neutral-200 font-serif">
-            {rhyme.map((line, idx) => (
-              <p key={idx}>&ldquo;{line}&rdquo;</p>
-            ))}
-          </blockquote>
-          <p className="mt-2 text-[11px] text-neutral-500">
-            Fresh daily rhyme &bull; Deterministic for {todayIST} IST
-          </p>
-        </div>
 
         {/* Regulatory Disclaimer */}
         <div className="mb-6 rounded-xl border border-neutral-800/70 bg-neutral-900/30 p-4 text-xs text-neutral-400 flex items-start gap-3">
@@ -51,6 +33,12 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-white transition-colors min-h-[44px] flex items-center">
               Contact / Corrections
             </Link>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-white transition-colors min-h-[44px] flex items-center"
+            >
+              {CONTACT_EMAIL}
+            </a>
             <Link href="/privacy-policy" className="hover:text-white transition-colors min-h-[44px] flex items-center">
               Privacy Policy
             </Link>

@@ -240,7 +240,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     slug: 'lakshadweep',
     name: 'Lakshadweep',
     region: 'UT',
-    status: 'Prohibited',
+    status: 'Partial',
     legalDrinkingAge: 'Prohibited',
     drinkingAgeNote: 'Prohibition across all inhabited islands',
     retailHours: 'Closed (Exempt only at uninhabited Bangaram Island resort)',
