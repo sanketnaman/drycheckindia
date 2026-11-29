@@ -631,7 +631,7 @@ export const STATE_EXCISE_TIMINGS: Record<string, StateTimingInfo> = {
     retailHours: '10:00 AM – 9:00 PM (BEVCO & Consumerfed stores)',
     barHours: '11:00 AM – 11:00 PM (FL-3 bars)',
     legalAge: 23,
-    notes: '1st of every month is a compulsory dry day statewide under Foreign Liquor Rule 7A.',
+    notes: 'Kerala has traditionally closed liquor outlets on the 1st of each month; check the calendar for listed dates.',
   },
   'rajasthan': {
     retailHours: '10:00 AM – 8:00 PM (Strict early closure)',

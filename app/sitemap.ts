@@ -6,7 +6,7 @@ import {
   isDatePageIndexable,
 } from '@/lib/dryday';
 import { getPublicEntries } from '@/lib/public-drydays';
-import { getPublishedGuides } from '@/lib/guides';
+import { getPublishedGuides, isPastEventGuide } from '@/lib/guides';
 
 const SITE_URL = 'https://drycheck.in';
 
@@ -24,8 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/terms` },
   ];
 
-  // Published State & UT Guides with genuine editorial update dates
-  const publishedGuides = getPublishedGuides();
+  // Published State & UT Guides with genuine editorial update dates (excluding past-event guides)
+  const publishedGuides = getPublishedGuides().filter((g) => !isPastEventGuide(g.slug));
   const guideRoutes: MetadataRoute.Sitemap = publishedGuides.map((guide) => {
     const parsed = Date.parse(guide.lastUpdatedDate);
     return {

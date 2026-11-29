@@ -79,14 +79,14 @@ export default function StateCalendar({
 
       {prohibition ? (
         <div className="mt-4 rounded-xl border border-rose-900/60 bg-rose-950/20 p-5 text-center text-sm text-rose-200">
-          <p className="font-semibold text-base mb-1">Statewide Statutory Prohibition</p>
+          <p className="font-semibold text-base mb-1">Statewide Prohibition</p>
           <p className="text-xs text-rose-300">
-            In {stateName}, the sale and retail consumption of alcohol is prohibited year-round under statutory state legislation. Every day is a dry day.
+            In {stateName}, the sale and retail consumption of alcohol is prohibited year-round under state legislation. Every day is a dry day.
           </p>
         </div>
       ) : entries.length === 0 ? (
         <div className="mt-4 rounded-xl border border-neutral-800/80 bg-neutral-950/60 p-5 text-center text-xs sm:text-sm text-neutral-300">
-          The dry day list for this state is being verified against official orders.
+          The dry day list for this state is still being compiled.
         </div>
       ) : (
         <div className="mt-4 space-y-2">

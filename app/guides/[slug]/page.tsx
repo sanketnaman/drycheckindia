@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getPublishedGuides, getPublishedGuideBySlug, getGuideRelatedStates } from '@/lib/guides';
+import { getPublishedGuides, getPublishedGuideBySlug, getGuideRelatedStates, isPastEventGuide } from '@/lib/guides';
 import { getStateBySlug, getStateExciseTimings } from '@/lib/dryday';
 import { ChevronRight, MapPin, Clock } from 'lucide-react';
 import { EDITOR_NAME } from '@/lib/site-config';
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonicalUrl = `${SITE_URL}/guides/${guide.slug}`;
   const fullTitle = `${guide.seoTitle} | DryCheck India`;
+  const isPastGuide = isPastEventGuide(guide.slug);
 
   return {
     title: guide.seoTitle,
@@ -60,6 +61,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
     },
+    ...(isPastGuide
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     openGraph: {
       title: fullTitle,
       description: guide.metaDescription,
@@ -210,6 +219,14 @@ export default async function GuideDetailPage({ params }: Props) {
           Last reviewed {guide.lastReviewedDate}
         </span>
       </div>
+
+      {isPastEventGuide(guide.slug) && (
+        <div className="mx-auto w-full max-w-4xl px-3 sm:px-6 mb-4">
+          <div className="rounded-xl border border-amber-800/60 bg-amber-950/30 px-4 py-3 text-xs sm:text-sm text-amber-200">
+            This guide covers 2026 and is kept for reference. 2027 dates will be added to the state calendars.
+          </div>
+        </div>
+      )}
 
       {/* Hero Banner (Featured Image or Dynamic Placeholder) */}
       <GuideHeroBanner guide={guide} imageSrc={guide.heroBannerImage} />

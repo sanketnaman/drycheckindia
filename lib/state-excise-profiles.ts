@@ -23,7 +23,6 @@ export interface StateExciseProfile {
   officialPortal: string;
   retailModel: string;
   statutorySummary: string;
-  standingDryDaysSummary: string;
   transitAndPossessionRule: string;
   penaltiesNotice: string;
   historyAndPolicy: string;
@@ -42,7 +41,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.delhi.gov.in",
     "retailModel": "100% State Corporation Retail (DTTDC, DSIIDC, DCCWS, DSCSC)",
     "statutorySummary": "In the National Capital Territory of Delhi, retail liquor distribution is exclusively managed by four state government undertakings: DTTDC, DSIIDC, DCCWS, and DSCSC. The legal drinking age in Delhi is statutorily set at 21 years under the Delhi Excise Act, 2009. Retail vends operate strictly between 10:00 AM and 10:00 PM, while standalone hotel and restaurant bars holding L-16/L-17 licenses serve liquor until 1:00 AM (extended to 3:00 AM in designated hospitality hubs like Aerocity).",
-    "standingDryDaysSummary": "Delhi enforces mandatory 24-hour dry-day closures across all retail stores on Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), alongside major religious observances including Eid-ul-Fitr, Eid-ul-Adha, Muharram, Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, and Dussehra. During municipal or legislative assembly elections, a 48-hour dry curfew ending with the conclusion of polling is strictly enforced.",
     "transitAndPossessionRule": "Under Rule 20 of the Delhi Excise Rules, 2010, an individual may possess up to 9 litres of foreign liquor/wine and 18 litres of beer or alcopop for domestic consumption. However, importing liquor across NCR borders (from Haryana or Uttar Pradesh) without paying Delhi excise duty is strictly capped at one sealed 750ml bottle per individual.",
     "penaltiesNotice": "Possession beyond authorized quotas or unauthorized interstate bootlegging invites prosecution under Section 33 of the Delhi Excise Act, 2009, punishable with rigorous imprisonment of up to 3 years and heavy pecuniary fines.",
     "historyAndPolicy": "Delhi transitioned back to its legacy government-corporation retail regime in September 2022 following the rollback of the 2021-22 privatization policy. The current regulatory environment prioritizes strict revenue protection, regulated brand registration, standardized wholesale pricing, and state-controlled inventory dispatch via electronic excise portals.",
@@ -91,7 +89,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is the legal drinking age in Delhi?",
-        "answer": "Under the Delhi Excise Act, 2009, the statutory minimum legal drinking age in the National Capital Territory of Delhi is 21 years."
+        "answer": "Under the Delhi Excise Act, 2009, the regulatory minimum legal drinking age in the National Capital Territory of Delhi is 21 years."
       }
     ]
   },
@@ -101,9 +99,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://upexcise.gov.in",
     "retailModel": "Auctioned Private Retail Thekas & Premium Model Shops",
     "statutorySummary": "Uttar Pradesh governs alcohol production, taxation, and distribution under the United Provinces Excise Act, 1910, overseen by the Excise Commissioner in Prayagraj. Retail licenses are allocated through an annual e-lottery/settlement system across 75 revenue districts. The standard retail operating window is strictly 10:00 AM to 10:00 PM. The minimum legal drinking age in Uttar Pradesh is 21 years.",
-    "standingDryDaysSummary": "Standing statewide dry days in UP include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Rama Navami, Mahavir Jayanti, Eid-ul-Fitr, Muharram, and Guru Nanak Jayanti. While Diwali day is historically an open commercial retail evening, individual district magistrates (DMs) possess discretionary authority under Section 59 to notify localized dry days during Kanwar Yatra routes, municipal polling, and local melas.",
     "transitAndPossessionRule": "Bringing liquor purchased in Delhi or Haryana into Uttar Pradesh without a valid UP excise barcode is strictly restricted. The state excise enforcement wing permits at most one unsealed bottle per commuter for personal transit; bringing un-taxed commercial quantities from NCR borders violates state revenue laws.",
-    "penaltiesNotice": "Unlawful transport or possession of non-UP duty-paid liquor is prosecuted under Sections 60 and 63 of the UP Excise Act, carrying non-bailable arrest warrants, vehicle impoundment, and mandatory fines.",
+    "penaltiesNotice": "Unlawful transport or possession of non-UP duty-paid liquor is prosecuted under Sections 60 and 63 of the UP Excise Act, carrying non-bailable arrest warrants, vehicle impoundment, and required fines.",
     "historyAndPolicy": "Uttar Pradesh has developed one of India’s most robust excise revenue frameworks, yielding over ₹45,000 crore annually. The state transitioned from manual tenders to transparent e-lottery allocations, establishing track-and-trace QR codes on every bottle from distillery to consumer.",
     "retailAndLicensingDetails": "Retail vends in UP are categorized into Country Liquor (Desi Theka), Foreign Liquor (IMFL), Beer Shops, and Model Shops. Model shops feature air-conditioned interiors and attached consumption cabins (ahatas), providing organized off-street consumption options in urban centers.",
     "licenseCategories": [
@@ -125,7 +122,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Occasional Permit",
         "name": "One-Day Commercial Event License",
-        "description": "Mandatory single-day excise permit for hosting alcohol service at banquets and weddings."
+        "description": "Required single-day excise permit for hosting alcohol service at banquets and weddings."
       }
     ],
     "interstateTransitGuidance": "Commuters crossing NCR borders (Noida, Greater Noida, Ghaziabad) from Delhi or Haryana are closely monitored at toll checkposts (Chilla, DND, Kalindi Kunj). Only one unsealed bottle per passenger is tolerated for genuine personal transit; transporting sealed cartons or bootlegged liquor from Haryana incurs immediate seizure, FIR registration, and impoundment of the vehicle.",
@@ -142,7 +139,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Why is alcohol completely prohibited in Ayodhya and Mathura?",
-        "answer": "Under Uttar Pradesh government statutory notifications, absolute alcohol-free holy zones are enforced around sacred Hindu shrines. In Ayodhya, liquor sales are banned across the Panchkosi and Chaudah Kosi parikrama pilgrimage routes. In Mathura-Vrindavan, all 22 municipal wards surrounding the Krishna Janmabhoomi temple are complete dry zones."
+        "answer": "Under Uttar Pradesh government regulatory notifications, absolute alcohol-free holy zones are enforced around sacred Hindu shrines. In Ayodhya, liquor sales are banned across the Panchkosi and Chaudah Kosi parikrama pilgrimage routes. In Mathura-Vrindavan, all 22 municipal wards surrounding the Krishna Janmabhoomi temple are complete dry zones."
       },
       {
         "question": "What are the theka operating hours across Uttar Pradesh?",
@@ -150,7 +147,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Is home delivery of liquor permitted anywhere in Uttar Pradesh?",
-        "answer": "No. Doorstep home delivery of alcohol is completely prohibited across Uttar Pradesh. In-person physical purchase at authorized licensed counters is mandatory."
+        "answer": "No. Doorstep home delivery of alcohol is completely prohibited across Uttar Pradesh. In-person physical purchase at authorized licensed counters is required."
       }
     ]
   },
@@ -159,8 +156,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "State Excise Department (Rajya Utpadan Shulk), Government of Maharashtra",
     "officialPortal": "https://stateexcise.maharashtra.gov.in",
     "retailModel": "Licensed Private Retail (FL-II Wine Stores) & Supermarket Outlets",
-    "statutorySummary": "Maharashtra administers alcohol control under the landmark Maharashtra Prohibition Act, 1949. Uniquely under Section 11, the consumption of liquor legally requires a valid personal liquor permit issued by the State Excise Department (available online or daily at licensed premises). The legal drinking age is 21 for mild beer/wine and 25 for hard spirits. Two districts—Wardha (associated with Mahatma Gandhi) and Gadchiroli—are under permanent district-wide statutory prohibition.",
-    "standingDryDaysSummary": "Statewide mandatory dry days include Republic Day (26 Jan), Maharashtra Day (1 May), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Prohibition Week launch (8 Oct), and the martyrdom anniversary of Mahatma Gandhi (30 Jan). Major religious dry days include Ashadhi Ekadashi and Kartiki Ekadashi (with complete Pandharpur pilgrimage bans), Ganesh Visarjan (Anant Chaturdashi), Moharram, and Mahavir Jayanti.",
+    "statutorySummary": "Maharashtra administers alcohol control under the landmark Maharashtra Prohibition Act, 1949. Uniquely under Section 11, the consumption of liquor legally requires a valid personal liquor permit issued by the State Excise Department (available online or daily at licensed premises). The legal drinking age is 21 for mild beer/wine and 25 for hard spirits. Two districts—Wardha (associated with Mahatma Gandhi) and Gadchiroli—are under permanent district-wide regulatory prohibition.",
     "transitAndPossessionRule": "Carrying liquor into Maharashtra from Daman, Goa, or Karnataka without a transit pass issued by the Maharashtra Commissioner of State Excise is unlawful. Standard domestic possession within Maharashtra is limited to 12 sealed bottles of spirits with valid consumer permits.",
     "penaltiesNotice": "Illegal manufacture, possession, or transit is punishable under Section 65 of the Maharashtra Prohibition Act, 1949, with imprisonment of up to 5 years and vehicle confiscation.",
     "historyAndPolicy": "Rooted in Gandhian temperance principles, Maharashtra maintained a permit-based legal fiction where consumption is technically authorized for medical maintenance. Over decades, this evolved into a streamlined online permit system and a booming indigenous wine industry centered around the Nashik valley.",
@@ -197,15 +193,11 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Why are Wardha and Gadchiroli completely dry districts in Maharashtra?",
-        "answer": "Wardha enforces complete statutory prohibition in reverence to Mahatma Gandhi, who established Sevagram Ashram there. Gadchiroli enforces district-wide prohibition to protect vulnerable tribal communities and combat public health concerns associated with alcoholism."
+        "answer": "Wardha enforces complete regulatory prohibition in reverence to Mahatma Gandhi, who established Sevagram Ashram there. Gadchiroli enforces district-wide prohibition to protect vulnerable tribal communities and combat public health concerns associated with alcoholism."
       },
       {
         "question": "Why is the legal drinking age 25 for spirits in Maharashtra?",
         "answer": "Maharashtra enforces a bifurcated legal drinking age: adults who are 21 years old may legally purchase and consume mild beer and wine, but you must be at least 25 years old to consume or purchase hard spirits and foreign liquor."
-      },
-      {
-        "question": "Is alcohol banned during Ganesh Visarjan in Mumbai and Pune?",
-        "answer": "Yes. Anant Chaturdashi (the final day of Ganesh Visarjan) is a mandatory statewide statutory dry day in Maharashtra. All retail wine shops, permit rooms, and hotel bars are strictly mandated to remain closed."
       },
       {
         "question": "Can I carry alcohol from Goa into Maharashtra?",
@@ -219,7 +211,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://karnatakaexcise.karnataka.gov.in",
     "retailModel": "Wholesale KSBCL Monopoly & Private Retail Licenses (CL-2 Off-Shops, CL-9 Bars)",
     "statutorySummary": "All wholesale liquor procurement and distribution in Karnataka is monopolized by the Karnataka State Beverages Corporation Limited (KSBCL). Retail outlets are classified into CL-2 (off-premise retail vends) and CL-9 (commercial bar-cum-restaurants). In Bengaluru and tier-1 municipal corporations, CL-2 retail shops operate from 9:00 AM to 10:30 PM, whereas pubs and microbreweries in Bengaluru urban areas frequently enjoy weekend operating windows up to 1:00 AM. The legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Karnataka include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Kannada Rajyotsava (1 Nov). Religious dry observances include Mahavir Jayanti, Good Friday, Eid-ul-Fitr, Muharram, and Valmiki Jayanti. During biennial MLC elections and assembly polls, strict 48-hour section 135C bans are enforced.",
     "transitAndPossessionRule": "Under the Karnataka Excise (Possession, Transport, Import and Export) Rules, an individual can possess up to 18.2 litres of beer, 9 litres of wine, and 2.3 litres of IMFL/spirits without a special permit. Cross-border movement from Goa without a KSBCL permit is intercepted at border checkposts near Karwar and Belagavi.",
     "penaltiesNotice": "Offences involving illicit transit or bootlegging are penalized under Sections 32 and 34 of the Karnataka Excise Act, 1965.",
     "historyAndPolicy": "Karnataka established KSBCL in 2003 to eliminate spurious liquor syndicates and secure wholesale tax revenues. Bengaluru subsequently emerged as India’s craft brewing capital, developing pioneering microbrewery licensing norms that transformed the urban pub culture.",
@@ -247,7 +238,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       }
     ],
     "interstateTransitGuidance": "Vehicles arriving from Goa via Karwar, Chorla Ghat, or Belagavi face intensive excise inspections. Bringing duty-unpaid Goa liquor into Karnataka is strictly prohibited regardless of quantity; offenders face confiscation, vehicle detention, and compounding penalties under Section 34.",
-    "onlineDeliveryPolicy": "Online liquor delivery and app ordering are strictly illegal across Karnataka. The High Court of Karnataka dismissed petitions seeking online alcohol delivery, reaffirming that physical in-person sales at licensed premises are mandatory.",
+    "onlineDeliveryPolicy": "Online liquor delivery and app ordering are strictly illegal across Karnataka. The High Court of Karnataka dismissed petitions seeking online alcohol delivery, reaffirming that physical in-person sales at licensed premises are required.",
     "districtAndCityNuances": "Bengaluru Urban (BBMP limits) allows commercial pubs and microbreweries to operate until 1:00 AM on Fridays and Saturdays. Coastal and interior districts (Mangaluru, Udupi, Hubballi, Mysuru) adhere strictly to standard 10:30 PM / 11:00 PM closing curfews.",
     "bespokeFaqs": [
       {
@@ -256,7 +247,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Why is online liquor delivery strictly banned in Bangalore and Karnataka?",
-        "answer": "The High Court of Karnataka dismissed legal petitions seeking permission for app-based alcohol delivery, upholding the state government's policy that in-person retail sales at licensed premises are mandatory to prevent underage drinking and maintain verification standards."
+        "answer": "The High Court of Karnataka dismissed legal petitions seeking permission for app-based alcohol delivery, upholding the state government's policy that in-person retail sales at licensed premises are required to prevent underage drinking and maintain verification standards."
       },
       {
         "question": "What is the difference between CL-2 and CL-9 licenses in Karnataka?",
@@ -265,10 +256,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "question": "Can I bring alcohol from Goa into Karnataka by road or train?",
         "answer": "No. Transporting duty-unpaid liquor from Goa into Karnataka is illegal without a permit from KSBCL. State excise checkposts along the Western Ghats (Karwar, Chorla Ghat, and Belagavi) actively search vehicles and confiscate bottles."
-      },
-      {
-        "question": "Is Kannada Rajyotsava (1 November) a dry day across Karnataka?",
-        "answer": "Yes. 1 November is an official state dry day celebrating Kannada Rajyotsava (Karnataka Formation Day); all retail wine shops, CL-2 stores, and commercial bars remain closed statewide."
       }
     ]
   },
@@ -277,8 +264,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Rajasthan State Excise Department & RSBCL",
     "officialPortal": "https://rajexcise.gov.in",
     "retailModel": "RSBCL Wholesale & E-Auctioned Retail Wine Shops",
-    "statutorySummary": "Rajasthan regulates liquor distribution through the Rajasthan State Beverages Corporation Limited (RSBCL). The state is known for its strict statewide retail closing curfew: all licensed retail thekas and wine shops across all 50 districts must close doors at exactly 8:00 PM. Hotel bars and heritage dining establishments holding bar licenses may continue serving until 11:00 PM / 12:00 AM. The statutory drinking age in Rajasthan is 18 years under the Rajasthan Excise Act, 1950.",
-    "standingDryDaysSummary": "Rajasthan observes statutory dry days on Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the death anniversary of Mahatma Gandhi (30 Jan). Religious dry days include Mahaveer Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, Muharram, and Janmashtami. Localized closures are notified during Pushkar Fair in holy lake areas.",
+    "statutorySummary": "Rajasthan regulates liquor distribution through the Rajasthan State Beverages Corporation Limited (RSBCL). The state is known for its strict statewide retail closing curfew: all licensed retail thekas and wine shops across all 50 districts must close doors at exactly 8:00 PM. Hotel bars and heritage dining establishments holding bar licenses may continue serving until 11:00 PM / 12:00 AM. The regulatory drinking age in Rajasthan is 18 years under the Rajasthan Excise Act, 1950.",
     "transitAndPossessionRule": "Importing duty-unpaid liquor from Haryana or Punjab into Rajasthan is heavily policed along the Alwar, Bharatpur, Hanumangarh, and Sriganganagar borders. Maximum domestic possession is capped at 12 bottles of beer and 3 bottles of spirits per household.",
     "penaltiesNotice": "Bootlegging and illicit transit invite harsh penalties under Section 54 of the Rajasthan Excise Act, 1950, including vehicle impoundment and non-bailable criminal prosecution.",
     "historyAndPolicy": "Rajasthan implemented its iconic 8:00 PM retail curfew in 2008 to curb evening street drinking and domestic disturbances. The state balances strict retail restrictions with heritage hospitality tourism, permitting luxury palace hotels special exemptions.",
@@ -302,7 +288,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Occasional Permit",
         "name": "Destination Wedding Liquor Permit",
-        "description": "Mandatory single-day permit for hosting alcohol service at forts, palaces, and banquet lawns."
+        "description": "Required single-day permit for hosting alcohol service at forts, palaces, and banquet lawns."
       }
     ],
     "interstateTransitGuidance": "Interstate check-posts along Haryana (Bhiwadi, Neemrana, Behror) and Punjab (Sriganganagar) are equipped with CCTV and surveillance teams. Carrying commercial quantities of cheaper Haryana alcohol into Rajasthan is treated as organized tax evasion, punishable with vehicle confiscation.",
@@ -323,7 +309,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is the legal drinking age in Rajasthan?",
-        "answer": "Under the Rajasthan Excise Act, 1950, the statutory minimum legal drinking age in Rajasthan is 18 years, making it lower than Delhi (21), UP (21), or Punjab (25)."
+        "answer": "Under the Rajasthan Excise Act, 1950, the regulatory minimum legal drinking age in Rajasthan is 18 years, making it lower than Delhi (21), UP (21), or Punjab (25)."
       },
       {
         "question": "Can I carry liquor from Haryana into Rajasthan?",
@@ -336,8 +322,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Department of Excise and Taxation, Government of Punjab",
     "officialPortal": "https://excise.punjab.gov.in",
     "retailModel": "Auctioned Private Retail Licensing (L-2 Retail & L-14A Country Vends)",
-    "statutorySummary": "Punjab governs the liquor trade under the venerable Punjab Excise Act, 1914. Retail licenses are categorized into L-2 (IMFL/Foreign liquor) and L-14A (country liquor). Retail shops typically operate from 9:00 AM to 11:00 PM in municipal corporation limits (Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda). Under Section 26 of the Punjab Panchayati Raj Act, 1994, rural Gram Panchayats possess statutory authority to pass resolutions prohibiting liquor vends within village boundaries. The legal drinking age is 25 years.",
-    "standingDryDaysSummary": "Punjab enforces full statewide dry days on Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Guru Nanak Jayanti (Prakash Parv). Additional gazetted dry dates include Guru Tegh Bahadur Shaheedi Diwas, Guru Gobind Singh Jayanti, Mahavir Jayanti, and Bhagat Singh Martyrdom Day (23 March).",
+    "statutorySummary": "Punjab governs the liquor trade under the venerable Punjab Excise Act, 1914. Retail licenses are categorized into L-2 (IMFL/Foreign liquor) and L-14A (country liquor). Retail shops typically operate from 9:00 AM to 11:00 PM in municipal corporation limits (Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda). Under Section 26 of the Punjab Panchayati Raj Act, 1994, rural Gram Panchayats possess regulatory authority to pass resolutions prohibiting liquor vends within village boundaries. The legal drinking age is 25 years.",
     "transitAndPossessionRule": "An individual in Punjab may possess up to two bottles of IMFL/imported liquor without a permit, or larger quantities under a valid L-50 permit issued by the Excise Department. Transporting liquor from Chandigarh or Haryana without paying Punjab excise duty is illegal.",
     "penaltiesNotice": "Offences involving illicit transit, bootlegging, or distillation are prosecuted under Sections 61, 63, and 68 of the Punjab Excise Act, 1914.",
     "historyAndPolicy": "As one of India’s historic agricultural powerhouses, Punjab’s excise framework represents a major portion of state tax receipts. Progressive reforms have clamped down on spurious liquor networks through digital transport tracking and QR-code verification on all crates.",
@@ -361,7 +346,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "L-50",
         "name": "Domestic Liquor Storage Permit",
-        "description": "Official permit enabling private households to store higher quotas of alcohol legally."
+        "description": "Listed permit enabling private households to store higher quotas of alcohol legally."
       }
     ],
     "interstateTransitGuidance": "Check-posts between Chandigarh UT and Punjab (Zirakpur, Mohali border, Nayagaon) monitor traffic. Chandigarh alcohol carries lower local duties, and carrying un-manifested liquor into Punjab is strictly penalized under Section 61 with immediate seizure.",
@@ -370,11 +355,11 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "Why is the legal drinking age 25 in Punjab?",
-        "answer": "Under Section 29 of the Punjab Excise Act, 1914, the statutory minimum legal drinking age is 25 years. Selling alcohol to anyone under 25 or employing minors in licensed premises is a punishable criminal offence."
+        "answer": "Under Section 29 of the Punjab Excise Act, 1914, the regulatory minimum legal drinking age is 25 years. Selling alcohol to anyone under 25 or employing minors in licensed premises is a punishable criminal offence."
       },
       {
         "question": "Can rural Gram Panchayats ban liquor thekas in their village in Punjab?",
-        "answer": "Yes. Under Section 26 of the Punjab Panchayati Raj Act, 1994, any Gram Panchayat has the statutory right to pass a formal two-thirds majority resolution demanding that no retail liquor vend be opened within the territorial limits of their village."
+        "answer": "Yes. Under Section 26 of the Punjab Panchayati Raj Act, 1994, any Gram Panchayat has the regulatory right to pass a formal two-thirds majority resolution demanding that no retail liquor vend be opened within the territorial limits of their village."
       },
       {
         "question": "Is alcohol prohibited around the Golden Temple in Amritsar?",
@@ -396,7 +381,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://haryanatax.gov.in",
     "retailModel": "E-Tendered Private Retail Vends & Modern Walk-in Boutiques",
     "statutorySummary": "Haryana regulates its vibrant liquor market under the adapted Punjab Excise Act, 1914, and biennial state excise policies. Known for competitive excise pricing and premium retail infrastructure in Cyber City Gurugram and Faridabad, retail vends operate from 8:00 AM to 12:00 Midnight, with 24/7 retail options available in designated commercial hospitality zones. The legal drinking age in Haryana is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Haryana include Republic Day (26 Jan), Independence Day (15 Aug), and Gandhi Jayanti (2 Oct). Religious dry observances include Mahavir Jayanti, Guru Nanak Jayanti, and Eid-ul-Fitr. In addition, 48-hour election bans are enforced across assembly constituencies.",
     "transitAndPossessionRule": "Domestic possession is permitted up to 6 bottles of spirits (750ml) and 12 bottles of beer. However, transporting Haryana-duty liquor into neighboring Delhi or Uttar Pradesh is strictly restricted by those respective states to at most one bottle.",
     "penaltiesNotice": "Smuggling duty-evaded liquor into neighboring states or unlicensed retail is penalized under Section 61 of the Excise Act with stringent imprisonment and vehicle confiscation.",
     "historyAndPolicy": "After a brief, economically disruptive experiment with total prohibition in 1996-1998, Haryana reversed course to pioneer modern retail formats, corporate lounge licenses, and microbreweries in NCR cyber corridors.",
@@ -451,7 +435,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.wb.gov.in",
     "retailModel": "BEVCO Wholesale Monopoly & Licensed Private Off/On-Shops",
     "statutorySummary": "West Bengal administers alcohol taxation and distribution through the Directorate of Excise and the West Bengal State Beverages Corporation (BEVCO). Retail stores operate as \"Off-Shops\" (packaged sales) typically from 12:00 Noon to 10:00 PM (or 10:30 PM in Kolkata), while commercial bars and hotel lounges operate as \"On-Shops\". The minimum legal drinking age in West Bengal is 21 years.",
-    "standingDryDaysSummary": "Statewide statutory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the 10th day of Durga Puja (Bijoya Dashami). Religious dry days include Muharram and Dol Jatra (Holi, up to 2:00 PM). Additional local dry days are notified during assembly and municipal elections.",
     "transitAndPossessionRule": "Personal possession within West Bengal is permitted up to 12 bottles of beer and 4 bottles of spirits per adult. Cross-border transit into dry Bihar is strictly intercepted at Asansol, Barakar, and Malda border posts.",
     "penaltiesNotice": "Unlawful manufacturing, possession, or cross-border trafficking into Bihar invites prosecution under Sections 46 and 48 of the Bengal Excise Act, 1909.",
     "historyAndPolicy": "West Bengal operates a digitally advanced excise ecosystem known as e-Abgari, which tracks every consignment from bonded warehouse to retail shelf. The state also pioneered progressive home delivery frameworks and digitized brand registration.",
@@ -479,24 +462,20 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       }
     ],
     "interstateTransitGuidance": "West Bengal shares sensitive borders with dry Bihar and Jharkhand. Checkposts along the Grand Trunk Road and railway stations (Asansol, Siliguri) strictly monitor outbound luggage to prevent bootlegging into dry Bihar.",
-    "onlineDeliveryPolicy": "West Bengal is one of the few Indian states with an official framework for e-retail and home delivery via registered retail stores under the e-Abgari portal, subject to local municipal orders and verification.",
+    "onlineDeliveryPolicy": "West Bengal is one of the few Indian states with a framework for e-retail and home delivery via registered retail stores under the e-Abgari portal, subject to local municipal orders and verification.",
     "districtAndCityNuances": "Kolkata and Salt Lake feature historic colonial pub culture and late-night nightlife extensions in star hospitality hubs. Darjeeling and hill subdivisions operate tourism-friendly hotel lounges with winter seasonal timings.",
     "bespokeFaqs": [
       {
         "question": "Is online home delivery of liquor legal in Kolkata?",
-        "answer": "Yes. West Bengal is one of the few Indian states with an official regulatory framework for e-retail and doorstep delivery under the Directorate of Excise's e-Abgari portal, enabling licensed local retail off-shops to fulfill digital orders within municipal wards."
+        "answer": "Yes. West Bengal is one of the few Indian states with a regulatory framework for e-retail and doorstep delivery under the Directorate of Excise's e-Abgari portal, enabling licensed local retail off-shops to fulfill digital orders within municipal wards."
       },
       {
-        "question": "Are bars and restaurants in Kolkata open late night during Durga Puja and New Year?",
-        "answer": "Yes. During Durga Puja carnival celebrations and New Year festivities, the West Bengal government routinely issues special notifications allowing licensed hotel bars and restobars in Kolkata to operate until 2:00 AM or 4:00 AM."
-      },
-      {
-        "question": "Is Bijoya Dashami (Dussehra) a dry day across West Bengal?",
-        "answer": "Yes. The 10th day of Durga Puja (Bijoya Dashami) is an official state dry day across West Bengal, and all retail off-shops remain closed during idol immersion ceremonies."
+        "question": "Can hotel bars in Kolkata have extended hours during major holiday seasons?",
+        "answer": "The West Bengal excise authorities occasionally issue special hours notifications for licensed hotel bars and restobars during major holidays; check local announcements for current closing times."
       },
       {
         "question": "Can you take liquor purchased in West Bengal across the border into Bihar?",
-        "answer": "No. Bihar enforces complete statutory prohibition. Transporting even a single bottle of alcohol across the border via Asansol, Barakar, or Malda is treated as criminal bootlegging, resulting in immediate arrest and vehicle confiscation."
+        "answer": "No. Bihar enforces complete regulatory prohibition. Transporting even a single bottle of alcohol across the border via Asansol, Barakar, or Malda is treated as criminal bootlegging, resulting in immediate arrest and vehicle confiscation."
       }
     ]
   },
@@ -505,9 +484,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Commissioner of Excise, Government of Goa",
     "officialPortal": "https://goaexcise.gov.in",
     "retailModel": "Private Competitive Retail & Iconic Beach Shack Licenses",
-    "statutorySummary": "Goa regulates alcohol production, taxation, and consumption under the Goa Excise Duty Act, 1964. Renowned for its low excise duty structure and vibrant tourism economy, Goa boasts over 10,000 retail, bar, and beach shack licenses. Retail wine stores typically operate from 9:00 AM to 11:00 PM, while tourist beach shacks and nightlife clubs operate until 1:00 AM or later during peak season. The statutory minimum legal drinking age in Goa is 18 years.",
-    "standingDryDaysSummary": "Standing mandatory dry days in Goa include Republic Day (26 Jan), Independence Day (15 Aug), and Gandhi Jayanti (2 Oct). Statewide election polling days and counting days observe strict 48-hour dry curfews. Local temple and church feasts rarely require full dry days.",
-    "transitAndPossessionRule": "Under Goa state law, tourists may carry up to 2 bottles (750ml each) of IMFL or country liquor out of Goa only if they obtain an official Goa Excise Transit Permit (costing ~₹20-50). However, carrying this liquor into Maharashtra or Karnataka violates their respective state excise laws, where border checkposts routinely confiscate bottles.",
+    "statutorySummary": "Goa regulates alcohol production, taxation, and consumption under the Goa Excise Duty Act, 1964. Renowned for its low excise duty structure and vibrant tourism economy, Goa boasts over 10,000 retail, bar, and beach shack licenses. Retail wine stores typically operate from 9:00 AM to 11:00 PM, while tourist beach shacks and nightlife clubs operate until 1:00 AM or later during peak season. The regulatory minimum legal drinking age in Goa is 18 years.",
+    "transitAndPossessionRule": "Under Goa state law, tourists may carry up to 2 bottles (750ml each) of IMFL or country liquor out of Goa only if they obtain a Goa Excise Transit Permit (costing ~₹20-50). However, carrying this liquor into Maharashtra or Karnataka violates their respective state excise laws, where border checkposts routinely confiscate bottles.",
     "penaltiesNotice": "Unlawful manufacture, evasion of export duties, or carrying liquor outside Goa without a permit is penalized under Section 31 of the Goa Excise Duty Act, 1964.",
     "historyAndPolicy": "Inherited from Portuguese colonial administration, Goa retains a liberal commercial culture where Feni (distilled from cashew apples and coconut toddy) is protected as a heritage drink with GI (Geographical Indication) status.",
     "retailAndLicensingDetails": "Liquor retail in Goa is entirely private and competitive, featuring specialty wine supermarkets, neighborhood tavernas, and beachside shacks. Margins are competitive, and shelf prices are among the lowest in India.",
@@ -539,7 +517,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "Can I legally carry 2 bottles of alcohol out of Goa?",
-        "answer": "Under Goa state law, tourists may purchase an official Goa Excise Transit Permit (costing ~₹20–₹50) to export up to 2 bottles (750ml each). However, this permit is only recognized if your destination state allows import. Neighboring Maharashtra and Karnataka strictly ban importing Goa liquor, and their highway checkposts at Banda and Majali routinely confiscate bottles."
+        "answer": "Under Goa state law, tourists may purchase a Goa Excise Transit Permit (costing ~₹20–₹50) to export up to 2 bottles (750ml each). However, this permit is only recognized if your destination state allows import. Neighboring Maharashtra and Karnataka strictly ban importing Goa liquor, and their highway checkposts at Banda and Majali routinely confiscate bottles."
       },
       {
         "question": "Is drinking alcohol allowed on beaches in Goa?",
@@ -551,11 +529,11 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is Feni, and what is its legal status in Goa?",
-        "answer": "Feni is Goa's traditional heritage spirit distilled from cashew apples or coconut toddy. It holds official Geographical Indication (GI) status and is classified as a 'Heritage Liquor' under the Goa Excise Duty Act, exempt from standard foreign liquor tax restrictions."
+        "answer": "Feni is Goa's traditional heritage spirit distilled from cashew apples or coconut toddy. It holds listed Geographical Indication (GI) status and is classified as a 'Heritage Liquor' under the Goa Excise Duty Act, exempt from standard foreign liquor tax restrictions."
       },
       {
         "question": "What is the legal drinking age in Goa?",
-        "answer": "The statutory minimum legal drinking age in Goa is 18 years, which is the lowest in India alongside Rajasthan and Puducherry."
+        "answer": "The regulatory minimum legal drinking age in Goa is 18 years, which is the lowest in India alongside Rajasthan and Puducherry."
       }
     ]
   },
@@ -565,9 +543,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.telangana.gov.in",
     "retailModel": "TSBCL Wholesale Monopoly & Biennial Licensed A4 Wine Shops",
     "statutorySummary": "Telangana administers alcohol production and retail via the Prohibition & Excise Department and Telangana State Beverages Corporation Limited (TSBCL). Retail A4 wine shops are allocated every two years through a transparent online lottery. In the Greater Hyderabad Municipal Corporation (GHMC) area, retail wine shops operate from 10:00 AM to 11:00 PM, while in other districts they close at 10:00 PM. The minimum legal drinking age in Telangana is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Telangana include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Mahatma Gandhi Martyrdom Day (30 Jan). Religious dry days include Mahavir Jayanti, Good Friday, Eid-ul-Fitr, Muharram, and Milad-un-Nabi.",
     "transitAndPossessionRule": "An individual can legally possess up to 6 bottles of beer (650ml each) and 2 litres of foreign liquor/spirits for domestic consumption. Transit from neighboring states without TSBCL authorization is prohibited.",
-    "penaltiesNotice": "Bootlegging, illicit distillation, or non-duty transit invites prosecution under Section 34 of the Telangana Excise Act, 1968, with mandatory prison sentences and vehicle seizure.",
+    "penaltiesNotice": "Bootlegging, illicit distillation, or non-duty transit invites prosecution under Section 34 of the Telangana Excise Act, 1968, with required prison sentences and vehicle seizure.",
     "historyAndPolicy": "Following the bifurcation of Andhra Pradesh in 2014, Telangana developed an independent excise revenue powerhouse. Hyderabad emerged as a booming tech nightlife hub with progressive microbrewery regulations and extended urban operating windows.",
     "retailAndLicensingDetails": "A4 retail shops are auctioned via high-volume lottery draws. The state also licenses microbreweries, 2B bars, and specialized airport duty-free and corporate lounge outlets.",
     "licenseCategories": [
@@ -620,7 +597,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://tasmac.co.in",
     "retailModel": "100% State Corporation Retail Monopoly (TASMAC)",
     "statutorySummary": "In Tamil Nadu, the wholesale procurement and retail distribution of alcohol is entirely monopolized by the state-run Tamil Nadu State Marketing Corporation (TASMAC). Private retail wine stores and independent thekas are completely illegal. All ~4,800 TASMAC retail shops operate strictly between 12:00 PM (Noon) and 10:00 PM across all 38 districts. The minimum legal drinking age in Tamil Nadu is 21 years.",
-    "standingDryDaysSummary": "Tamil Nadu enforces complete statewide dry-day closures on Gandhi Jayanti (2 Oct), Tiruvalluvar Day (16 Jan), Mahavir Jayanti, Nabigal Nayagam (Milad-un-Nabi), Vaikunda Ekadasi, Republic Day (26 Jan), and Independence Day (15 Aug). Strict 48-hour dry curfews apply during assembly and parliamentary elections.",
     "transitAndPossessionRule": "Importing liquor from outside Tamil Nadu (especially cheap duty-free alcohol from neighboring Puducherry) is strictly prohibited. Carrying non-TASMAC duty liquor into Tamil Nadu results in immediate vehicle impoundment and criminal booking under the Prohibition Act.",
     "penaltiesNotice": "Offences involving bootlegging or smuggling liquor into Tamil Nadu are prosecuted under Section 4(1) of the Tamil Nadu Prohibition Act, 1937, carrying non-bailable arrest and asset forfeiture.",
     "historyAndPolicy": "Tamil Nadu enacted total prohibition under C. Rajagopalachari in 1937. While policy oscillated between dry and wet regimes, the state established a complete government retail monopoly through TASMAC in 2003 under Section 17C, ending private cartels.",
@@ -674,8 +650,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Excise Department, Government of Kerala & KSBC (BEVCO)",
     "officialPortal": "https://keralaexcise.gov.in",
     "retailModel": "100% State Corporation Retail (BEVCO & Consumerfed) + Toddy Shops",
-    "statutorySummary": "Kerala manages alcohol distribution through the state-owned Kerala State Beverages Corporation (KSBC / BEVCO) and Consumerfed. Private retail liquor shops are prohibited. Standard retail outlets operate between 10:00 AM and 9:00 PM. Uniquely, the 1st of every calendar month is a mandatory statutory dry day (\"Pay Day Rule\") across the entire state. The legal drinking age in Kerala is 23 years under the Abkari Act.",
-    "standingDryDaysSummary": "Kerala observes mandatory dry days on the 1st of every calendar month (Pay Day), Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Sree Narayana Guru Samadhi Day (21 Sept), and Sree Narayana Guru Jayanti. Bar service is also barred on voting and counting days.",
+    "statutorySummary": "Kerala manages alcohol distribution through the state-owned Kerala State Beverages Corporation (KSBC / BEVCO) and Consumerfed. Private retail liquor shops are not permitted. Standard retail outlets operate between 10:00 AM and 9:00 PM. Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar above for listed dates. The legal drinking age in Kerala is 23 years under the Abkari Act.",
     "transitAndPossessionRule": "An individual can possess up to 3 litres of foreign liquor, 7.8 litres of beer, and 2.5 litres of toddy with proof of BEVCO purchase. Bringing alcohol from Mahe (Puducherry enclave), Goa, or Tamil Nadu without paying Kerala excise duty is strictly barred.",
     "penaltiesNotice": "Offences under the Kerala Abkari Act carry severe penalties, including non-bailable arrest under Section 55 and rigorous imprisonment for up to 10 years for smuggling spurious or duty-evaded liquor.",
     "historyAndPolicy": "Kerala’s excise policy has oscillated between prohibitionist reforms and revenue pragmatism. The 2014 policy closed hundreds of non-standard bars, restricting bar licenses strictly to 3-star, 4-star, and 5-star hotels, alongside licensed beer and wine parlours.",
@@ -689,7 +664,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "FL-3",
         "name": "Star Hotel Bar License",
-        "description": "Full liquor service restricted to verified 3-star, 4-star, and 5-star hotels (11:00 AM – 11:00 PM)."
+        "description": "Full liquor service restricted to licensed 3-star, 4-star, and 5-star hotels (11:00 AM – 11:00 PM)."
       },
       {
         "code": "FL-11",
@@ -703,12 +678,12 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       }
     ],
     "interstateTransitGuidance": "Excise check-posts at Walayar (Tamil Nadu border) and Thalapady / Kasaragod (Karnataka border) conduct systematic vehicle inspections. Mahe enclave borders are especially monitored to stop cheaper UT liquor inflows into Kannur and Kozhikode.",
-    "onlineDeliveryPolicy": "Doorstep home delivery is prohibited. BEVCO operates an online queue token system (BevQ during special circumstances), but customer pick-up in person is mandatory.",
+    "onlineDeliveryPolicy": "Doorstep home delivery is prohibited. BEVCO operates an online queue token system (BevQ during special circumstances), but customer pick-up in person is required.",
     "districtAndCityNuances": "Pilgrimage zones surrounding Sabarimala (Pathanamthitta district) and Guruvayur observe local alcohol-free restrictions during temple festivals. Kochi and Thiruvananthapuram feature high-end star hotel lounges.",
     "bespokeFaqs": [
       {
         "question": "Why is the 1st of every month a dry day in Kerala?",
-        "answer": "Known as the \"Pay Day Rule\", Kerala enforces a statutory dry day on the first calendar day of every month across the state to protect household wages and prevent immediate alcohol spending on salary days."
+        "answer": "Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar above for listed dates."
       },
       {
         "question": "Why is the legal drinking age 23 in Kerala?",
@@ -720,7 +695,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Are traditional Toddy Shops open on dry days in Kerala?",
-        "answer": "No. Licensed Toddy Shops (TS) that tap and sell fresh coconut and palm toddy must remain completely shut on all official dry days, including the 1st of every month."
+        "answer": "No. Licensed Toddy Shops (TS) that tap and sell fresh coconut and palm toddy remain closed on listed dry days."
       }
     ]
   },
@@ -728,9 +703,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "actName": "Bihar Prohibition and Excise Act, 2016 (as amended 2022)",
     "regulatoryAuthority": "Excise, Prohibition and Registration Department, Government of Bihar",
     "officialPortal": "https://state.bihar.gov.in/prohibition",
-    "retailModel": "100% Total Statewide Statutory Prohibition (Sharab-Bandi)",
-    "statutorySummary": "Bihar is under complete statewide statutory alcohol prohibition enacted on 5 April 2016. The manufacture, bottling, distribution, transportation, sale, purchase, possession, and consumption of all forms of alcoholic beverages (including beer, wine, IMFL, and country liquor) are strictly prohibited and criminalized. All retail vends, bars, and commercial licenses stand permanently abolished. There is no legal drinking age; alcohol is illegal for all individuals.",
-    "standingDryDaysSummary": "Because total statutory prohibition is enforced 365 days a year, every single calendar day is a mandatory dry day across all 38 districts of Bihar.",
+    "retailModel": "100% Total Statewide Regulatory Prohibition (Sharab-Bandi)",
+    "statutorySummary": "Bihar is under complete statewide regulatory alcohol prohibition enacted on 5 April 2016. The manufacture, bottling, distribution, transportation, sale, purchase, possession, and consumption of all forms of alcoholic beverages (including beer, wine, IMFL, and country liquor) are strictly prohibited and criminalized. All retail vends, bars, and commercial licenses stand permanently abolished. There is no legal drinking age; alcohol is illegal for all individuals.",
     "transitAndPossessionRule": "Zero tolerance. Carrying even a single bottle of alcohol across the border into Bihar from Uttar Pradesh, Jharkhand, West Bengal, or Nepal is a criminal offence. Police and excise flying squads deploy breathalyzers, vehicle scanners, and sniffer dogs at all state entry points.",
     "penaltiesNotice": "Violations are prosecuted under the Bihar Prohibition and Excise Act, 2016. First-time consumption carries a compoundable fine of ₹2,000–₹5,000 (or mandatory simple imprisonment), while repeat offenders, commercial bootleggers, and transporters face non-bailable arrest, minimum 5–10 years imprisonment, and mandatory vehicle confiscation.",
     "historyAndPolicy": "Enacted under Chief Minister Nitish Kumar in 2016 following a grassroots anti-liquor movement by rural women, the prohibition act represents the strictest temperance legislation in contemporary India. Subsequent amendments in 2022 provided compoundable fines for first-time casual drinkers to ease judicial caseloads.",
@@ -738,7 +712,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "licenseCategories": [
       {
         "code": "N/A",
-        "name": "Total Statutory Prohibition",
+        "name": "Total Regulatory Prohibition",
         "description": "All commercial retail, bar, and hospitality liquor licenses are abolished and null statewide."
       },
       {
@@ -773,9 +747,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "actName": "Gujarat Prohibition Act, 1949 (formerly Bombay Prohibition Act, 1949)",
     "regulatoryAuthority": "Directorate of Prohibition and Excise, Government of Gujarat",
     "officialPortal": "https://eps.gujaratexcise.gujarat.gov.in",
-    "retailModel": "Statutory Prohibition with Certified Tourist & Health Permits",
-    "statutorySummary": "Gujarat has enforced statutory prohibition since its formation as a tribute to Mahatma Gandhi. However, unlike Bihar, Gujarat incorporates a sophisticated legal permit mechanism. Domestic tourists from other states, international travelers, and resident medical permit holders can legally purchase and consume alcohol through ~70 authorized hotel wine counters located inside certified 4-star and 5-star hotels across the state.",
-    "standingDryDaysSummary": "Public commercial retail is permanently closed. While permit counters inside star hotels operate during designated hours, they observe mandatory closures on national dry days: Republic Day (26 Jan), Independence Day (15 Aug), and Gandhi Jayanti (2 Oct).",
+    "retailModel": "Regulatory Prohibition with Certified Tourist & Health Permits",
+    "statutorySummary": "Gujarat has enforced regulatory prohibition since its formation as a tribute to Mahatma Gandhi. However, unlike Bihar, Gujarat incorporates a sophisticated legal permit mechanism. Domestic tourists from other states, international travelers, and resident medical permit holders can legally purchase and consume alcohol through ~70 authorized hotel wine counters located inside certified 4-star and 5-star hotels across the state.",
     "transitAndPossessionRule": "Possessing alcohol without a valid digital Gujarat excise permit is illegal. Domestic tourists can apply online for a 30-day Tourist Liquor Permit (Form E) upon presenting travel tickets and proof of residence outside Gujarat. Each permit allows purchase of up to 4 units of liquor per calendar month.",
     "penaltiesNotice": "Unlawful possession, transport, or consumption without a permit is punishable under Section 65 and 66 of the Gujarat Prohibition Act, with imprisonment of up to 3 years and heavy fines.",
     "historyAndPolicy": "Gujarat has maintained temperance policies since 1960. In December 2023, Gujarat introduced a major regulatory landmark by exempting the Gujarat International Finance Tec-City (GIFT City) in Gandhinagar, allowing authorized employees and visitors to consume alcohol in designated food and beverage areas.",
@@ -808,11 +781,11 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "How can a domestic tourist get a liquor permit in Gujarat?",
-        "answer": "Domestic tourists from other Indian states can apply online via the official Gujarat Excise portal (eps.gujaratexcise.gujarat.gov.in) for a 30-day Tourist Liquor Permit (Form E) by uploading valid travel tickets and proof of out-of-state residence."
+        "answer": "Domestic tourists from other Indian states can apply online via the Gujarat Excise portal (eps.gujaratexcise.gujarat.gov.in) for a 30-day Tourist Liquor Permit (Form E) by uploading valid travel tickets and proof of out-of-state residence."
       },
       {
         "question": "Can you drink alcohol in GIFT City Gandhinagar?",
-        "answer": "Yes. In December 2023, Gujarat introduced a special regulatory exemption allowing certified employees and authorized official visitors to consume alcohol in designated food and beverage areas within the GIFT City financial zone."
+        "answer": "Yes. In December 2023, Gujarat introduced a special regulatory exemption allowing certified employees and authorized visitors to consume alcohol in designated food and beverage areas within the GIFT City financial zone."
       },
       {
         "question": "Where can permit holders buy alcohol in Gujarat?",
@@ -828,9 +801,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "actName": "Nagaland Liquor Total Prohibition (NLTP) Act, 1989",
     "regulatoryAuthority": "Department of Excise and Prohibition, Government of Nagaland",
     "officialPortal": "https://excise.nagaland.gov.in",
-    "retailModel": "100% Total Statutory Prohibition (NLTP)",
+    "retailModel": "100% Total Regulatory Prohibition (NLTP)",
     "statutorySummary": "Nagaland enforces statewide statutory prohibition under the Nagaland Liquor Total Prohibition (NLTP) Act, 1989. Enacted following decades of advocacy by the Nagaland Baptist Church Council (NBCC) and women’s organizations, the act outlaws the import, transport, manufacture, sale, purchase, and possession of alcoholic beverages throughout the state.",
-    "standingDryDaysSummary": "Every day of the year is a mandatory dry day across all districts of Nagaland under the NLTP Act.",
     "transitAndPossessionRule": "All commercial liquor possession and transit are prohibited. Limited exceptions apply solely to military messes, paramilitary establishments, and civil medical permits issued under certified medical conditions.",
     "penaltiesNotice": "Offences are prosecuted under Sections 44 and 45 of the NLTP Act, 1989, carrying rigorous imprisonment of up to 3 years and heavy fines.",
     "historyAndPolicy": "While the NLTP Act has been in force for over 35 years, ongoing policy discussions between the state government, civic bodies, and church organizations continue to examine health impacts and revenue losses along the Assam border.",
@@ -857,7 +829,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Are there any exemptions under the NLTP Act in Nagaland?",
-        "answer": "Strict statutory exemptions apply solely to armed forces cantonment messes, paramilitary establishments, and civil medical permits issued under verified health conditions by a civil medical board."
+        "answer": "Strict regulatory exemptions apply solely to armed forces cantonment messes, paramilitary establishments, and civil medical permits issued under licensed health conditions by a civil medical board."
       },
       {
         "question": "Can tourists bring alcohol into Nagaland?",
@@ -869,9 +841,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "actName": "Mizoram Liquor (Prohibition) Act, 2019",
     "regulatoryAuthority": "Excise & Narcotics Department, Government of Mizoram",
     "officialPortal": "https://excise.mizoram.gov.in",
-    "retailModel": "Statutory Prohibition with Strict Medical & Defense Exemptions",
+    "retailModel": "Regulatory Prohibition with Strict Medical & Defense Exemptions",
     "statutorySummary": "Mizoram enforces prohibition under the Mizoram Liquor (Prohibition) Act, 2019, which repealed the short-lived 2014 regulatory framework. The sale, purchase, possession, and consumption of alcohol are illegal across the state, supported strongly by church organizations and civil society groups such as the Central Young Mizo Association (CYMA).",
-    "standingDryDaysSummary": "Every calendar day is a statutory dry day across all 11 districts of Mizoram.",
     "transitAndPossessionRule": "Carrying alcohol into Mizoram is prohibited. Strict exceptions apply only to defense canteens and certified medical prescriptions approved by the Excise & Narcotics Commissioner.",
     "penaltiesNotice": "Violations are penalized under the 2019 Act with imprisonment of up to 5 years and fines of up to ₹1,00,000.",
     "historyAndPolicy": "Mizoram originally enacted total prohibition under the MLPC Act in 1997. After replacing it with a regulated license system in 2014, public debate on health and road safety led the state legislature to return to prohibition in 2019.",
@@ -885,7 +856,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Medical Permit",
         "name": "Civil Surgeon Health Exemption",
-        "description": "Strict prescription permits issued on verified medical grounds."
+        "description": "Strict prescription permits issued on licensed medical grounds."
       }
     ],
     "interstateTransitGuidance": "Excise check-posts along the Assam border (Vairengte) and Tripura border (Kanhmun) inspect vehicles to intercept illicit inflows.",
@@ -911,8 +882,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Department of Excise, Union Territory of Lakshadweep Administration",
     "officialPortal": "https://lakshadweep.gov.in",
     "retailModel": "Island Prohibition with Exclusive Bangaram Tourist Resort Exemption",
-    "statutorySummary": "Lakshadweep enforces total statutory prohibition across all 10 of its inhabited islands (including Kavaratti, Agatti, Amini, Andrott, and Minicoy) under the Lakshadweep Prohibition Regulation, 1979, respecting local cultural traditions. However, the uninhabited island resort of Bangaram operates an exclusive tourist bar license catering to visiting domestic and international travelers.",
-    "standingDryDaysSummary": "All inhabited islands observe permanent dry days 365 days a year. The licensed resort bar on Bangaram island observes mandatory closures on national dry days (26 Jan, 15 Aug, 2 Oct).",
+    "statutorySummary": "Liquor sale is heavily restricted; check locally before travelling. Commercial retail is generally unavailable on inhabited islands, while the resort island of Bangaram has operated a tourist bar catering to visiting travelers.",
     "transitAndPossessionRule": "Carrying alcohol to any inhabited island in Lakshadweep is completely illegal. Passenger baggage arriving via flights at Agatti Airport or passenger ships from Kochi is screened at arrival terminals.",
     "penaltiesNotice": "Illegal possession or transport is punishable under the Lakshadweep Prohibition Regulation, 1979, with imprisonment and immediate seizure.",
     "historyAndPolicy": "Administered under special constitutional protections for tribal and island populations, Lakshadweep balances conservative island norms with targeted eco-tourism revenue on uninhabited coral atolls.",
@@ -935,7 +905,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "Is alcohol banned across the Lakshadweep islands?",
-        "answer": "Yes. All 10 inhabited islands (including Kavaratti and Agatti) enforce total statutory prohibition under the Lakshadweep Prohibition Regulation, 1979, to respect local cultural traditions."
+        "answer": "Liquor sale is heavily restricted; check locally before travelling."
       },
       {
         "question": "Where can tourists drink alcohol in Lakshadweep?",
@@ -953,9 +923,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.ap.gov.in",
     "retailModel": "Transparent E-Lottery Private Retail Vends & Premium Stores",
     "statutorySummary": "Andhra Pradesh returned to a private retail licensing framework in October 2024, allocating over 3,300 retail shops across 26 districts through a transparent lottery system. Wholesale procurement remains centralized under the Andhra Pradesh Beverages Corporation Limited (APBCL). Standard retail shops operate from 10:00 AM to 10:00 PM. The minimum legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Andhra Pradesh include Republic Day (26 Jan), Independence Day (15 Aug), and Gandhi Jayanti (2 Oct). Major religious observances include Mahavir Jayanti, Good Friday, Eid-ul-Fitr, and Muharram. Election polling windows enforce 48-hour section 135C bans.",
     "transitAndPossessionRule": "Personal possession is capped at 3 bottles of IMFL/spirits and 6 bottles of beer per person without a special permit. Transport across borders from Telangana, Karnataka, or Odisha requires duty documentation.",
-    "penaltiesNotice": "Smuggling duty-evaded liquor or illicit brewing is penalized under Sections 34 and 37 of the AP Excise Act, 1968, with mandatory imprisonment and asset attachment.",
+    "penaltiesNotice": "Smuggling duty-evaded liquor or illicit brewing is penalized under Sections 34 and 37 of the AP Excise Act, 1968, with required imprisonment and asset attachment.",
     "historyAndPolicy": "After managing retail operations through government-run counters between 2019 and 2024, Andhra Pradesh reformed its excise regime in 2024 to restore private retail, eliminate brand shortages, and re-introduce popular national and international labels at competitive rates.",
     "retailAndLicensingDetails": "Retailers purchase stock solely from APBCL depots. The state licenses private off-shops, premium walk-in stores in commercial malls, and commercial 2B bars.",
     "licenseCategories": [
@@ -982,7 +951,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     ],
     "interstateTransitGuidance": "Check-posts along the Telangana border (Garikapadu, Ramapuram), Karnataka border (Madakasira), and Tamil Nadu border monitor commercial traffic. Transit of duty-unpaid liquor is strictly prohibited.",
     "onlineDeliveryPolicy": "Home delivery of liquor is not permitted in Andhra Pradesh.",
-    "districtAndCityNuances": "Tirupati holy town and the entire Tirumala sacred hill perimeter are strictly alcohol-free zones under Tirumala Tirupati Devasthanams (TTD) statutory regulations. Visakhapatnam and Vijayawada feature active commercial bar cultures.",
+    "districtAndCityNuances": "Tirupati holy town and the entire Tirumala sacred hill perimeter are strictly alcohol-free zones under Tirumala Tirupati Devasthanams (TTD) regulatory regulations. Visakhapatnam and Vijayawada feature active commercial bar cultures.",
     "bespokeFaqs": [
       {
         "question": "Are liquor shops in Andhra Pradesh run by government or private vendors?",
@@ -990,7 +959,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Is alcohol completely banned in Tirupati and Tirumala?",
-        "answer": "Yes. The sacred Tirumala hill shrine and surrounding pilgrim zones enforce absolute alcohol prohibition under statutory Tirumala Tirupati Devasthanams (TTD) regulations."
+        "answer": "Yes. The sacred Tirumala hill shrine and surrounding pilgrim zones enforce absolute alcohol prohibition under regulatory Tirumala Tirupati Devasthanams (TTD) regulations."
       },
       {
         "question": "What are retail wine shop timings in Andhra Pradesh?",
@@ -1004,7 +973,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.mp.gov.in",
     "retailModel": "Auctioned Composite Retail Vends (IMFL + Country Liquor)",
     "statutorySummary": "Madhya Pradesh governs alcohol retail through the Excise Commissionerate in Gwalior under the MP Excise Act, 1915. In 2022, MP introduced \"Composite Liquor Vends\", allowing both Indian Made Foreign Liquor (IMFL) and country liquor to be sold under a single retail counter. In 2023, the state abolished on-premise drinking enclosures (ahatas) attached to vends. Retail stores operate from 9:30 AM to 11:30 PM. The minimum legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Statewide mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the death anniversary of Mahatma Gandhi (30 Jan). Religious dry days include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Muharram.",
     "transitAndPossessionRule": "An individual can possess up to 4 bottles of spirits and 12 bottles of beer for domestic use. Bringing non-MP duty-paid liquor from Rajasthan, Uttar Pradesh, or Maharashtra is strictly illegal.",
     "penaltiesNotice": "Offences involving illicit transit or bootlegging are prosecuted under Section 34 of the MP Excise Act, 1915, carrying non-bailable arrest and vehicle impoundment.",
     "historyAndPolicy": "Madhya Pradesh has systematically streamlined retail licensing through e-tenders while responding to public welfare demands by closing attached ahatas and imposing religious buffer zones around sacred rivers and temple corridors.",
@@ -1055,7 +1023,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.odisha.gov.in",
     "retailModel": "OSBC Wholesale Monopoly & E-Auctioned Off-Shops and On-Shops",
     "statutorySummary": "Odisha regulates wholesale liquor procurement and distribution through the Odisha State Beverages Corporation (OSBC). Retail sales are conducted through private licensed \"Off-Shops\" (packaged sales) and \"On-Shops\" (restaurant bars). In municipal areas, retail off-shops operate from 10:30 AM to 10:30 PM. The minimum legal drinking age in Odisha is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Odisha include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Utkal Divas (1 April). Major religious observances include Mahavir Jayanti, Buddha Purnima, Good Friday, Eid-ul-Fitr, and Muharram. Localized dry days are enforced during the annual Puri Ratha Yatra.",
     "transitAndPossessionRule": "Personal domestic possession is capped at 3 bottles of spirits (750ml each) and 6 bottles of beer. Bringing untaxed liquor across borders from West Bengal or Andhra Pradesh is strictly prohibited.",
     "penaltiesNotice": "Unlawful manufacturing, possession, or cross-border trafficking is penalized under Section 52 of the Odisha Excise Act, 2008.",
     "historyAndPolicy": "Odisha modernized its excise operations through digital portal integration (e-Abkari Odisha), ensuring end-to-end QR-code tracking of bottles from OSBC central depots to retail shelves.",
@@ -1106,10 +1073,9 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.cg.nic.in",
     "retailModel": "100% State Corporation Retail Monopoly (CSMCL)",
     "statutorySummary": "Chhattisgarh manages retail liquor distribution exclusively through the state-owned Chhattisgarh State Marketing Corporation Limited (CSMCL). All private retail wine shops and thekas are prohibited. Government-managed counters operate strictly from 10:00 AM to 10:00 PM across all 33 districts. The legal drinking age in Chhattisgarh is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Chhattisgarh include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Chhattisgarh Foundation Day (1 Nov). Major religious dry days include Mahavir Jayanti, Guru Ghasidas Jayanti (18 Dec), Eid-ul-Fitr, and Muharram.",
     "transitAndPossessionRule": "An individual can possess up to 3 bottles of IMFL and 6 bottles of beer purchased from authorized CSMCL vends with a valid cash receipt. Cross-border transit from MP, Odisha, or Maharashtra is prohibited.",
     "penaltiesNotice": "Violations are prosecuted under Section 34 of the Chhattisgarh Excise Act, carrying non-bailable arrest and vehicle forfeiture for non-duty liquor transport.",
-    "historyAndPolicy": "Formed in 2000, Chhattisgarh created CSMCL in 2017 to eliminate private retail cartels and enforce uniform pricing. Special statutory provisions under PESA empower tribal Gram Sabhas in Bastar and Surguja to regulate traditional local brewing.",
+    "historyAndPolicy": "Formed in 2000, Chhattisgarh created CSMCL in 2017 to eliminate private retail cartels and enforce uniform pricing. Special regulatory provisions under PESA empower tribal Gram Sabhas in Bastar and Surguja to regulate traditional local brewing.",
     "retailAndLicensingDetails": "CSMCL operates standardized government counters for foreign liquor and country liquor. Private bars operate under commercial FL-3 licenses in recognized hotels.",
     "licenseCategories": [
       {
@@ -1147,7 +1113,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is the legal drinking age in Chhattisgarh?",
-        "answer": "The statutory minimum legal drinking age in Chhattisgarh is 21 years under the Chhattisgarh Excise Act."
+        "answer": "The regulatory minimum legal drinking age in Chhattisgarh is 21 years under the Chhattisgarh Excise Act."
       }
     ]
   },
@@ -1157,7 +1123,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.jharkhand.gov.in",
     "retailModel": "Government-Controlled Retail Managed via JSBCL",
     "statutorySummary": "Jharkhand manages wholesale and retail liquor distribution through the Jharkhand State Beverages Corporation Limited (JSBCL). Retail shops operate through contracted placement agencies under government oversight from 10:00 AM to 10:00 PM. Commercial bars in urban centers operate under valid on-premise licenses. The minimum legal drinking age in Jharkhand is 21 years.",
-    "standingDryDaysSummary": "Statewide mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Jharkhand Foundation Day (15 Nov). Religious dry days include Mahavir Jayanti, Karma Puja, Good Friday, Eid-ul-Fitr, and Muharram.",
     "transitAndPossessionRule": "Personal possession is capped at 3 bottles of IMFL and 6 bottles of beer with valid JSBCL purchase receipts. Carrying liquor across the northern border into dry Bihar is strictly prohibited and heavily monitored.",
     "penaltiesNotice": "Offences involving bootlegging or cross-border smuggling into Bihar are penalized under Section 47 of the Jharkhand Excise Act, 1915.",
     "historyAndPolicy": "Jharkhand transitioned between private auctions and state-managed JSBCL vends to ensure consistent revenue receipts and curb illegal smuggling networks along the extensive border shared with dry Bihar.",
@@ -1208,7 +1173,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.assam.gov.in",
     "retailModel": "Licensed Private Off-Shops and On-Shops",
     "statutorySummary": "Assam regulates alcohol production and retail under the Assam Excise Act, 2000. As the commercial engine of Northeast India, Assam features licensed private \"Off-Shops\" (packaged retail) operating from 10:00 AM to 10:00 PM (extended to 11:00 PM in municipal corporation areas). Commercial bars and hotel lounges operate as \"On-Shops\". The minimum legal drinking age in Assam is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Assam include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the martyrdom anniversary of Mahatma Gandhi (30 Jan). Major cultural and religious dry days include Magh Bihu, Rongali Bihu, Mahavir Jayanti, and Eid-ul-Fitr.",
     "transitAndPossessionRule": "An individual can possess up to 12 bottles of beer and 3 bottles of IMFL with valid proof of purchase. Transporting duty-unpaid liquor across borders from Meghalaya or Arunachal Pradesh is strictly prohibited.",
     "penaltiesNotice": "Unlawful manufacturing, possession, or cross-border smuggling is penalized under Sections 53 and 54 of the Assam Excise Act, 2000.",
     "historyAndPolicy": "Assam modernized its excise infrastructure with end-to-end digital tracking (e-Excise Assam), automating permit issuance, brand registration, and warehouse dispatches across the Brahmaputra valley.",
@@ -1244,10 +1208,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
         "answer": "Yes. In Guwahati municipal corporation areas, licensed restobars, pubs, and microbreweries are permitted to operate until 11:30 PM."
       },
       {
-        "question": "What are the dry days during Bihu in Assam?",
-        "answer": "Magh Bihu (Uruka) and designated Rongali Bihu festival days observe official dry day closures notified by district commissioners."
-      },
-      {
         "question": "Can I bring liquor from Meghalaya into Assam without paying duty?",
         "answer": "No. Transporting duty-unpaid liquor across the Khanapara or Jorabat border checkpoints without an Assam Excise transit pass is strictly illegal and subject to seizure."
       }
@@ -1259,7 +1219,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://hptax.gov.in",
     "retailModel": "Auctioned Private Retail Vends (L-2) & Tourist Hospitality Bars",
     "statutorySummary": "Himachal Pradesh regulates the liquor trade under the Himachal Pradesh Excise Act, 2011. Known for its mountain tourism economy, retail L-2 shops operate from 9:00 AM to 10:00 PM (or 11:00 PM in peak tourist zones). Hotel bars and resort lounges operate under specialized hospitality licenses. The minimum legal drinking age in Himachal Pradesh is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Himachal Day (15 April). Religious dry days include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Ram Navami.",
     "transitAndPossessionRule": "Tourists may possess up to 2 bottles of spirits (750ml) and 6 bottles of beer for personal use. Transporting commercial duty-unpaid liquor from Chandigarh or Punjab across border checkposts is strictly illegal.",
     "penaltiesNotice": "Offences involving bootlegging or unauthorized transport are prosecuted under Section 39 of the HP Excise Act, 2011.",
     "historyAndPolicy": "Himachal Pradesh has fostered high-end mountain tourism, fruit wine production, and craft microbreweries in scenic hill stations like Shimla, Manali, and Dharamshala, while safeguarding revenue receipts.",
@@ -1309,8 +1268,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Excise Department, Government of Uttarakhand",
     "officialPortal": "https://excise.uk.gov.in",
     "retailModel": "Auctioned Private Retail Vends & Strict Pilgrimage Dry Zones",
-    "statutorySummary": "Uttarakhand regulates alcohol distribution under the Uttarakhand Excise Act, 2001. The state operates a dual regulatory philosophy: thriving hospitality licensing in tourist corridors (Dehradun, Mussoorie, Nainital) balanced with complete statutory prohibition across sacred pilgrimage sanctuaries (Haridwar, Rishikesh, Char Dham). Retail shops operate from 10:00 AM to 10:00 PM. The minimum legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Uttarakhand State Foundation Day (9 Nov). Religious dry days include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Rama Navami.",
+    "statutorySummary": "Uttarakhand regulates alcohol distribution under the Uttarakhand Excise Act, 2001. The state operates a dual regulatory philosophy: thriving hospitality licensing in tourist corridors (Dehradun, Mussoorie, Nainital) balanced with complete regulatory prohibition across sacred pilgrimage sanctuaries (Haridwar, Rishikesh, Char Dham). Retail shops operate from 10:00 AM to 10:00 PM. The minimum legal drinking age is 21 years.",
     "transitAndPossessionRule": "Domestic possession is limited to 2 bottles of IMFL and 6 bottles of beer per person. Carrying alcohol into designated sacred pilgrimage zones is strictly prohibited under penal statutes.",
     "penaltiesNotice": "Violations are prosecuted under Sections 60 and 63 of the Excise Act, carrying non-bailable arrest, heavy fines, and vehicle impoundment.",
     "historyAndPolicy": "Since carving out of Uttar Pradesh in 2000, Uttarakhand has fiercely protected the environmental and spiritual sanctity of the Ganga and the Himalayas, enforcing complete alcohol-free zones across sacred riverbanks.",
@@ -1328,22 +1286,22 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "code": "Pilgrimage Prohibition",
-        "name": "Char Dham Statutory Ban",
-        "description": "Statutory ban on alcohol retail and possession in sacred municipal perimeters."
+        "name": "Char Dham Regulatory Ban",
+        "description": "Regulatory ban on alcohol retail and possession in sacred municipal perimeters."
       },
       {
         "code": "Occasional Permit",
         "name": "Destination Wedding Liquor Permit",
-        "description": "Mandatory single-day permit for hosting alcohol service at banquets and resorts."
+        "description": "Required single-day permit for hosting alcohol service at banquets and resorts."
       }
     ],
     "interstateTransitGuidance": "Check-posts along Uttar Pradesh borders (Mohand, Haridwar border, Kashiwala) inspect vehicles. Carrying liquor into the municipal limits of Haridwar or Rishikesh results in immediate seizure and prosecution.",
     "onlineDeliveryPolicy": "Home delivery of liquor is prohibited across Uttarakhand.",
-    "districtAndCityNuances": "Total statutory prohibition is enforced in Haridwar municipal corporation, Rishikesh (Muni Ki Reti and Swargashram areas), and Char Dham temple perimeters (Badrinath, Kedarnath, Gangotri, Yamunotri). Dehradun and Mussoorie operate modern restobars.",
+    "districtAndCityNuances": "Total regulatory prohibition is enforced in Haridwar municipal corporation, Rishikesh (Muni Ki Reti and Swargashram areas), and Char Dham temple perimeters (Badrinath, Kedarnath, Gangotri, Yamunotri). Dehradun and Mussoorie operate modern restobars.",
     "bespokeFaqs": [
       {
         "question": "Why is alcohol strictly prohibited in Haridwar and Rishikesh?",
-        "answer": "Under statutory government notifications, Haridwar municipal corporation and the sacred pilgrimage perimeters of Rishikesh (Muni Ki Reti and Swargashram) are 100% dry zones."
+        "answer": "Under regulatory government notifications, Haridwar municipal corporation and the sacred pilgrimage perimeters of Rishikesh (Muni Ki Reti and Swargashram) are 100% dry zones."
       },
       {
         "question": "Can tourists drink in Dehradun and Mussoorie?",
@@ -1351,7 +1309,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Is alcohol banned on the Char Dham Yatra in Uttarakhand?",
-        "answer": "Yes. Absolute statutory prohibition is enforced across the sacred shrine perimeters of Badrinath, Kedarnath, Gangotri, and Yamunotri."
+        "answer": "Yes. Absolute regulatory prohibition is enforced across the sacred shrine perimeters of Badrinath, Kedarnath, Gangotri, and Yamunotri."
       }
     ]
   },
@@ -1361,7 +1319,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://chandigarhexcise.gov.in",
     "retailModel": "Auctioned Private Retail Vends (L-2) with Uniform UT Quotas",
     "statutorySummary": "Chandigarh Union Territory administers liquor distribution under the adapted Punjab Excise Act, 1914, through annual progressive excise policies. Known for competitive excise duty rates and high-density sector planning, Chandigarh’s ~95 retail vends operate from 9:00 AM to 12:00 Midnight. Bar and restaurant licenses operate until 1:00 AM (extended to 3:00 AM for premium lounges). The legal drinking age in Chandigarh is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Chandigarh include Republic Day (26 Jan), Independence Day (15 Aug), and Gandhi Jayanti (2 Oct). Religious dry days include Mahavir Jayanti, Guru Nanak Jayanti, and Eid-ul-Fitr. Polling days enforce 48-hour dry curfews.",
     "transitAndPossessionRule": "An individual can possess up to 12 bottles of beer and 4 bottles of IMFL/wine purchased within Chandigarh. Transporting Chandigarh-labeled liquor into neighboring Punjab (Mohali) or Haryana (Panchkula) without payment of destination state duty is strictly illegal.",
     "penaltiesNotice": "Smuggling cheaper UT-quota liquor across municipal borders into Punjab or Haryana is prosecuted under Section 61 with immediate vehicle confiscation.",
     "historyAndPolicy": "As a planned Union Territory serving as the joint capital of Punjab and Haryana, Chandigarh maintains an independent fiscal regime with lower local levies, driving a sophisticated urban hospitality and microbrewery culture.",
@@ -1412,7 +1369,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://jkexcise.nic.in",
     "retailModel": "E-Auctioned Private Retail Vends (JKEL-2) & Tourist Hospitality Bars",
     "statutorySummary": "Jammu and Kashmir administers liquor licensing through the Excise Commissionerate under the historic J&K Excise Act, Samvat 1958. Retail wine shops (JKEL-2) operate primarily in Jammu division and designated tourist/commercial nodes, operating from 9:00 AM to 9:30 PM (or 10:00 PM in summer). The minimum legal drinking age in Jammu and Kashmir is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in J&K include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the death anniversary of Mahatma Gandhi (30 Jan). Religious dry days include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Muharram.",
     "transitAndPossessionRule": "Domestic possession is limited to 2 bottles of IMFL and 6 bottles of beer per person. Bringing duty-unpaid liquor across the Lakhanpur border checkpost from Punjab or Himachal is prohibited.",
     "penaltiesNotice": "Violations are penalized under Section 48 of the J&K Excise Act, carrying imprisonment of up to 3 years and vehicle impoundment.",
     "historyAndPolicy": "Following constitutional re-organization in 2019, J&K transitioned retail vend allocation to transparent online e-auctions, significantly increasing state revenue while enforcing strict zoning around religious and educational institutions.",
@@ -1436,16 +1392,16 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Religious Exclusion",
         "name": "Katra Holy Town Prohibition",
-        "description": "Statutory prohibition on alcohol sale and consumption within the Katra shrine base."
+        "description": "Regulatory prohibition on alcohol sale and consumption within the Katra shrine base."
       }
     ],
     "interstateTransitGuidance": "The Lakhanpur check-post (Punjab-J&K border) inspects all incoming passenger buses, commercial trucks, and private vehicles. Carrying excess duty-unpaid liquor is penalized.",
     "onlineDeliveryPolicy": "Home delivery of alcohol is strictly prohibited across Jammu and Kashmir.",
-    "districtAndCityNuances": "Complete statutory prohibition is enforced in Katra holy town (base camp for Shri Mata Vaishno Devi shrine). Kashmir division features licensed restobars inside certified tourist hotels in Srinagar, Gulmarg, and Pahalgam.",
+    "districtAndCityNuances": "Complete regulatory prohibition is enforced in Katra holy town (base camp for Shri Mata Vaishno Devi shrine). Kashmir division features licensed restobars inside certified tourist hotels in Srinagar, Gulmarg, and Pahalgam.",
     "bespokeFaqs": [
       {
         "question": "Is alcohol banned in Katra (Mata Vaishno Devi)?",
-        "answer": "Yes. Complete statutory prohibition is enforced in Katra holy town and throughout the Trikuta Hills pilgrim route to the Vaishno Devi shrine."
+        "answer": "Yes. Complete regulatory prohibition is enforced in Katra holy town and throughout the Trikuta Hills pilgrim route to the Vaishno Devi shrine."
       },
       {
         "question": "Where can you buy alcohol in Srinagar and Kashmir?",
@@ -1453,7 +1409,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is the legal drinking age in Jammu and Kashmir?",
-        "answer": "Under the Jammu and Kashmir Excise Act, the statutory minimum legal drinking age is 21 years."
+        "answer": "Under the Jammu and Kashmir Excise Act, the regulatory minimum legal drinking age is 21 years."
       }
     ]
   },
@@ -1463,7 +1419,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://ladakh.nic.in",
     "retailModel": "Regulated Retail Vends in Leh & Tourist Hotel Licenses",
     "statutorySummary": "Ladakh administers liquor regulation through the UT Administration. Retail vends operate primarily in Leh town to cater to the local population and seasonal high-altitude tourism. Retail shops operate from 10:00 AM to 8:00 PM (subject to winter seasonal adjustments). Hotel and guest house lounges operate under tourist hospitality permits. The legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Ladakh include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Buddha Purnima, and Ladakh UT Foundation Day (31 Oct). Election dates observe 48-hour bans.",
     "transitAndPossessionRule": "Personal possession is limited to 2 bottles of spirits and 6 bottles of beer. Screenings are conducted at Leh airport and highway checkposts.",
     "penaltiesNotice": "Illegal transport or bootlegging is penalized under the adapted Excise Act with fines and confiscation.",
     "historyAndPolicy": "Post-2019 Union Territory governance balances the cultural sensitivities of high-altitude Himalayan communities with the hospitality requirements of mountain expeditions and international tourism.",
@@ -1509,7 +1464,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.py.gov.in",
     "retailModel": "Competitive Private Retail, French Quarter Cafes & Beach Bars",
     "statutorySummary": "Puducherry Union Territory regulates liquor distribution under the Puducherry Excise Act, 1970. Famous for its French colonial heritage and tourism-friendly low excise duty rates, alcohol is substantially cheaper in Puducherry than in neighboring Tamil Nadu. Retail wine stores operate from 9:00 AM to 11:00 PM, while tourist restobars and beachfront cafes operate until 11:30 PM. The minimum legal drinking age in Puducherry is 18 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Puducherry include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Mahavir Jayanti, and Tiruvalluvar Day. Election polling windows enforce strict 48-hour dry curfews.",
     "transitAndPossessionRule": "Possession within Puducherry is liberal for personal use. However, carrying even a single bottle of Puducherry-labeled alcohol into Tamil Nadu without paying Tamil Nadu duty is strictly illegal under Tamil Nadu law and leads to immediate confiscation.",
     "penaltiesNotice": "Smuggling liquor out of Puducherry into Tamil Nadu is heavily penalized at border check-posts with vehicle seizure and non-bailable arrest under Tamil Nadu Prohibition statutes.",
     "historyAndPolicy": "Reflecting its French colonial past, Puducherry has long maintained a competitive commercial tax regime that stimulates tourism, boutique hospitality, and gastronomy across its coastal enclaves.",
@@ -1560,7 +1514,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://daman.nic.in",
     "retailModel": "Competitive Private Retail, Coastal Shacks & Beach Resorts",
     "statutorySummary": "This unified Union Territory administers liquor distribution under the adapted 1964 Excise Duty Act. Known for low local excise duties and coastal tourism, retail stores in Daman and Diu operate from 9:00 AM to 11:00 PM, while resort bars operate until 11:30 PM. The minimum legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and UT Liberation Day. Polling dates enforce strict 48-hour dry curfews.",
     "transitAndPossessionRule": "Liberal possession within the UT for personal consumption. However, transporting alcohol across the border into dry Gujarat is strictly illegal and constitutes a major criminal offence under the Gujarat Prohibition Act.",
     "penaltiesNotice": "Gujarat Police check-posts outside Daman and Diu arrest commuters caught smuggling liquor, leading to non-bailable prosecution, vehicle confiscation, and up to 3 years imprisonment.",
     "historyAndPolicy": "Former Portuguese coastal territories (Daman and Diu) merged with Dadra and Nagar Haveli in 2020. The territory retains low taxation to support domestic beach tourism and hospitality.",
@@ -1606,7 +1559,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://sikkim.gov.in",
     "retailModel": "Licensed Private Retail & Flourishing Indigenous Distilleries",
     "statutorySummary": "Sikkim regulates alcohol production and retail under the Sikkim Excise Act, 1992. Renowned for its indigenous brewing traditions and prominent distilleries, retail shops operate from 9:00 AM to 10:00 PM. Vibrant pub and restobar culture flourishes in Gangtok along pedestrian boulevards. The minimum legal drinking age in Sikkim is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Sikkim include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Sikkim State Day (16 May). Major religious dry days include Buddha Purnima, Guru Nanak Jayanti, and Eid-ul-Fitr.",
     "transitAndPossessionRule": "Personal possession is permitted up to 2 bottles of spirits and 6 bottles of beer. Bringing un-manifested commercial liquor from West Bengal across border checkposts is prohibited.",
     "penaltiesNotice": "Unlawful manufacturing or tax evasion is penalized under Section 38 of the Sikkim Excise Act, 1992.",
     "historyAndPolicy": "Sikkim has developed a thriving local spirits and brewing industry, producing celebrated Himalayan beers and liquors while maintaining eco-tourism and clean pedestrian zones in Gangtok.",
@@ -1652,11 +1604,10 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://tax.tripura.gov.in",
     "retailModel": "Auctioned Private Retail Foreign Liquor Off-Shops and On-Shops",
     "statutorySummary": "Tripura governs alcohol taxation and distribution under the Tripura Excise Act, 1987. Retail stores operate as private licensed \"Foreign Liquor Off-Shops\" (packaged retail) operating from 10:00 AM to 10:00 PM. Certified hotel bars and commercial restobars operate as \"On-Shops\". The minimum legal drinking age in Tripura is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Tripura include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Tripura Statehood Day (21 Jan). Religious dry days include Mahavir Jayanti, Buddha Purnima, Durga Puja (Bijoya Dashami), Eid-ul-Fitr, and Muharram.",
     "transitAndPossessionRule": "Personal possession is capped at 2 bottles of IMFL and 6 bottles of beer per person. Transporting commercial duty-unpaid liquor across the Assam border is prohibited.",
     "penaltiesNotice": "Violations are prosecuted under Section 46 of the Tripura Excise Act, 1987, carrying fines and confiscation.",
     "historyAndPolicy": "Tripura has modernized revenue collection through e-tendering of retail vends, standardizing retail markups, and monitoring consignments arriving through the Siliguri-Assam corridor.",
-    "retailAndLicensingDetails": "Retail off-shops operate across all 8 districts. Commercial bars operate inside verified hotels in Agartala.",
+    "retailAndLicensingDetails": "Retail off-shops operate across all 8 districts. Commercial bars operate inside licensed hotels in Agartala.",
     "licenseCategories": [
       {
         "code": "FL Off-Shop",
@@ -1684,7 +1635,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Can you bring alcohol into Tripura from Assam or West Bengal?",
-        "answer": "Personal transit is limited to 2 bottles of IMFL with valid cash receipts. Commercial transit without an official Tripura Excise permit across the Churaibari border checkpost is illegal."
+        "answer": "Personal transit is limited to 2 bottles of IMFL with valid cash receipts. Commercial transit without a Tripura Excise permit across the Churaibari border checkpost is illegal."
       },
       {
         "question": "Is alcohol allowed in tribal autonomous areas (TTAADC) in Tripura?",
@@ -1698,7 +1649,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://megexcise.gov.in",
     "retailModel": "Licensed Private Retail Vends & Vibrant Shillong Pub Culture",
     "statutorySummary": "Meghalaya regulates alcohol distribution under the adapted Meghalaya Excise Act. Renowned for its live music, cosmopolitan cafe culture, and cool climate, retail wine shops in Shillong and tourist towns operate from 9:00 AM to 10:00 PM. Commercial bars and hotel lounges operate until 11:00 PM. The minimum legal drinking age in Meghalaya is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days in Meghalaya include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Meghalaya Statehood Day (21 Jan). Religious and cultural dry days include Good Friday, U Tirot Sing Day (17 July), Seng Kut Snem (23 Nov), Eid-ul-Fitr, and Christmas Day (25 Dec).",
     "transitAndPossessionRule": "Personal domestic possession is limited to 2 bottles of IMFL and 6 bottles of beer. Bringing untaxed commercial consignments from Assam across border checkposts is prohibited.",
     "penaltiesNotice": "Unlawful transport or unlicensed commercial distribution is penalized under Section 53 of the Excise Act with fines and property seizure.",
     "historyAndPolicy": "Meghalaya’s excise governance intersects with constitutional protections for indigenous tribal communities under the Sixth Schedule. Autonomous District Councils (KHADC, JHADC, GHADC) maintain local commercial coordination.",
@@ -1748,8 +1698,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Department of Excise, Government of Manipur",
     "officialPortal": "https://manipur.gov.in",
     "retailModel": "Regulated Legalization in District HQs & Star Hotels (Post-2023 Reform)",
-    "statutorySummary": "Manipur enacted a landmark policy reform in December 2023 through the Manipur Liquor Prohibition (Amendment) Act, 2023, partially relaxing the total prohibition law that had been in force since 1991. The state cabinet authorized the regulated manufacture, distribution, and sale of liquor in district headquarters, greater Imphal, and certified star hotels to boost state revenue, support tourism, and eradicate illicit spurious alcohol. The legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Manipur Statehood Day (21 Jan). Major cultural and religious dry days include Yaoshang (Holi), Eid-ul-Fitr, and Cheiraoba.",
+    "statutorySummary": "Liquor sale is heavily restricted; check locally before travelling. Manipur amended its earlier restrictions in December 2023 through the Manipur Liquor Prohibition (Amendment) Act, 2023, allowing regulated manufacture, distribution, and sale in district headquarters, greater Imphal, and select star hotels. The legal drinking age is 21 years.",
     "transitAndPossessionRule": "Personal possession of legally purchased alcohol under the amended framework is subject to excise permits. Unlicensed cross-border smuggling from Myanmar or Assam remains strictly illegal.",
     "penaltiesNotice": "Smuggling contraband or illicit brewing is prosecuted under the Manipur Excise Act with rigorous imprisonment and fines.",
     "historyAndPolicy": "For over three decades, Manipur enforced total prohibition driven by women’s activist groups (Meira Paibis). The 2023 regulatory amendment established a controlled commercial model aimed at regulating quality and generating over ₹400 crore in annual state revenue.",
@@ -1782,7 +1731,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "What is the 2023 Manipur liquor policy reform?",
-        "answer": "In December 2023, Manipur amended its 1991 prohibition act to permit regulated manufacture, distribution, and sale of alcohol in district headquarters and certified star hotels to boost revenue and curb spurious alcohol."
+        "answer": "In December 2023, Manipur amended its 1991 liquor law to permit regulated manufacture, distribution, and sale of alcohol in district headquarters and certified star hotels to boost revenue and curb spurious alcohol."
       },
       {
         "question": "Where can you buy alcohol in Manipur following the 2023 policy relaxation?",
@@ -1800,7 +1749,6 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://arunachalexcise.gov.in",
     "retailModel": "Licensed APST Retail Vends & Customary Tribal Protections",
     "statutorySummary": "Arunachal Pradesh regulates alcohol production and retail under the Arunachal Pradesh Excise Act, 1993. In accordance with state policy, commercial retail licenses are granted exclusively to indigenous Arunachal Pradesh Scheduled Tribes (APST). Retail stores operate from 9:00 AM to 9:00 PM. Commercial bars operate inside certified hotels in Itanagar and tourist towns. The minimum legal drinking age in Arunachal Pradesh is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and Statehood Day (20 Feb). Major tribal festival days (Nyokum, Losar, Solung, Mopin) observe local dry notifications.",
     "transitAndPossessionRule": "Personal possession is limited to 2 bottles of IMFL and 6 bottles of beer. Visitors entering with an Inner Line Permit (ILP) are screened at entry checkgates.",
     "penaltiesNotice": "Illegal transport or bootlegging is penalized under Section 42 of the AP Excise Act, 1993, with fines and property seizure.",
     "historyAndPolicy": "Arunachal Pradesh balances state excise revenue with constitutional protections for indigenous tribes under the Bengal Eastern Frontier Regulation, 1873, exempting traditional fermented rice beers (Apong) from commercial excise duty.",
@@ -1824,7 +1772,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Apong Customary Exemption",
         "name": "Traditional Tribal Brew Exemption",
-        "description": "Statutory exemption for customary domestic brewing of traditional rice and millet beer (Apong)."
+        "description": "Regulatory exemption for customary domestic brewing of traditional rice and millet beer (Apong)."
       }
     ],
     "interstateTransitGuidance": "Inner Line Permit (ILP) checkgates at Banderdewa, Hollongi, and Gumto inspect all arriving passenger vehicles. Carrying un-manifested commercial alcohol into the state is barred.",
@@ -1841,7 +1789,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Can tourists bring alcohol through Inner Line Permit (ILP) checkgates into Arunachal Pradesh?",
-        "answer": "Visitors entering Arunachal Pradesh with a valid ILP may carry up to 2 bottles of spirits for personal domestic use with verified retail receipts."
+        "answer": "Visitors entering Arunachal Pradesh with a valid ILP may carry up to 2 bottles of spirits for personal domestic use with licensed retail receipts."
       }
     ]
   },
@@ -1851,8 +1799,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://andaman.gov.in",
     "retailModel": "100% State Corporation Retail (ANIIDCO) & Strict Tribal Reserves Ban",
     "statutorySummary": "The Andaman and Nicobar Islands Union Territory administers alcohol distribution through the state-owned Andaman and Nicobar Islands Integrated Development Corporation (ANIIDCO). Private retail wine stores are prohibited. Government retail shops operate from 10:00 AM to 8:30 PM. Commercial bars operate inside certified star hotels and beach resorts on tourist islands. The minimum legal drinking age is 21 years.",
-    "standingDryDaysSummary": "Mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the 1st of every calendar month. Major religious observances include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Good Friday.",
-    "transitAndPossessionRule": "Personal possession is limited to 2 bottles of spirits and 6 bottles of beer with valid ANIIDCO receipts. Absolute statutory prohibition applies within all designated Tribal Reserve Areas under the ANPATR 1956 regulation.",
+    "transitAndPossessionRule": "Personal possession is limited to 2 bottles of spirits and 6 bottles of beer with valid ANIIDCO receipts. Absolute regulatory prohibition applies within all designated Tribal Reserve Areas under the ANPATR 1956 regulation.",
     "penaltiesNotice": "Carrying alcohol into or trading with indigenous tribal reserves (Jarawa, Sentinelese, Shompen) is a grave non-bailable offence under the Protection of Aboriginal Tribes Regulation, carrying up to 7 years rigorous imprisonment.",
     "historyAndPolicy": "The island administration balances tourist hospitality in Swaraj Dweep (Havelock) and Shaheed Dweep (Neil) with rigorous ecological and anthropological protections for vulnerable indigenous island tribes.",
     "retailAndLicensingDetails": "ANIIDCO operates standardized government counter shops in Port Blair, Havelock, and Neil. Beach resorts operate licensed hospitality lounges.",
@@ -1875,12 +1822,12 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       {
         "code": "Tribal Reserve Ban",
         "name": "Aboriginal Tribal Reserve Total Ban",
-        "description": "Complete statutory ban on alcohol possession or transport in tribal reserve zones."
+        "description": "Complete regulatory ban on alcohol possession or transport in tribal reserve zones."
       }
     ],
     "interstateTransitGuidance": "Passenger baggage arriving at Veer Savarkar International Airport in Port Blair and sea passenger terminals (Haddo Wharf) is screened. Inter-island ferries heading toward tribal zones are heavily policed.",
     "onlineDeliveryPolicy": "Home delivery of liquor is completely prohibited in the Andaman and Nicobar Islands.",
-    "districtAndCityNuances": "Havelock and Neil island beach cafes feature tourism hospitality bar licenses; South Andaman (Port Blair) features ANIIDCO vends. The Nicobar district and all tribal reserve zones enforce absolute statutory prohibition.",
+    "districtAndCityNuances": "Havelock and Neil island beach cafes feature tourism hospitality bar licenses; South Andaman (Port Blair) features ANIIDCO vends. The Nicobar district and all tribal reserve zones enforce absolute regulatory prohibition.",
     "bespokeFaqs": [
       {
         "question": "Who sells alcohol in Port Blair and Havelock?",

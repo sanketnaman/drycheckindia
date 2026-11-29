@@ -75,7 +75,7 @@ export default function StateRulesMatrix() {
             Legal Drinking Age, Theka Timings &amp; Possession Limits Across 36 States &amp; UTs
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400 mt-1 max-w-3xl">
-            State-by-state reference for statutory minimum age, wine shop retail operating hours, domestic liquor carriage
+            State-by-state reference for legal minimum age, wine shop retail operating hours, domestic liquor carriage
             quotas, and governing excise agencies.
           </p>
         </div>
@@ -275,7 +275,7 @@ export default function StateRulesMatrix() {
 
       <div className="mt-3 flex items-center justify-between text-[11px] text-neutral-500">
         <span>* Maharashtra enforces age 25 for spirits and 21 for mild beer. Wardha and Gadchiroli are total dry districts.</span>
-        <span>Source: Respective State &amp; UT Excise Acts (2026 verification)</span>
+        <span>Source: State &amp; UT Excise Rules</span>
       </div>
     </section>
   );

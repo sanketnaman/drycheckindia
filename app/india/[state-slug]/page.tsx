@@ -26,8 +26,9 @@ import {
   type PublicStatus,
 } from '@/lib/dryday';
 import { getPublicDataset } from '@/lib/public-drydays';
-import { getPublishedGuidesByState } from '@/lib/guides';
+import { getPublishedGuidesByState, isPastEventGuide } from '@/lib/guides';
 import { getStateExciseProfile } from '@/lib/state-excise-profiles';
+import { getState as getStaticState, getUpcoming } from '@/data/index';
 import {
   Calendar,
   ExternalLink,
@@ -122,13 +123,30 @@ export default async function StatePage({ params }: Props) {
     notFound();
   }
 
-  const publishedGuides = getPublishedGuidesByState(state.slug);
+  const publishedGuides = getPublishedGuidesByState(state.slug).filter(
+    (g) => !isPastEventGuide(g.slug)
+  );
   const exciseProfile = getStateExciseProfile(state.slug);
 
   const dataset = await getPublicDataset();
   const entries = dataset.entries;
   const todayIST = getTodayIST();
   const tomorrowIST = getTomorrowIST();
+
+  const staticState = getStaticState(state.slug);
+  const upcomingForSummary = staticState ? getUpcoming(staticState, todayIST, 1000) : [];
+  const upcomingTotal = upcomingForSummary.length;
+  const confirmedCount = upcomingForSummary.filter((d) => d.status === 'confirmed').length;
+  const reportedCount = upcomingForSummary.filter((d) => d.status === 'reported').length;
+  const expectedCount = upcomingForSummary.filter((d) => d.status === 'expected').length;
+  const countParts: string[] = [];
+  if (confirmedCount > 0) countParts.push(`${confirmedCount} from official orders`);
+  if (reportedCount > 0) countParts.push(`${reportedCount} from news reports`);
+  if (expectedCount > 0) countParts.push(`${expectedCount} expected but not yet announced`);
+  const dryDaysSummaryLine =
+    upcomingTotal === 0
+      ? `No upcoming dry days are listed for ${state.name} yet.`
+      : `We currently list ${upcomingTotal} upcoming dry days for ${state.name}: ${countParts.join(', ')}. Dates are in the calendar above.`;
 
   const isProhibition = state.regime === 'prohibition';
   const isPartialProhibition = state.regime === 'partial-prohibition';
@@ -225,11 +243,11 @@ export default async function StatePage({ params }: Props) {
         acceptedAnswer: {
           '@type': 'Answer',
           text: isProhibition
-            ? `Yes, ${state.name} observes complete statewide statutory prohibition. Every day is a dry day.`
+            ? `Yes, ${state.name} enforces year-round prohibition. Every day is a dry day.`
             : todayStatus === 'dry'
             ? `Yes, today (${formattedToday}) is a dry day in ${state.name}${todayEntry ? ` (${getEntryStatusLabel(todayEntry.status)}: ${todayEntry.reason})` : ''}.`
             : todayStatus === 'maybe'
-            ? `Likely dry day (not yet announced) in ${state.name}. ${todayEntry?.sourceNote || 'Official order pending.'}`
+            ? `Likely dry day (not yet announced) in ${state.name}. ${todayEntry?.sourceNote || 'Order not yet published.'}`
             : `No, today is not a scheduled dry day in ${state.name}. Licensed retail vendors operate during normal trading hours.`,
         },
       },
@@ -239,7 +257,7 @@ export default async function StatePage({ params }: Props) {
         acceptedAnswer: {
           '@type': 'Answer',
           text: isProhibition
-            ? `No, ${state.name} is a statutory prohibition state. Wine shops and thekas are permanently closed.`
+            ? `No, ${state.name} is a prohibition state. Wine shops and thekas remain closed.`
             : todayStatus === 'dry'
             ? `No, retail wine shops and thekas in ${state.name} are closed today (${formattedToday}).`
             : todayStatus === 'maybe'
@@ -254,11 +272,11 @@ export default async function StatePage({ params }: Props) {
         acceptedAnswer: {
           '@type': 'Answer',
           text: isProhibition
-            ? `Nahi, ${state.name} ek statutory prohibition (sharab-bandi) state hai. Yahan theke aur wine shops hamesha band rehte hain.`
+            ? `Nahi, ${state.name} ek prohibition (sharab-bandi) state hai. Yahan theke aur wine shops hamesha band rehte hain.`
             : todayStatus === 'dry'
             ? `Nahi, aaj (${formattedToday}) ${state.name} me dry day hone ke karan retail theke aur wine shops band hain.`
             : todayStatus === 'maybe'
-            ? `Aaj (${formattedToday}) ${state.name} me likely dry day hai (official order abhi announce nahi hua hai).`
+            ? `Aaj (${formattedToday}) ${state.name} me likely dry day hai (order abhi announce nahi hua hai).`
             : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai. Sabhi licensed theke aur wine shops${timingInfo ? ` (${timingInfo.retailHours})` : ''} khule hain.`,
         },
       },
@@ -272,7 +290,7 @@ export default async function StatePage({ params }: Props) {
             : tomorrowStatus === 'dry'
             ? `Haan, kal (${formattedTomorrow}) ${state.name} me dry day hai aur retail theke band rahenge.`
             : tomorrowStatus === 'maybe'
-            ? `Kal (${formattedTomorrow}) ${state.name} me likely dry day hai (official order abhi announce nahi hua hai).`
+            ? `Kal (${formattedTomorrow}) ${state.name} me likely dry day hai (order abhi announce nahi hua hai).`
             : `Nahi, kal (${formattedTomorrow}) ${state.name} me koi dry day schedule nahi hai. Sabhi retail wine shops regular timings par khule rahenge.`,
         },
       },
@@ -361,7 +379,7 @@ export default async function StatePage({ params }: Props) {
             </div>
             <p className="mt-2 text-xs sm:text-sm text-neutral-200">
               {isProhibition
-                ? 'Total statutory prohibition in effect. Retail liquor stores do not operate.'
+                ? 'Year-round prohibition in effect. Retail liquor stores do not operate.'
                 : todayStatus === 'dry' && todayEntry
                 ? `${todayEntry.reason} — ${getEntryStatusLabel(todayEntry.status)}${todayEntry.status === 'reported' && todayEntry.sourcePublisher ? ` (${todayEntry.sourcePublisher})` : ''}.`
                 : todayStatus === 'dry'
@@ -406,7 +424,7 @@ export default async function StatePage({ params }: Props) {
             </div>
             <p className="mt-2 text-xs sm:text-sm text-neutral-200">
               {isProhibition
-                ? 'Total statutory prohibition remains actively enforced year-round.'
+                ? 'Year-round prohibition remains actively enforced.'
                 : tomorrowStatus === 'dry' && tomorrowEntry
                 ? `${tomorrowEntry.reason} — ${getEntryStatusLabel(tomorrowEntry.status)}${tomorrowEntry.status === 'reported' && tomorrowEntry.sourcePublisher ? ` (${tomorrowEntry.sourcePublisher})` : ''}.`
                 : tomorrowStatus === 'dry'
@@ -650,7 +668,7 @@ export default async function StatePage({ params }: Props) {
                 <span>Excise Policy &amp; Complete Legal Guide &bull; {state.name}</span>
               </h2>
               <p className="text-xs text-neutral-400 mt-1">
-                Statutory framework, licensing categories, border transit, and delivery rules compiled from state excise rules.
+                Excise framework, licensing categories, border transit, and delivery rules compiled from state excise rules.
               </p>
             </div>
             {exciseProfile && (
@@ -670,7 +688,7 @@ export default async function StatePage({ params }: Props) {
                 <div>
                   <h3 className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5 font-semibold">
                     <FileText className="h-3.5 w-3.5" />
-                    <span>Statutory Governance &amp; Administration</span>
+                    <span>Governance &amp; Administration</span>
                   </h3>
                   <p>{exciseProfile.statutorySummary}</p>
                   {exciseProfile.historyAndPolicy && (
@@ -758,15 +776,15 @@ export default async function StatePage({ params }: Props) {
                   </div>
                 )}
 
-                {/* 6. Standing Gazette Closures & Election Curfews */}
+                {/* 6. Typical Dry Days & Election Rules */}
                 <div>
                   <h3 className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5 font-semibold">
                     <Calendar className="h-3.5 w-3.5" />
-                    <span>Gazetted Dry Days &amp; Election Curfews</span>
+                    <span>Typical Dry Days &amp; Election Rules</span>
                   </h3>
-                  <p>{exciseProfile.standingDryDaysSummary}</p>
-                  <p className="mt-1.5 text-neutral-400 text-xs">
-                    National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, under Section 135C of the Representation of the People Act, 1951, a mandatory 48-hour dry curfew ending with the hour fixed for the conclusion of poll is enforced during legislative assembly and parliamentary elections across polling constituencies.
+                  {!isProhibition && <p>{dryDaysSummaryLine}</p>}
+                  <p className={`${!isProhibition ? 'mt-1.5 text-neutral-400 text-xs' : ''}`}>
+                    National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, under Section 135C of the Representation of the People Act, 1951, a mandatory 48-hour dry curfew ending with the hour fixed for the conclusion of poll is enforced during legislative assembly and parliamentary elections across polling constituencies.
                   </p>
                 </div>
 
@@ -782,19 +800,17 @@ export default async function StatePage({ params }: Props) {
             ) : state.prohibition ? (
               <>
                 <p>
-                  {state.name} is under statutory alcohol prohibition. The possession, sale, transport, and consumption of liquor is prohibited by law.
+                  {state.name} is under alcohol prohibition. The possession, sale, transport, and consumption of liquor is prohibited by law.
                 </p>
                 <p className="text-neutral-400 text-xs">
-                  National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, 48-hour dry curfews are enforced prior to election voting in designated constituencies.
+                  National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, 48-hour dry curfews apply prior to election voting in designated constituencies.
                 </p>
               </>
             ) : (
               <>
-                <p>
-                  In {state.name}, dry days and sale restrictions are notified by state excise authorities. On notified dates, licensed retail liquor shops and commercial establishments remain closed in accordance with official orders.
-                </p>
+                <p>{dryDaysSummaryLine}</p>
                 <p className="text-neutral-400 text-xs">
-                  National holidays (26 January, 15 August, and 2 October) are mandatory pan-India dry days. In addition, 48-hour dry curfews are enforced prior to election voting in designated constituencies.
+                  National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, 48-hour dry curfews apply prior to election voting in designated constituencies.
                 </p>
               </>
             )}

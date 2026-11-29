@@ -233,10 +233,10 @@ describe('Sitemap Integration', () => {
     expect(urls).toContain('https://drycheck.in/guides/karnataka-dry-days-2026');
     expect(urls).toContain('https://drycheck.in/guides/rajasthan-dry-days-2026');
     expect(urls).toContain('https://drycheck.in/guides/dry-states-in-india-2026');
-    expect(urls).toContain('https://drycheck.in/guides/november-dry-days-2026');
-    expect(urls).toContain('https://drycheck.in/guides/diwali-2026-dry-day');
+    expect(urls).not.toContain('https://drycheck.in/guides/november-dry-days-2026');
+    expect(urls).not.toContain('https://drycheck.in/guides/diwali-2026-dry-day');
     expect(urls).toContain('https://drycheck.in/guides/west-bengal-dry-days-2026');
-    expect(urls).toContain('https://drycheck.in/guides/guru-nanak-jayanti-2026-dry-day');
+    expect(urls).not.toContain('https://drycheck.in/guides/guru-nanak-jayanti-2026-dry-day');
     expect(urls).toContain('https://drycheck.in/guides/christmas-2026-dry-day');
     expect(urls).toContain('https://drycheck.in/guides/new-year-2027-dry-day');
     expect(urls).toContain('https://drycheck.in/guides/goa-dry-days-and-liquor-rules');

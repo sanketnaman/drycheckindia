@@ -1,8 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { Store, Building2, Landmark, ShieldAlert, Award, FileSpreadsheet } from 'lucide-react';
+import { getAllStates } from '@/data/index';
 
 export default function StateRetailModelsGuide() {
+  const allStates = getAllStates();
+  const prohibitionStates = allStates.filter((s) => s.regime === 'prohibition');
+  const partialStates = allStates.filter((s) => s.regime === 'partial-prohibition');
   const govtCorporations = [
     {
       name: 'TASMAC',
@@ -15,7 +19,7 @@ export default function StateRetailModelsGuide() {
       name: 'BEVCO / Consumerfed',
       state: 'Kerala',
       fullName: 'Kerala State Beverages Corporation',
-      desc: 'Sole wholesale and primary retail distributor. Operates under strict queue management. Mandatory dry day on the 1st of every calendar month.',
+      desc: 'Sole wholesale and primary retail distributor. Operates under strict queue management. Kerala has traditionally closed liquor outlets on the 1st of each month.',
       slug: 'kerala',
     },
     {
@@ -29,7 +33,7 @@ export default function StateRetailModelsGuide() {
       name: 'APBCL',
       state: 'Andhra Pradesh',
       fullName: 'Andhra Pradesh State Beverages Corporation Ltd',
-      desc: 'Regulates government and licensed retail vends, setting statutory pricing and managing inventory logistics from 10:00 AM to 9:00 PM.',
+      desc: 'Regulates government and licensed retail vends, setting retail pricing and managing inventory logistics from 10:00 AM to 9:00 PM.',
       slug: 'andhra-pradesh',
     },
     {
@@ -129,25 +133,21 @@ export default function StateRetailModelsGuide() {
             </ul>
           </div>
 
-          {/* Total Prohibition */}
+          {/* Prohibition & Partial-Prohibition Regimes */}
           <div className="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4">
             <div className="flex items-center gap-2 mb-2">
               <ShieldAlert className="h-4 w-4 text-rose-400" />
-              <h4 className="text-sm font-bold text-rose-200">5 Complete Prohibition Jurisdictions</h4>
+              <h4 className="text-sm font-bold text-rose-200">
+                {prohibitionStates.length} Prohibition &amp; {partialStates.length} Partial-Prohibition Jurisdictions
+              </h4>
             </div>
             <p className="text-xs text-neutral-300 leading-relaxed mb-2.5">
-              Five states and union territories maintain statutory bans with zero legal wine shops:
+              {prohibitionStates.length} states prohibit alcohol sales year-round ({prohibitionStates.map((s) => s.name).join(', ')}), and {partialStates.length} jurisdictions have partial-prohibition rules ({partialStates.map((s) => s.name).join(', ')}):
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {[
-                { name: 'Bihar (2016)', slug: 'bihar' },
-                { name: 'Gujarat (1960)', slug: 'gujarat' },
-                { name: 'Nagaland (1989)', slug: 'nagaland' },
-                { name: 'Mizoram (2019)', slug: 'mizoram' },
-                { name: 'Lakshadweep', slug: 'lakshadweep' },
-              ].map((dry) => (
+              {[...prohibitionStates, ...partialStates].map((dry) => (
                 <Link
-                  key={dry.name}
+                  key={dry.slug}
                   href={`/india/${dry.slug}`}
                   className="rounded-md bg-rose-900/40 border border-rose-800/50 px-2 py-1 text-[11px] font-medium text-rose-300 hover:bg-rose-800/60 transition-colors"
                 >

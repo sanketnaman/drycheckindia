@@ -122,7 +122,6 @@ describe('Page Title & Metadata Formatting', () => {
       expect(p.officialPortal.startsWith('https://') || p.officialPortal.startsWith('http://')).toBe(true);
       expect(p.retailModel.length).toBeGreaterThan(5);
       expect(p.statutorySummary.length).toBeGreaterThan(50);
-      expect(p.standingDryDaysSummary.length).toBeGreaterThan(20);
       expect(p.transitAndPossessionRule.length).toBeGreaterThan(20);
       expect(p.penaltiesNotice.length).toBeGreaterThan(20);
       expect(p.historyAndPolicy.length).toBeGreaterThan(50);

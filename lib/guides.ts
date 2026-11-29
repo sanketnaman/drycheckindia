@@ -1633,6 +1633,17 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+/** Guides covering past 2026 events kept for reference (excluded from sitemap, noindex). */
+export const PAST_EVENT_GUIDE_SLUGS = new Set<string>([
+  'november-dry-days-2026',
+  'diwali-2026-dry-day',
+  'guru-nanak-jayanti-2026-dry-day',
+]);
+
+export function isPastEventGuide(slug: string): boolean {
+  return PAST_EVENT_GUIDE_SLUGS.has(slug);
+}
+
 /**
  * Returns all guides in the registry.
  */

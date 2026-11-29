@@ -412,3 +412,6 @@ Total rows: **406**
 | `app/states/page.tsx` | 81 | Act / Rule | stateProfiles[st.slug] = { actName: prof?.actName }; |  |
 | `app/states/page.tsx` | 83 | Timing | stateTimings[st.slug] = timing ? { retailHours: timing.retailHours } : {}; |  |
 | `app/terms/page.tsx` | 87 | Legal Age | All excise timing, holiday, and possession information published on this site is intended solely as legal awareness for adults meeting their state&apos;s statutory minimum legal drinking age (which... |  |
+| `data/states/lakshadweep.ts` | 6 | Regime | regime: "partial-prohibition" (regime to verify) |  |
+| `data/states/manipur.ts` | 6 | Regime | regime: "partial-prohibition" (regime to verify) |  |
+| `data/states/mizoram.ts` | 6 | Regime | regime: "prohibition" (regime to verify) |  |

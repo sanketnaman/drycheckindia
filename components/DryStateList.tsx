@@ -166,7 +166,7 @@ export default function DryStateList({
           <div className="text-xs text-neutral-400 flex flex-wrap items-center gap-2">
             <span className="font-semibold text-neutral-300 flex items-center gap-1.5">
               <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
-              States with 365-day total statutory prohibition:
+              States with year-round alcohol prohibition:
             </span>
             <div className="flex flex-wrap gap-1.5 mt-1 sm:mt-0">
               {prohibitionStates.map(({ state }) => (

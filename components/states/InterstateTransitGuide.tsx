@@ -16,8 +16,8 @@ export default function InterstateTransitGuide() {
         </h2>
         <p className="text-xs sm:text-sm text-neutral-400 mt-1 max-w-3xl leading-relaxed">
           Because alcohol excise is a State subject under Entry 8 of the Indian Constitution, transporting alcohol
-          across state lines is heavily regulated. Understanding statutory checkposts, DGCA aviation baggage limits,
-          and Railway bans prevents vehicle confiscation and criminal arrest.
+          across state lines is heavily regulated. Understanding highway checkposts, DGCA aviation baggage limits,
+          and Railway bans prevents vehicle confiscation and arrest.
         </p>
         <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2 mt-3">
           General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.
@@ -49,7 +49,7 @@ export default function InterstateTransitGuide() {
                 <strong className="text-white">Delhi to UP / Haryana:</strong> Delhi Excise Rule 20 permits maximum <strong className="text-amber-300">1 sealed 750ml bottle</strong> per passenger from Haryana/UP. Crossing into UP with Haryana or Delhi liquor without UP state hologram barcode violates UP Excise Act Section 63 (vehicle seizure &amp; non-bailable arrest).
               </p>
               <p>
-                <strong className="text-white">Entering Dry States:</strong> Entering Bihar or Gujarat by road with even a single drop of alcohol is an unbailable criminal offence resulting in mandatory vehicle impoundment and jail.
+                <strong className="text-white">Entering Dry States:</strong> Entering Bihar or Gujarat by road with even a single drop of alcohol is a serious criminal offence resulting in vehicle impoundment and jail.
               </p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function InterstateTransitGuide() {
                 <strong className="text-white">Sections 164 &amp; 165:</strong> Under the Indian Railways Act, 1989, carrying any intoxicating liquor, opened or sealed, onto a passenger coach, platform, or railway parcel booking is <strong className="text-rose-400">completely prohibited nationwide</strong>.
               </p>
               <p>
-                <strong className="text-white">Zero Exception for Tourists:</strong> Even if you hold an official state tourist permit from Goa, Puducherry, or Daman, the Railway Protection Force (RPF) and Government Railway Police (GRP) enforce central railway law and will confiscate the liquor.
+                <strong className="text-white">Zero Exception for Tourists:</strong> Even if you hold a state tourist permit from Goa, Puducherry, or Daman, the Railway Protection Force (RPF) and Government Railway Police (GRP) enforce central railway law and will confiscate the liquor.
               </p>
               <p>
                 <strong className="text-white">Penalties:</strong> Violators face an immediate spot fine of ₹500 to ₹1,000, permanent confiscation of the consignment, and up to <strong className="text-amber-300">6 months imprisonment</strong> for carrying dangerous goods or causing nuisance.
