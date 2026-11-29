@@ -218,16 +218,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'uttar-pradesh-dry-days-2026',
-    title: 'Uttar Pradesh Dry Days 2026: Upcoming Dates, Rules & Liquor Timings',
-    h1Title: 'Uttar Pradesh Dry Days 2026: Upcoming Dates, Rules & Liquor Timings',
+    title: 'Uttar Pradesh Dry Days 2026: Dates, Rules & Liquor Timings',
+    h1Title: 'Uttar Pradesh Dry Days 2026: Dates, Rules & Liquor Timings',
     seoTitle: 'UP Dry Days 2026: Dates, Rules & Theka Timings',
     metaDescription:
-      'Official UP dry day 2026 calendar & excise rules. Check if today or tomorrow is a dry day in UP, upcoming Diwali (8 Nov) & Guru Nanak Jayanti (24 Nov) closures.',
+      'UP dry day 2026 calendar & excise rules. Check if today or tomorrow is a dry day in UP.',
     stateSlug: 'uttar-pradesh',
     stateName: 'Uttar Pradesh',
     region: 'North',
     excerpt:
-      'Complete guide to Uttar Pradesh dry days in 2026, featuring upcoming closures on 8 November (Diwali) and 24 November (Guru Nanak Jayanti / Shaheedi Diwas), normal retail (10 AM–10 PM) and bar timings, DM dry-day powers, legal drinking age 21, and strict interstate transport rules.',
+      'Complete guide to Uttar Pradesh dry days in 2026, featuring normal retail (10 AM–10 PM) and bar timings, DM dry-day powers, legal drinking age 21, and strict interstate transport rules.',
     primaryKeywords: [
       'up dry day 2026',
       'dry day today in UP',
@@ -256,7 +256,7 @@ export const GUIDES: Guide[] = [
         organization: 'Excise Department, Government of Uttar Pradesh',
         url: 'https://upexcise.gov.in',
         claimSupported:
-          'Official operating hours (retail 10:00 AM to 10:00 PM, bars 10:00 AM to 2:00 AM, star hotels up to 4:00 AM), statutory drinking age (21 years), and gazetted festival dry days including Diwali and Guru Nanak Jayanti.',
+          'Operating hours (retail 10:00 AM to 10:00 PM, bars 10:00 AM to 2:00 AM, star hotels up to 4:00 AM), drinking age (21 years), and state excise rules.',
       },
       {
         title: 'Uttar Pradesh Excise Act, 1910 & Possession/Interstate Transit Rules',
@@ -264,7 +264,7 @@ export const GUIDES: Guide[] = [
         url: 'https://www.kaanoon.com/157781/uttar-pradesh-excise-law-and-rules',
         documentNumber: 'U.P. Act No. IV of 1910',
         claimSupported:
-          'Statutory personal possession limits (1.5 litres IMFL, 1.5 litres country-made liquor, 4 bottles beer) and strict prohibition against carrying or stocking alcohol brought from neighboring states.',
+          'Personal possession limits (1.5 litres IMFL, 1.5 litres country-made liquor, 4 bottles beer) and prohibition against carrying or stocking alcohol brought from neighboring states.',
       },
       {
         title: 'Section 135C, Representation of the People Act, 1951 (Election Dry Day Mandates)',
@@ -275,28 +275,28 @@ export const GUIDES: Guide[] = [
           'Mandatory 48-hour closure prior to poll conclusion and full-day closure on vote counting day for parliamentary, assembly, and MLC elections in polling areas.',
       },
       {
-        title: 'District Magistrate Statutory Licensing Orders & Law-and-Order Directives',
+        title: 'District Magistrate Licensing Orders & Law-and-Order Directives',
         organization: 'Office of the District Magistrate & Collectorate, Government of Uttar Pradesh',
         url: 'https://up.gov.in',
         claimSupported:
-          'Statutory authority of District Magistrates under UP Excise Rules to declare localized dry days for religious processions, sensitive festivals, and law-and-order contingencies.',
+          'Authority of District Magistrates under UP Excise Rules to declare localized dry days for religious processions, sensitive festivals, and law-and-order contingencies.',
       },
     ],
     faqs: [
       {
         question: 'Kya aaj UP me dry day hai? (Is today a dry day in Uttar Pradesh?)',
         answer:
-          'To check whether today is a dry day in UP, consult DryCheck India\'s live Uttar Pradesh tracker. Unless today falls on a gazetted national holiday, major festival, or local administrative order, licensed liquor vends across UP operate normally from 10:00 AM to 10:00 PM.',
+          'To check whether today is a dry day in UP, consult DryCheck India\'s live Uttar Pradesh tracker. Unless today falls on a national holiday, major festival, or local administrative order, licensed liquor vends across UP operate normally from 10:00 AM to 10:00 PM.',
       },
       {
         question: 'Is tomorrow is dry day in UP? (Dry day in UP tomorrow)',
         answer:
-          'Whether tomorrow is dry day in UP depends on the state excise calendar. You can check instant confirmation on our UP tracker. Upcoming confirmed dry days in November 2026 include Diwali on Sunday, 8 November 2026, and Guru Nanak Jayanti / Guru Tegh Bahadur Shaheedi Diwas on Tuesday, 24 November 2026.',
+          'Whether tomorrow is dry day in UP depends on the state excise calendar. Check the Uttar Pradesh calendar for listed dates.',
       },
       {
-        question: 'What are the confirmed upcoming dry days in Uttar Pradesh in November 2026?',
+        question: 'How do I check listed dry days in Uttar Pradesh?',
         answer:
-          'In November 2026, Uttar Pradesh observes two major statewide dry days: 8 November 2026 (Diwali / Deepawali) and 24 November 2026 (Guru Nanak Jayanti / Sri Guru Tegh Bahadur Shaheedi Diwas). All retail vends, model shops, and bar counters will remain closed on these dates.',
+          'Check the Uttar Pradesh calendar for listed dates. When a statewide or district dry day is in effect, retail vends, model shops, and bar counters remain closed.',
       },
       {
         question: 'What are the normal liquor shop and bar operating timings in UP?',
@@ -316,7 +316,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Can District Magistrates declare additional local dry days in UP?',
         answer:
-          'Yes. District Magistrates (DMs) and licensing authorities have statutory powers to declare temporary local dry days within their districts during election polling, vote counting, sensitive religious yatras (such as Kanwar Yatra or Muharram processions), or sudden law-and-order situations.',
+          'Yes. District Magistrates (DMs) and licensing authorities have powers under UP Excise Rules to declare temporary local dry days within their districts during election polling, vote counting, sensitive religious yatras (such as Kanwar Yatra or Muharram processions), or sudden law-and-order situations.',
       },
     ],
     relatedStateSlug: 'uttar-pradesh',
@@ -506,7 +506,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'karnataka-dry-days-2026',
-    title: 'Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules',
+    title: 'Karnataka Dry Days 2026: Bengaluru Timings & Rules',
     h1Title: 'Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules',
     seoTitle: 'Karnataka Dry Days 2026: Dates, Rules & Theka Timings',
     metaDescription:
@@ -515,7 +515,7 @@ export const GUIDES: Guide[] = [
     stateName: 'Karnataka',
     region: 'South',
     excerpt:
-      'Complete legal guide to Karnataka dry days in 2026, featuring Kannada Rajyotsava (1 November) holiday closure rules, Bengaluru pub & microbrewery timings, CL-2 retail theka hours (10 AM–10:30 PM), Hubballi-Dharwad city coverage, and legal drinking age 21.',
+      'Complete legal guide to Karnataka dry days in 2026, featuring Bengaluru pub & microbrewery timings, CL-2 retail theka hours (10 AM–10:30 PM), Hubballi-Dharwad city coverage, and legal drinking age 21.',
     primaryKeywords: [
       'karnataka dry days 2026',
       'is nov 1 dry day in karnataka',
@@ -1207,12 +1207,12 @@ export const GUIDES: Guide[] = [
     h1Title: 'Is Christmas 2026 a Dry Day in India? (25 December Rules)',
     seoTitle: 'Christmas 2026 Dry Day: State Rules (25 Dec)',
     metaDescription:
-      'Is 25 December 2026 a dry day in India? Official excise rules for Christmas liquor sales across Goa, Delhi NCR, Mumbai, Bengaluru, Kolkata & Rajasthan.',
+      'Is 25 December 2026 a dry day in India? Excise rules for Christmas liquor sales across Goa, Delhi NCR, Mumbai, Bengaluru, Kolkata & Rajasthan.',
     stateSlug: 'goa',
     stateName: 'Goa',
     region: 'West',
     excerpt:
-      'Comprehensive legal guide to alcohol sale regulations on Christmas Day (25 December 2026). Discover why Christmas is NOT a national gazetted dry day in India, check open theka timings in Goa, Delhi, Mumbai, Bengaluru, and Kolkata, and review temporary party license requirements.',
+      'Comprehensive legal guide to alcohol sale regulations on Christmas Day (25 December 2026). Discover why Christmas is NOT a national dry day in India, check open theka timings in Goa, Delhi, Mumbai, Bengaluru, and Kolkata, and review temporary party license requirements.',
     primaryKeywords: [
       'christmas dry day 2026',
       'is 25 december dry day',
@@ -1241,28 +1241,28 @@ export const GUIDES: Guide[] = [
         organization: 'Government of India',
         url: 'https://mha.gov.in',
         claimSupported:
-          'Christmas is a central gazetted public holiday but is not designated as a mandatory statutory alcohol dry day under Central Government rules.',
+          'Christmas is a central public holiday and is not designated as a nationwide alcohol dry day under Central Government rules.',
       },
       {
-        title: 'Office of the Commissioner of Excise - Annual Gazetted Dry Days 2026',
+        title: 'Office of the Commissioner of Excise - Annual Dry Days 2026',
         organization: 'Government of Goa',
         url: 'https://goaexcise.gov.in',
         claimSupported:
-          'Confirmation that Christmas Day (25 December) is fully operational for retail wine shops, shacks, and commercial hospitality bars in Goa.',
+          'Goa excise schedule and operating rules for retail wine shops, shacks, and commercial hospitality bars.',
       },
       {
         title: 'Department of Excise, Entertainment & Luxury Tax - Standing Order 2026',
         organization: 'Government of NCT of Delhi',
         url: 'https://excise.delhi.gov.in',
         claimSupported:
-          'Retail corporation vends and hospitality establishments operate under standard licensed operating schedules on 25 December.',
+          'Retail corporation vends and hospitality establishments operate under standard licensed operating schedules.',
       },
     ],
     faqs: [
       {
         question: 'Is Christmas Day (25 December) a dry day in India?',
         answer:
-          'No, Christmas is not a national gazetted dry day in India. Retail liquor shops (thekas), pubs, microbreweries, and hotel bars remain open across all major states including Goa, Maharashtra, Delhi NCR, Karnataka, and West Bengal.',
+          'No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Retail liquor shops (thekas), pubs, microbreweries, and hotel bars generally remain open across major states including Goa, Maharashtra, Delhi NCR, Karnataka, and West Bengal.',
       },
       {
         question: 'Are liquor shops and beach shacks open in Goa on Christmas?',
@@ -1292,7 +1292,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Which Indian states remain dry on Christmas?',
         answer:
-          'Only statutory total prohibition states—Bihar, Gujarat, Nagaland, and Mizoram—alongside the Lakshadweep archipelago remain dry, as alcohol is prohibited year-round in those jurisdictions.',
+          'No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Total prohibition states maintain year-round restrictions.',
       },
       {
         question: 'Can tourists buy alcohol on Christmas in Kolkata?',
@@ -1314,12 +1314,12 @@ export const GUIDES: Guide[] = [
     h1Title: 'Is New Year 2027 a Dry Day? 31 Dec & 1 Jan Rules in India',
     seoTitle: 'New Year 2027 Dry Day: 31 Dec & 1 Jan Rules',
     metaDescription:
-      'Is 31 Dec or 1 Jan a dry day in India? Official excise rules for New Year 2027 liquor theka timings, party permits & extended bar hours across Delhi & Mumbai.',
+      'Is 31 Dec or 1 Jan a dry day in India? Excise rules for New Year 2027 liquor theka timings, party permits & extended bar hours across Delhi & Mumbai.',
     stateSlug: 'maharashtra',
     stateName: 'Maharashtra',
     region: 'West',
     excerpt:
-      'Authoritative guide to alcohol sales, extended bar curfews, and retail vend timings for New Year’s Eve (31 December 2026) and New Year’s Day (1 January 2027). Discover metro-by-metro operating hours, Kerala’s 1st-of-month BEVCO dry day exception, and traffic police breathalyzer laws.',
+      'Authoritative guide to alcohol sales, extended bar curfews, and retail vend timings for New Year’s Eve (31 December 2026) and New Year’s Day (1 January 2027). Discover metro-by-metro operating hours and traffic police breathalyzer laws.',
     primaryKeywords: [
       'new year dry day 2027',
       'is 31 december dry day',
@@ -1348,14 +1348,14 @@ export const GUIDES: Guide[] = [
         organization: 'Government of Maharashtra',
         url: 'https://stateexcise.maharashtra.gov.in',
         claimSupported:
-          'Confirmation that 31 December and 1 January are commercial open days with specialized annual late-night hospitality extensions.',
+          'Annual holiday schedules and late-night hospitality extension rules in Maharashtra.',
       },
       {
-        title: 'Foreign Liquor Rules (Rule 7A Statutory 1st-of-Month Directive)',
+        title: 'Kerala State Beverages Corporation (BEVCO) & Excise Portal',
         organization: 'Kerala State Beverages Corporation (BEVCO)',
         url: 'https://keralaexcise.gov.in',
         claimSupported:
-          'Statutory mandate that 1 January is a compulsory statewide dry day across all BEVCO retail stores and commercial bars under Rule 7A.',
+          'State excise notifications and retail vend operating rules in Kerala. Check the Kerala calendar for listed dates.',
       },
       {
         title: 'Delhi Traffic Police - New Year Traffic Management & Section 185 Protocol',
@@ -1369,12 +1369,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is 31 December (New Year’s Eve) a dry day anywhere in India?',
         answer:
-          'No, 31 December is never a dry day in any open Indian state or Union Territory. Retail stores, restaurants, clubs, and microbreweries operate normal or extended hours.',
+          'No dry day is currently listed in our calendar for 31 Dec 2026. Check your state calendar for updates. Retail stores, restaurants, clubs, and microbreweries in open states generally operate normal or extended hours.',
       },
       {
         question: 'Is 1 January 2027 (New Year’s Day) a dry day?',
         answer:
-          '1 January is an open day across almost all of India, except in Kerala where Rule 7A of the Foreign Liquor Rules mandates that the 1st of every calendar month is a mandatory dry day for BEVCO retail and private bars.',
+          'No dry day is currently listed in our calendar for 1 Jan 2027. Check your state calendar for updates.',
       },
       {
         question: 'What time do liquor thekas close on 31 December in Delhi and UP?',
@@ -1384,12 +1384,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Are bars open until 5:00 AM in Mumbai on New Year’s Eve?',
         answer:
-          'Yes, the Maharashtra State Excise Department traditionally issues a special gazetted notification permitting FL-III restaurant and bar license holders to serve until 5:00 AM on the night of 31 December.',
+          'The Maharashtra State Excise Department has historically issued notifications permitting FL-III restaurant and bar license holders to serve until 5:00 AM on the night of 31 December.',
       },
       {
-        question: 'Can you buy alcohol on 1 January in Kerala?',
+        question: 'Are alcohol shops open on 1 January in Kerala?',
         answer:
-          'No, all retail BEVCO vends and private bars are completely shut in Kerala on 1 January under the standing monthly dry-day order. Retail operations resume on 2 January.',
+          'No dry day is currently listed in our calendar for 1 Jan 2027. Check your state calendar for updates. You can check the Kerala calendar for listed dates.',
       },
       {
         question: 'What is the legal BAC limit for driving on New Year’s Eve?',

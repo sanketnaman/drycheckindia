@@ -25,7 +25,7 @@ export default function ChristmasGuideArticle({ guide }: Props) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Confirmed: Open Across Major Metros
+            25 December 2026 Status
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs text-neutral-300">
             <Calendar className="h-3.5 w-3.5" />
@@ -42,20 +42,20 @@ export default function ChristmasGuideArticle({ guide }: Props) {
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-          Every December, millions of holidaymakers, party planners, and tourists across India ask whether Christmas Day (25 December 2026) is a dry day. The short legal answer is: <strong>No, Christmas is NOT a national gazetted dry day in India.</strong> Commercial retail liquor thekas, star-hotel lounges, restaurants, and pubs remain fully operational in almost all major states and tourist destinations including Goa, Delhi NCR, Maharashtra, Karnataka, and West Bengal.
+          No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Christmas is NOT a national dry day in India, and commercial retail liquor thekas, star-hotel lounges, restaurants, and pubs generally operate in most major states and tourist destinations including Goa, Delhi NCR, Maharashtra, Karnataka, and West Bengal.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-xs text-neutral-400">
           <div>
-            <span className="text-neutral-500 block">Editorial Verification</span>
-            <span className="font-semibold text-neutral-200">State Excise Gazette Analysis &bull; Christmas 2026</span>
+            <span className="text-neutral-500 block">Editorial Review</span>
+            <span className="font-semibold text-neutral-200">State Excise Analysis &bull; Christmas 2026</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Last Fact-Checked</span>
+            <span className="text-neutral-500 block">Last Reviewed</span>
             <span className="font-semibold text-amber-400">{guide.lastReviewedDate}</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Statutory Source</span>
+            <span className="text-neutral-500 block">Reference Source</span>
             <span className="font-semibold text-neutral-200">State Excise Calendars &amp; Ministry of Home Affairs</span>
           </div>
         </div>
@@ -69,10 +69,10 @@ export default function ChristmasGuideArticle({ guide }: Props) {
         </h2>
         <div className="mt-3 space-y-3 text-sm text-neutral-200 leading-relaxed">
           <p>
-            Under the guidelines issued by the Ministry of Home Affairs and respective State Excise Departments, India recognizes only three compulsory nationwide dry days: <strong>Republic Day (26 January)</strong>, <strong>Independence Day (15 August)</strong>, and <strong>Gandhi Jayanti (2 October)</strong>.
+            No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Across India, nationwide dry days are typically observed on <strong>Republic Day (26 January)</strong>, <strong>Independence Day (15 August)</strong>, and <strong>Gandhi Jayanti (2 October)</strong>.
           </p>
           <p>
-            Christmas (25 December) is a gazetted central government public holiday, but it is <strong>categorically not classified as a statutory alcohol dry day</strong> in general excise law. Retail wine stores, microbreweries, clubs, and hotel dining establishments will operate under standard commercial timings.
+            Christmas (25 December) is a central government public holiday, and is <strong>not classified as a nationwide alcohol dry day</strong> in general excise law. Retail wine stores, microbreweries, clubs, and hotel dining establishments generally operate under standard commercial timings.
           </p>
           <div className="rounded-xl bg-neutral-950/80 p-4 border border-emerald-500/20 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
@@ -93,7 +93,7 @@ export default function ChristmasGuideArticle({ guide }: Props) {
           State-by-State Liquor Rules for 25 December 2026
         </h2>
         <p className="text-sm text-neutral-300 mb-6">
-          While metropolitan party hubs remain lively and open, statutory dry states and local tribal councils maintain their year-round restrictions. Check the authoritative multi-state matrix below:
+          No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Total prohibition states maintain their year-round restrictions. Check the multi-state overview below:
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900/60">
@@ -181,10 +181,10 @@ export default function ChristmasGuideArticle({ guide }: Props) {
                 <td className="p-3.5 sm:p-4 font-semibold text-white">Bihar &amp; Gujarat</td>
                 <td className="p-3.5 sm:p-4">
                   <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 text-[11px] font-bold">
-                    CLOSED (Statutory Ban)
+                    CLOSED (Prohibition)
                   </span>
                 </td>
-                <td className="p-3.5 sm:p-4 text-rose-300">Total statutory prohibition</td>
+                <td className="p-3.5 sm:p-4 text-rose-300">Total prohibition</td>
                 <td className="p-3.5 sm:p-4 text-rose-300">Zero bars or public sale (Visitor permits in Gujarat)</td>
               </tr>
               <tr className="hover:bg-neutral-800/30">
@@ -215,7 +215,7 @@ export default function ChristmasGuideArticle({ guide }: Props) {
               <span>Goa: Peak Tourist Season</span>
             </h3>
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Christmas in Goa marks the single highest tourism inflow period of the year. Beach shacks, night markets in Arpora, clubs in Vagator and Anjuna, and heritage pubs in Panaji operate at full throttle. There are zero state-imposed dry-day hours on 24 Dec (Christmas Eve) or 25 Dec (Christmas Day). Remember that transporting bottles outside Goa requires an official Form 25 permit.
+              Christmas in Goa marks the single highest tourism inflow period of the year. Beach shacks, night markets in Arpora, clubs in Vagator and Anjuna, and heritage pubs in Panaji operate at full throttle. There are zero state-imposed dry-day hours on 24 Dec (Christmas Eve) or 25 Dec (Christmas Day). Remember that transporting bottles outside Goa requires a Form 25 permit.
             </p>
           </div>
 
@@ -317,7 +317,7 @@ export default function ChristmasGuideArticle({ guide }: Props) {
           >
             <div>
               <span className="font-semibold text-white block">November Dry Days 2026 Calendar</span>
-              <span className="text-neutral-400 text-[11px]">Diwali &amp; Guru Nanak Jayanti gazetted dates</span>
+              <span className="text-neutral-400 text-[11px]">Diwali &amp; Guru Nanak Jayanti dates</span>
             </div>
             <span className="text-amber-400 font-bold ml-2">&rarr;</span>
           </Link>

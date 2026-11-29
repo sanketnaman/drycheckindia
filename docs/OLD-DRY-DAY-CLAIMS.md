@@ -129,3 +129,34 @@ States archived: **36** | Total saved claims: **47**
 - **FAQ (Are bars and restaurants in Kolkata open late night during Durga Puja and New Year?)**: Yes. During Durga Puja carnival celebrations and New Year festivities, the West Bengal government routinely issues special notifications allowing licensed hotel bars and restobars in Kolkata to operate until 2:00 AM or 4:00 AM.
 - **FAQ (Is Bijoya Dashami (Dussehra) a dry day across West Bengal?)**: Yes. The 10th day of Durga Puja (Bijoya Dashami) is an official state dry day across West Bengal, and all retail off-shops remain closed during idol immersion ceremonies.
 
+## Step 8A: Removed guide claims (2026-11-30)
+
+### uttar-pradesh-dry-days-2026
+- **metaDescription**: Official UP dry day 2026 calendar & excise rules. Check if today or tomorrow is a dry day in UP, upcoming Diwali (8 Nov) & Guru Nanak Jayanti (24 Nov) closures.
+- **excerpt**: Complete guide to Uttar Pradesh dry days in 2026, featuring upcoming closures on 8 November (Diwali) and 24 November (Guru Nanak Jayanti / Shaheedi Diwas), normal retail (10 AM–10 PM) and bar timings, DM dry-day powers, legal drinking age 21, and strict interstate transport rules.
+- **FAQ (Q2)**: Upcoming confirmed dry days in November 2026 include Diwali on Sunday, 8 November 2026, and Guru Nanak Jayanti / Guru Tegh Bahadur Shaheedi Diwas on Tuesday, 24 November 2026.
+- **FAQ (Q3)**: In November 2026, Uttar Pradesh observes two major statewide dry days: 8 November 2026 (Diwali / Deepawali) and 24 November 2026 (Guru Nanak Jayanti / Sri Guru Tegh Bahadur Shaheedi Diwas). All retail vends, model shops, and bar counters will remain closed on these dates.
+- **UPGuideArticle.tsx (Section 2)**: The November 2026 calendar features two major statewide festival closures across Uttar Pradesh during which all retail thekas, model shops, and licensed bars remain completely closed:
+- **UPGuideArticle.tsx (Section 2 Diwali card)**: On Diwali, the Uttar Pradesh Excise Department mandates a complete prohibition on liquor sales statewide. All retail thekas, IMFL shops, beer vends, and commercial hotel or restaurant bars remain shut for the full 24-hour calendar window across every district.
+- **UPGuideArticle.tsx (Section 2 Guru Nanak Jayanti card)**: In observance of Prakash Parv (Guru Nanak Dev Ji Jayanti) and Sri Guru Tegh Bahadur Ji Shaheedi Diwas, the Government of Uttar Pradesh enforces a statewide dry day on 24 November. Serving or selling alcohol at any commercial retail vend or bar on this date is a legal violation.
+- **UPGuideArticle.tsx (Section 7 Step 02)**: Verify whether a gazetted national or state holiday (such as 8 November Diwali or 24 November Guru Nanak Jayanti) falls within the next 24 to 48 hours. On these dates, dry days are enforced across all 75 districts.
+
+### christmas-2026-dry-day
+- **FAQ (Q1)**: No, Christmas is not a national gazetted dry day in India.
+- **FAQ (Q7)**: Only statutory total prohibition states—Bihar, Gujarat, Nagaland, and Mizoram—alongside the Lakshadweep archipelago remain dry, as alcohol is prohibited year-round in those jurisdictions.
+- **ChristmasGuideArticle.tsx (Executive Verdict)**: Under the guidelines issued by the Ministry of Home Affairs and respective State Excise Departments, India recognizes only three compulsory nationwide dry days: Republic Day (26 January), Independence Day (15 August), and Gandhi Jayanti (2 October).
+
+### new-year-2027-dry-day
+- **excerpt**: Authoritative guide to alcohol sales, extended bar curfews, and retail vend timings for New Year’s Eve (31 December 2026) and New Year’s Day (1 January 2027). Discover metro-by-metro operating hours, Kerala’s 1st-of-month BEVCO dry day exception, and traffic police breathalyzer laws.
+- **FAQ (Q1)**: No, 31 December is never a dry day in any open Indian state or Union Territory.
+- **FAQ (Q2)**: 1 January is an open day across almost all of India, except in Kerala where Rule 7A of the Foreign Liquor Rules mandates that the 1st of every calendar month is a mandatory dry day for BEVCO retail and private bars.
+- **FAQ (Q5)**: No, all retail BEVCO vends and private bars are completely shut in Kerala on 1 January under the standing monthly dry-day order. Retail operations resume on 2 January.
+- **NewYearGuideArticle.tsx (Intro)**: Here is the direct, verified legal fact: 31 December is NEVER a dry day in any open Indian state or Union Territory.
+- **NewYearGuideArticle.tsx (Quick Verdict 1 Jan)**: OPEN in nearly all states, with one major statutory exception: Kerala, where Rule 7A of the Foreign Liquor Rules mandates that the 1st of every calendar month is a compulsory dry day for all BEVCO retail stores and commercial bars.
+- **NewYearGuideArticle.tsx (Kerala Section)**: While revellers in Delhi, Mumbai, and Goa can visit wine stores and pubs without interruption on 1 January 2027, tourists and residents in Kerala face a mandatory 24-hour closure on New Year’s Day. Under Rule 7A of the Kerala Foreign Liquor Rules, the first calendar day of every single month is statutorily designated as a statewide dry day. All retail liquor vends operated by BEVCO and Consumerfed remain shuttered. All private hotel bars (FL-3) and beer/wine parlours (FL-11) are legally prohibited from serving alcohol. Clubs, military establishments, and heritage properties must suspend bar dispensing counters. If you are celebrating New Year’s Eve in Kovalam, Varkala, Kochi, or Munnar, you must purchase any personal liquor requirements before 9:00 PM on 31 December, as retail stores will not reopen until 10:00 AM on 2 January.
+
+### karnataka-dry-days-2026
+- **title**: Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules
+- **excerpt**: Complete legal guide to Karnataka dry days in 2026, featuring Kannada Rajyotsava (1 November) holiday closure rules, Bengaluru pub & microbrewery timings, CL-2 retail theka hours (10 AM–10:30 PM), Hubballi-Dharwad city coverage, and legal drinking age 21.
+
+

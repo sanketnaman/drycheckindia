@@ -25,7 +25,7 @@ interface UPGuideArticleProps {
 export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
   const tocItems = [
     { id: 'introduction', label: '1. Introduction: Is Today a Dry Day in UP?' },
-    { id: 'upcoming-dates', label: '2. Upcoming UP Dry Days: 8 Nov & 24 Nov 2026' },
+    { id: 'upcoming-dates', label: '2. Checking Listed UP Dry Days' },
     { id: 'election-dm-orders', label: '3. Elections & DM Administration Dry Days' },
     { id: 'operating-timings', label: '4. Normal Operating Timings (Shops & Bars)' },
     { id: 'possession-limits', label: '5. Legal Drinking Age & Possession Limits' },
@@ -33,7 +33,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
     { id: 'how-to-check', label: '7. How to Check If Tomorrow is Dry Day in UP' },
     { id: 'related-info', label: '8. Related UP State Information & Links' },
     { id: 'faqs', label: '9. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '10. Official Citations & Regulatory Disclaimer' },
+    { id: 'official-sources', label: '10. Citations & Regulatory Disclaimer' },
   ];
 
   return (
@@ -43,7 +43,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: Uttar Pradesh
@@ -91,7 +91,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
               Looking for Today&apos;s or Tomorrow&apos;s Live Status in UP?
             </h2>
             <p className="leading-relaxed text-amber-200/90">
-              Need to confirm whether retail liquor vends and bars are open today or tomorrow in Uttar Pradesh? Our real-time tracker evaluates official excise orders across all 75 UP districts in Indian Standard Time (IST):{' '}
+              Need to confirm whether retail liquor vends and bars are open today or tomorrow in Uttar Pradesh? Our real-time tracker evaluates listed excise orders across all 75 UP districts in Indian Standard Time (IST):{' '}
               <Link href="/india/uttar-pradesh" className="underline font-semibold text-white hover:text-amber-300">
                 Check Live UP Dry Day Tracker &rarr;
               </Link>
@@ -114,11 +114,11 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
           </h2>
           <p>
             In Uttar Pradesh—India&apos;s most populous state—alcohol vending, wholesale manufacturing, and retail licensing are governed by the{' '}
-            <strong className="text-white">Uttar Pradesh Excise Department</strong> under the statutory provisions of the{' '}
+            <strong className="text-white">Uttar Pradesh Excise Department</strong> under the provisions of the{' '}
             <strong className="text-neutral-100">Uttar Pradesh Excise Act, 1910</strong>.
           </p>
           <p>
-            Whether you reside in Lucknow, Noida, Ghaziabad, Kanpur, Varanasi, or Agra, statewide holiday closure mandates apply uniformly across every district. Below is the complete <strong className="text-white">Uttar Pradesh 2026 dry-day calendar</strong>, official theka opening and closing hours, and personal possession limits.
+            Whether you reside in Lucknow, Noida, Ghaziabad, Kanpur, Varanasi, or Agra, statewide holiday closure rules apply uniformly across every district. Below is an overview of the <strong className="text-white">Uttar Pradesh 2026 dry-day calendar</strong>, retail theka opening and closing hours, and personal possession limits.
           </p>
           <p>
             For live date-specific verification of today or tomorrow&apos;s status, check our real-time{' '}
@@ -129,79 +129,19 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
           </p>
         </section>
 
-        {/* Section 2: Upcoming Dates in November 2026 */}
+        {/* Section 2: Checking Listed UP Dry Days */}
         <section id="upcoming-dates" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>2. Upcoming UP Dry Days: 8 Nov (Diwali) &amp; 24 Nov 2026</span>
+            <span>2. Checking Listed UP Dry Days</span>
           </h2>
           <p>
-            The November 2026 calendar features two major statewide festival closures across Uttar Pradesh during which all retail thekas, model shops, and licensed bars remain completely closed:
+            Dry day dates in Uttar Pradesh are governed by state excise notifications and district orders.{' '}
+            <Link href="/india/uttar-pradesh" className="text-amber-400 font-semibold underline hover:text-white">
+              Check the Uttar Pradesh calendar for listed dates
+            </Link>
+            .
           </p>
-
-          <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="border-b border-neutral-800 bg-neutral-900/80 text-neutral-300">
-                  <th className="p-3 font-semibold">Date</th>
-                  <th className="p-3 font-semibold">Day</th>
-                  <th className="p-3 font-semibold">Occasion / Reason</th>
-                  <th className="p-3 font-semibold">Applicable Scope</th>
-                  <th className="p-3 font-semibold">Closure Type</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-800/60">
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">08 November 2026</td>
-                  <td className="p-3 text-neutral-300">Sunday</td>
-                  <td className="p-3 text-neutral-200">
-                    <strong className="text-white">Diwali (Deepawali)</strong>
-                  </td>
-                  <td className="p-3 text-neutral-300">All 75 Districts of UP</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory 24-Hour Dry Day
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">24 November 2026</td>
-                  <td className="p-3 text-neutral-300">Tuesday</td>
-                  <td className="p-3 text-neutral-200">
-                    <strong className="text-white">Guru Nanak Jayanti / Guru Tegh Bahadur Shaheedi Diwas</strong>
-                  </td>
-                  <td className="p-3 text-neutral-300">All 75 Districts of UP</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory 24-Hour Dry Day
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                8 November 2026 &bull; Diwali Dry Day
-              </h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                On Diwali, the Uttar Pradesh Excise Department mandates a complete prohibition on liquor sales statewide. All retail thekas, IMFL shops, beer vends, and commercial hotel or restaurant bars remain shut for the full 24-hour calendar window across every district.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                24 November 2026 &bull; Guru Nanak Jayanti / Shaheedi Diwas
-              </h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                In observance of Prakash Parv (Guru Nanak Dev Ji Jayanti) and Sri Guru Tegh Bahadur Ji Shaheedi Diwas, the Government of Uttar Pradesh enforces a statewide dry day on 24 November. Serving or selling alcohol at any commercial retail vend or bar on this date is a legal violation.
-              </p>
-            </div>
-          </div>
         </section>
 
         {/* Section 3: Elections and DM Administration Orders */}
@@ -211,7 +151,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
             <span>3. Elections &amp; DM Administration-Ordered Dry Days</span>
           </h2>
           <p>
-            Beyond statutory festival closures, sudden or localized dry days in Uttar Pradesh are declared under two primary administrative frameworks:
+            Beyond recurring festival closures, sudden or localized dry days in Uttar Pradesh are declared under two primary administrative frameworks:
           </p>
 
           <div className="space-y-3">
@@ -231,7 +171,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                 <span>District Collector / District Magistrate (DM) Powers</span>
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Under Uttar Pradesh Excise Rules, each district&apos;s <strong className="text-white">District Magistrate (DM)</strong> and Licensing Authority possess delegated statutory powers to order temporary closures of retail liquor vends to preserve law and order. Examples include:
+                Under Uttar Pradesh Excise Rules, each district&apos;s <strong className="text-white">District Magistrate (DM)</strong> and Licensing Authority possess delegated powers to order temporary closures of retail liquor vends to preserve law and order. Examples include:
               </p>
               <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-400 mt-1">
                 <li>Major religious yatras and processions (such as the annual Kanwar Yatra, Muharram processions, or Ram Navami shobhayatras).</li>
@@ -303,13 +243,13 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
               <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
-                Statutory Requirement
+                Age Requirement
               </span>
               <h3 className="text-base font-bold text-white">
                 Legal Drinking Age: 21 Years
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Under the Uttar Pradesh Excise Act, the statutory minimum legal drinking age is <strong className="text-white">21 years</strong>. Selling or serving alcohol to any individual below 21 is a punishable offence.
+                Under the Uttar Pradesh Excise Act, the minimum legal drinking age is <strong className="text-white">21 years</strong>. Selling or serving alcohol to any individual below 21 is a punishable offence.
               </p>
             </div>
 
@@ -332,7 +272,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
           </div>
 
           <div className="p-3.5 rounded-xl border border-neutral-800 bg-neutral-950/60 text-xs text-neutral-400">
-            <strong className="text-neutral-200">Legal Note:</strong> Possessing or transporting quantities exceeding these limits without an official UP Excise license is classified as a non-bailable offence under the Uttar Pradesh Excise Act, 1910, carrying heavy fines and imprisonment.
+            <strong className="text-neutral-200">Legal Note:</strong> Possessing or transporting quantities exceeding these limits without a UP Excise license is classified as a non-bailable offence under the Uttar Pradesh Excise Act, 1910, carrying heavy fines and imprisonment.
           </div>
         </section>
 
@@ -354,7 +294,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                   Many consumers attempt to buy alcohol at lower prices in Delhi or Haryana and transport it into Noida, Ghaziabad, or other UP districts. <strong className="text-white">Transporting even a single sealed bottle of liquor from Delhi, Haryana, or any other state into Uttar Pradesh is strictly illegal!</strong>
                 </p>
                 <p className="leading-relaxed text-rose-200/90">
-                  Unless an alcohol bottle carries the official state excise hologram stating{' '}
+                  Unless an alcohol bottle carries the state excise hologram stating{' '}
                   <strong className="text-white">&ldquo;For Sale in Uttar Pradesh Only&rdquo;</strong>, bringing it across state borders into UP is classified as contraband trafficking.
                 </p>
               </div>
@@ -402,7 +342,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                   Consult DryCheck India&apos;s Live UP Tracker
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                  Visit our official{' '}
+                  Visit our{' '}
                   <Link href="/india/uttar-pradesh" className="text-amber-400 font-semibold underline hover:text-white">
                     Uttar Pradesh State Tracker
                   </Link>. Our platform delivers an instant verdict on whether retail thekas are open today without guesswork.
@@ -416,10 +356,10 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
               </span>
               <div>
                 <h3 className="font-bold text-white text-xs sm:text-sm">
-                  Check Upcoming State Gazetted Observances
+                  Check State Holiday Observances
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                  Verify whether a gazetted national or state holiday (such as 8 November Diwali or 24 November Guru Nanak Jayanti) falls within the next 24 to 48 hours. On these dates, dry days are enforced across all 75 districts.
+                  Verify whether a national or state holiday falls within the next 24 to 48 hours, and check the Uttar Pradesh calendar for listed dates.
                 </p>
               </div>
             </div>
@@ -433,7 +373,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                   Verify Local District Magistrate (DM) Directives
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                  If your district is hosting MLC elections, municipal polls, or significant religious processions, verify localized Collectorate orders, as DMs possess the statutory power to mandate district-specific closures.
+                  If your district is hosting MLC elections, municipal polls, or significant religious processions, verify localized Collectorate orders, as DMs possess the power to order district-specific closures.
                 </p>
               </div>
             </div>
@@ -539,14 +479,14 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
           </div>
         </section>
 
-        {/* Section 10: Official Sources & Citations */}
+        {/* Section 10: Citations & Regulatory Disclaimer */}
         <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            10. Official Citations &amp; Regulatory Disclaimer
+            10. Citations &amp; Regulatory Disclaimer
           </h2>
           <p>
             In accordance with DryCheck India&apos;s editorial standards, all dates, timings, and legal limits cited in this guide
-            are grounded in verified government portals and statutory legal provisions:
+            are grounded in government portals and legal provisions:
           </p>
 
           <div className="space-y-3">
@@ -565,7 +505,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-mono text-amber-400 hover:underline min-h-[36px]"
                   >
-                    <span>View Official Source</span>
+                    <span>View Source</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -591,7 +531,7 @@ export default function UPGuideArticle({ guide }: UPGuideArticleProps) {
                 the UP Excise Department, or any government body.
               </p>
               <p>
-                This publication provides informational analysis based on statutory provisions available as of{' '}
+                This publication provides informational analysis based on provisions available as of{' '}
                 <strong className="text-neutral-200">{guide.lastReviewedDate}</strong>. Local dry day orders may be issued or modified
                 at short notice by respective District Magistrates. This article does not constitute legal counsel.
               </p>

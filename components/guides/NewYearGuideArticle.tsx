@@ -25,7 +25,7 @@ export default function NewYearGuideArticle({ guide }: Props) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Confirmed: Open Across All Metros
+            31 Dec 2026 &amp; 1 Jan 2027 Status
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs text-neutral-300">
             <Calendar className="h-3.5 w-3.5" />
@@ -42,20 +42,20 @@ export default function NewYearGuideArticle({ guide }: Props) {
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-          Every year on 31 December, viral WhatsApp forwards and social media posts spark rumors claiming that liquor shops and bars will be closed for New Year celebrations. Here is the direct, verified legal fact: <strong>31 December is NEVER a dry day in any open Indian state or Union Territory.</strong> In fact, state governments actively grant extended operating hours and special commercial hospitality licenses until 1:00 AM, 3:00 AM, or 5:00 AM.
+          No dry day is currently listed in our calendar for 31 Dec 2026. Check your state calendar for updates. No dry day is currently listed in our calendar for 1 Jan 2027. Check your state calendar for updates. In open Indian states and Union Territories, state governments often grant extended operating hours and special commercial hospitality licenses until 1:00 AM, 3:00 AM, or 5:00 AM.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-xs text-neutral-400">
           <div>
-            <span className="text-neutral-500 block">Editorial Verification</span>
-            <span className="font-semibold text-neutral-200">State Excise Gazettes &bull; New Year 2027 Orders</span>
+            <span className="text-neutral-500 block">Editorial Review</span>
+            <span className="font-semibold text-neutral-200">State Excise Analysis &bull; New Year 2027</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Last Fact-Checked</span>
+            <span className="text-neutral-500 block">Last Reviewed</span>
             <span className="font-semibold text-amber-400">{guide.lastReviewedDate}</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Statutory Source</span>
+            <span className="text-neutral-500 block">Reference Source</span>
             <span className="font-semibold text-neutral-200">State Excise Departments &amp; Police Commissioners</span>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function NewYearGuideArticle({ guide }: Props) {
                 31 December 2026 (New Year&apos;s Eve)
               </span>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                <strong>100% OPEN across India</strong> (except statutory dry states Bihar, Gujarat, Nagaland, Mizoram). Retail vends operate normal hours, while restaurants, microbreweries, clubs, and hotels are granted special midnight and early morning night extensions.
+                No dry day is currently listed in our calendar for 31 Dec 2026. Check your state calendar for updates. In open states, retail vends operate normal hours, while restaurants, microbreweries, clubs, and hotels may be granted midnight and early morning extensions.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-neutral-950 border border-amber-500/20">
@@ -85,7 +85,11 @@ export default function NewYearGuideArticle({ guide }: Props) {
                 1 January 2027 (New Year&apos;s Day)
               </span>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                <strong>OPEN in nearly all states</strong>, with one major statutory exception: <strong>Kerala</strong>, where Rule 7A of the Foreign Liquor Rules mandates that the 1st of every calendar month is a compulsory dry day for all BEVCO retail stores and commercial bars.
+                No dry day is currently listed in our calendar for 1 Jan 2027. Check your state calendar for updates. Check the{' '}
+                <Link href="/india/kerala" className="text-amber-300 underline hover:text-white">
+                  Kerala calendar for listed dates
+                </Link>{' '}
+                before planning purchases in Kerala.
               </p>
             </div>
           </div>
@@ -152,39 +156,35 @@ export default function NewYearGuideArticle({ guide }: Props) {
                 <td className="p-3.5 sm:p-4 font-semibold text-white">Kerala (Kochi/TVM)</td>
                 <td className="p-3.5 sm:p-4">9:00 PM (BEVCO)</td>
                 <td className="p-3.5 sm:p-4">FL-3 hotel bars open until 11:00 PM on 31 Dec</td>
-                <td className="p-3.5 sm:p-4 text-rose-400 font-semibold">DRY DAY (1st of Month Rule 7A)</td>
+                <td className="p-3.5 sm:p-4 text-amber-400 font-semibold">Check Kerala calendar</td>
               </tr>
               <tr className="hover:bg-neutral-800/30">
                 <td className="p-3.5 sm:p-4 font-semibold text-white">Bihar &amp; Gujarat</td>
                 <td className="p-3.5 sm:p-4 text-rose-400">Total Ban</td>
                 <td className="p-3.5 sm:p-4 text-rose-400">No commercial bars permitted</td>
-                <td className="p-3.5 sm:p-4 text-rose-400 font-semibold">CLOSED (Statutory Ban)</td>
+                <td className="p-3.5 sm:p-4 text-rose-400 font-semibold">CLOSED (Prohibition)</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      {/* Special Kerala 1st-of-Month Rule Explained */}
+      {/* Checking Kerala Dry Days Around New Year */}
       <section className="my-10 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 sm:p-6">
         <h2 className="text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2 mb-3">
           <AlertTriangle className="h-5 w-5 text-amber-400" />
-          <span>Crucial Exception: Why 1 January is a Dry Day in Kerala</span>
+          <span>Checking Kerala Dry Days Around New Year</span>
         </h2>
         <div className="text-xs sm:text-sm text-neutral-300 space-y-3 leading-relaxed">
           <p>
-            While revellers in Delhi, Mumbai, and Goa can visit wine stores and pubs without interruption on 1 January 2027, <strong>tourists and residents in Kerala face a mandatory 24-hour closure on New Year’s Day</strong>.
+            No dry day is currently listed in our calendar for 1 Jan 2027. Check your state calendar for updates.
           </p>
-          <p>
-            Under <strong>Rule 7A of the Kerala Foreign Liquor Rules</strong>, the first calendar day of every single month is statutorily designated as a statewide dry day. On this day:
-          </p>
-          <ul className="list-disc pl-5 space-y-1 text-neutral-300">
-            <li>All retail liquor vends operated by BEVCO and Consumerfed remain shuttered.</li>
-            <li>All private hotel bars (FL-3) and beer/wine parlours (FL-11) are legally prohibited from serving alcohol.</li>
-            <li>Clubs, military establishments, and heritage properties must suspend bar dispensing counters.</li>
-          </ul>
           <p className="text-amber-200/90 text-xs">
-            <strong>Travel Tip for Kerala Tourists:</strong> If you are celebrating New Year’s Eve in Kovalam, Varkala, Kochi, or Munnar, you must purchase any personal liquor requirements before 9:00 PM on 31 December, as retail stores will not reopen until 10:00 AM on 2 January.
+            Because state excise notifications in Kerala can change,{' '}
+            <Link href="/india/kerala" className="underline text-white hover:text-amber-300">
+              check the Kerala calendar for listed dates
+            </Link>{' '}
+            before visiting BEVCO outlets or hotel bars.
           </p>
         </div>
       </section>
@@ -240,7 +240,7 @@ export default function NewYearGuideArticle({ guide }: Props) {
           >
             <div>
               <span className="font-semibold text-white block">Kerala Dry Days 2026 &amp; BEVCO Rules</span>
-              <span className="text-neutral-400 text-[11px]">Detailed breakdown of Rule 7A and 1st-of-month closures</span>
+              <span className="text-neutral-400 text-[11px]">Check the Kerala calendar and BEVCO retail rules</span>
             </div>
             <span className="text-amber-400 font-bold ml-2">&rarr;</span>
           </Link>
