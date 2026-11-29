@@ -10,7 +10,10 @@
     "test": "vitest run",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "clean": "next clean"
+    "clean": "next clean",
+    "data:backup": "node scripts/export-supabase.mjs",
+    "data:generate": "node scripts/supabase-to-files.mjs",
+    "data:check": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
