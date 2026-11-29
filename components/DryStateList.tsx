@@ -1,5 +1,9 @@
 import Link from 'next/link';
-import { StateInfo, DryDayEntry, DATA_UNAVAILABLE_LIST_MESSAGE } from '@/lib/dryday';
+import {
+  StateInfo,
+  DryDayEntry,
+  getEntryStatusLabel,
+} from '@/lib/dryday';
 import { AlertTriangle, ChevronRight, ShieldCheck } from 'lucide-react';
 
 interface DryStateItem {
@@ -16,9 +20,7 @@ interface DryStateListProps {
   items: DryStateItem[];
   emptyMessage?: string;
   isTomorrow?: boolean;
-  /** True when the public dataset has no published entries at all. */
   datasetEmpty?: boolean;
-  /** True when the public dataset fetch failed — the status is unknown. */
   dataUnavailable?: boolean;
 }
 
@@ -27,9 +29,7 @@ export default function DryStateList({
   dateDisplay,
   items,
   emptyMessage = 'No general dry day scheduled. Regular retail licensing rules apply.',
-  isTomorrow = false,
   datasetEmpty = false,
-  dataUnavailable = false,
 }: DryStateListProps) {
   const eventDryDays = items.filter((item) => !item.isProhibition);
   const prohibitionStates = items.filter((item) => item.isProhibition);
@@ -48,10 +48,8 @@ export default function DryStateList({
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300">
-            {dataUnavailable
-              ? 'Data unavailable'
-              : datasetEmpty
-              ? 'No dry days listed for this period yet'
+            {datasetEmpty && eventDryDays.length === 0
+              ? 'Schedule updating'
               : `${eventDryDays.length} ${eventDryDays.length === 1 ? 'state' : 'states'} on schedule`}
           </span>
         </div>
@@ -61,8 +59,10 @@ export default function DryStateList({
       {eventDryDays.length > 0 ? (
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {eventDryDays.map(({ state, entry, status }) => {
-            const isPending = entry?.status === 'pending' || status === 'maybe';
+            const isExpected =
+              entry?.status === 'expected' || entry?.status === 'pending' || status === 'maybe';
             const isReported = entry?.status === 'reported';
+            const statusLabel = entry ? getEntryStatusLabel(entry.status) : 'Official order';
 
             return (
               <Link
@@ -76,12 +76,12 @@ export default function DryStateList({
                   </span>
                   <span
                     className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
-                      isReported || isPending
+                      isExpected
                         ? 'bg-amber-950/80 text-amber-300 border-amber-800/60'
                         : 'bg-rose-950/80 text-rose-300 border-rose-800/60'
                     }`}
                   >
-                    {isReported ? 'Pata nahi' : isPending ? 'Maybe' : 'Dry'}
+                    {isExpected ? 'Likely' : 'Dry'}
                   </span>
                 </div>
 
@@ -90,16 +90,14 @@ export default function DryStateList({
                     <span className="truncate pr-2">{entry?.reason || 'Scheduled observance'}</span>
                     <ChevronRight className="h-3.5 w-3.5 text-neutral-600 group-hover:text-amber-400 shrink-0" />
                   </div>
-                  {isPending && (
-                    <span className="text-[10px] text-amber-400/90 font-medium mt-0.5">
-                      Official confirmation awaited
-                    </span>
-                  )}
-                  {isReported && (
-                    <span className="text-[10px] text-amber-400/90 font-medium mt-0.5">
-                      Reported by news source — official confirmation not verified
-                    </span>
-                  )}
+                  <span
+                    className={`text-[10px] font-medium mt-0.5 ${
+                      isExpected ? 'text-amber-400/90' : 'text-neutral-400'
+                    }`}
+                  >
+                    {statusLabel}
+                    {isReported && entry?.sourcePublisher ? ` (${entry.sourcePublisher})` : ''}
+                  </span>
                 </div>
               </Link>
             );
@@ -108,14 +106,8 @@ export default function DryStateList({
       ) : (
         <div className="mt-3 p-3.5 rounded-xl border border-neutral-800/60 bg-neutral-950/40 text-center">
           <p className="text-xs sm:text-sm text-neutral-300 flex items-center justify-center gap-2">
-            {dataUnavailable ? (
-              <span>{DATA_UNAVAILABLE_LIST_MESSAGE}</span>
-            ) : (
-              <>
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                <span>{emptyMessage}</span>
-              </>
-            )}
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <span>{emptyMessage}</span>
           </p>
         </div>
       )}

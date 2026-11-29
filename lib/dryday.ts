@@ -1,25 +1,18 @@
 /**
- * Domain helpers for dry-day status computation.
+ * Domain helpers for dry-day status computation and state display metadata.
  *
- * TWO SEPARATE CONCERNS LIVE IN THIS MODULE:
- *
- * 1. STATUTORY REFERENCE DATA (used at runtime by the public site):
- *    the 36-state list with `prohibition` flags, region names and `lastVerified`
- *    metadata from data/dry-days.json. This is intentionally a separate,
- *    explicitly documented source: total statutory prohibition (e.g. Bihar,
- *    Gujarat) is a standing legal fact, NOT a manually entered date-specific
- *    record, and it is rendered as such (always dry, every date).
- *
- * 2. ARCHIVED DATE-SPECIFIC ENTRIES (NOT used by any app route):
- *    data/dry-days.json `entries` + `nationalDryDays` and the datadry.json
- *    import are expanded into `expandedEntries` and exposed ONLY through
- *    getAllEntries() for tests and offline tooling. The public site's
- *    source of truth for managed dry-day entries is Supabase via
- *    lib/public-drydays.ts — every status helper takes the dataset as a
- *    REQUIRED parameter so no call site can silently fall back to JSON.
+ * All dry-day dates, statuses, and regimes come exclusively from `data/index.ts`.
+ * `data/dry-days.json` is retained solely for non-date state metadata (region,
+ * nearby links, statutory notes).
  */
-import dryDayRaw from '@/data/dry-days.json';
-import datadryRaw from '@/data/datadry.json';
+import dryDayMetaRaw from '@/data/dry-days.json';
+import {
+  addDays,
+  getAllStates as getStaticAllStates,
+  getState as getStaticState,
+  todayIST,
+} from '@/data/index';
+import type { DryDay, SourceKind, StateData } from '@/data/types';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://drycheck.in';
 
@@ -27,6 +20,7 @@ export interface StateInfo {
   slug: string;
   name: string;
   region: string;
+  regime: StateData['regime'];
   prohibition?: boolean;
   prohibitionNote?: string;
   note?: string;
@@ -35,7 +29,7 @@ export interface StateInfo {
 }
 
 export type DryDayType = 'national' | 'festival' | 'election' | 'state' | 'local';
-export type DryDayStatus = 'confirmed' | 'pending' | 'reported';
+export type DryDayStatus = 'confirmed' | 'pending' | 'reported' | 'expected';
 
 export interface DryDayEntry {
   state: string; // state slug or 'all'
@@ -44,146 +38,76 @@ export interface DryDayEntry {
   reason: string;
   status: DryDayStatus;
   sourceUrl: string;
+  sourceKind?: SourceKind;
+  sourceTitle?: string;
+  sourcePublisher?: string;
+  sourceOrderNo?: string;
+  sourcePublished?: string;
   sourceNote?: string;
-  /** Locality scope for type='local' records (from dry_days.locality). */
+  /** Locality scope for type='local' records. */
   locality?: string;
+  hours?: string;
 }
 
 export interface DryDaysData {
-  states: StateInfo[];
-  entries: DryDayEntry[];
-  nationalDryDays?: Array<{
-    date: string;
-    type: string;
-    reason: string;
-    status: string;
-    sourceUrl: string;
-    sourceNote?: string;
+  states: Array<{
+    slug: string;
+    name: string;
+    region: string;
+    prohibition?: boolean | null;
+    prohibitionNote?: string;
+    note?: string;
+    lastVerified?: string | null;
+    nearby?: string[];
   }>;
 }
 
-const data = dryDayRaw as DryDaysData;
+const metaData = dryDayMetaRaw as DryDaysData;
+const META_BY_SLUG = new Map(metaData.states.map((s) => [s.slug.toLowerCase(), s]));
 
-// Expand nationalDryDays to all non-prohibition states for each date
-const expandedEntries: DryDayEntry[] = [...data.entries];
-
-if (data.nationalDryDays) {
-  for (const national of data.nationalDryDays) {
-    for (const state of data.states) {
-      // Skip prohibition states (already dry all year)
-      // TODO(verify): Mizoram and Lakshadweep regimes have exceptions or have changed over time and will be verified manually before setting prohibition flag.
-      if (state.prohibition === true) continue;
-
-      // Skip if state already has an entry for this date
-      const existing = data.entries.find(
-        (e) => (e.state === state.slug || e.state === 'all') && e.date === national.date
-      );
-      if (existing) continue;
-
-      expandedEntries.push({
-        state: state.slug,
-        date: national.date,
-        type: national.type as DryDayType,
-        reason: national.reason,
-        status: national.status as DryDayStatus,
-        sourceUrl: national.sourceUrl,
-        sourceNote: national.sourceNote,
-      });
-    }
-  }
+function toStateInfo(stateData: StateData): StateInfo {
+  const meta = META_BY_SLUG.get(stateData.slug.toLowerCase());
+  const isProhibition = stateData.regime === 'prohibition';
+  return {
+    slug: stateData.slug,
+    name: stateData.name,
+    region: meta?.region ?? 'India',
+    regime: stateData.regime,
+    ...(isProhibition ? { prohibition: true } : {}),
+    ...(meta?.prohibitionNote ? { prohibitionNote: meta.prohibitionNote } : {}),
+    ...(meta?.note ? { note: meta.note } : {}),
+    lastVerified: stateData.lastVerified,
+    ...(meta?.nearby ? { nearby: meta.nearby } : {}),
+  };
 }
 
-// Import datadry.json dataset (regional/national dry days without official URLs)
-const datadryData = datadryRaw as {
-  country: string;
-  year: number;
-  description: string;
-  dry_days: Array<{
-    date: string;
-    occasion: string;
-    scope: string;
-  }>;
-  prohibited_states: string[];
-};
-
-// Map regional scopes to state slugs (only where scope explicitly names states)
-const REGIONAL_SCOPE_MAP: Record<string, string[]> = {
-  'MH': ['maharashtra'],
-  'GJ': ['gujarat'],
-  'UP': ['uttar-pradesh'],
-  'KA': ['karnataka'],
-  'RJ': ['rajasthan'],
-  'DL': ['delhi'],
-  'MP': ['madhya-pradesh'],
-  'KL': ['kerala'],
-  'TN': ['tamil-nadu'],
-  'GA': ['goa'],
-  'AS': ['assam'],
-};
-
-// Process datadry dry_days: only import scopes that explicitly name states.
-// Scopes containing "e.g.", "varies", or "lunar" are ambiguous examples and
-// must NOT be elevated to state-level claims (would fabricate entries).
-for (const dd of datadryData.dry_days) {
-  const scope = dd.scope || '';
-  const scopeLower = scope.toLowerCase();
-  const isNational = scopeLower.includes('nationwide');
-  const isAmbiguous =
-    scopeLower.includes('e.g.') ||
-    scopeLower.includes('varies') ||
-    scopeLower.includes('lunar');
-
-  if (isNational || isAmbiguous) {
-    continue;
-  }
-
-  const isRegional = scopeLower.includes('regional');
-  if (!isRegional) {
-    continue;
-  }
-
-  const codes = scope.match(/([A-Z]{2})/g) || [];
-  const matchedStates = new Set<string>();
-  for (const code of codes) {
-    const mapped = REGIONAL_SCOPE_MAP[code];
-    if (mapped) {
-      for (const s of mapped) matchedStates.add(s);
-    }
-  }
-  if (matchedStates.size === 0) continue;
-
-  for (const slug of matchedStates) {
-    const stateInfo = data.states.find((s) => s.slug === slug);
-    if (stateInfo?.prohibition === true) continue;
-    const existing = expandedEntries.find(
-      (e) => e.state === slug && e.date === dd.date
-    );
-    if (existing) continue;
-    expandedEntries.push({
-      state: slug,
-      date: dd.date,
-      type: 'state' as DryDayType,
-      reason: dd.occasion,
-      status: 'pending' as DryDayStatus,
-      sourceUrl: '',
-      sourceNote: `Imported from datadry.json (scope: ${scope}). No official source URL verified.`,
-    });
-  }
+function mapDryDayToEntry(slug: string, day: DryDay): DryDayEntry {
+  return {
+    state: slug,
+    date: day.date,
+    type: day.scope === 'partial' ? 'local' : 'state',
+    reason: day.occasion,
+    status: day.status,
+    sourceUrl: day.source?.url ?? '',
+    sourceKind: day.source?.kind,
+    sourceTitle: day.source?.title,
+    sourcePublisher: day.source?.publisher,
+    sourceOrderNo: day.source?.orderNo,
+    sourcePublished: day.source?.published,
+    sourceNote: day.note,
+    locality: day.areas && day.areas.length > 0 ? day.areas.join(', ') : undefined,
+    hours: day.hours,
+  };
 }
 
 /**
- * Local restrictions (police-limits, procession routes, etc.) are never
- * treated as statewide unless locality metadata explicitly proves otherwise.
+ * Local restrictions (police-limits, municipal orders, etc.) are never
+ * treated as statewide.
  */
 export function isStatewideApplicable(entry: DryDayEntry): boolean {
   return entry.type !== 'local';
 }
 
-/**
- * Applicable statewide entries for a state (or 'all') on a date.
- * The dataset is always supplied by the caller (public routes pass the
- * Supabase-derived list; tests pass fixtures).
- */
 function getStatewideEntriesOn(
   stateSlug: string,
   dateIST: string,
@@ -199,79 +123,59 @@ function getStatewideEntriesOn(
 
 const MONTH_NAMES_LONG = [
   'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 const MONTH_NAMES_SHORT = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
 const WEEKDAY_NAMES_LONG = [
-  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
 ];
 
 const WEEKDAY_NAMES_SHORT = [
-  'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
+  'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat',
 ];
 
 const MONTH_NAMES = MONTH_NAMES_LONG.map((m) => m.toLowerCase());
 
-/**
- * Returns current date in Asia/Kolkata (IST) as 'YYYY-MM-DD'.
- * Uses pure UTC millisecond offset (UTC+5:30) to guarantee 100% deterministic output
- * identical on both server and client without ICU or locale variations.
- */
+/** Returns current date in Asia/Kolkata (IST) as 'YYYY-MM-DD'. */
 export function getTodayIST(): string {
-  const now = new Date();
-  const istOffsetMs = (5 * 60 + 30) * 60 * 1000;
-  const istDate = new Date(now.getTime() + istOffsetMs);
-  const y = istDate.getUTCFullYear();
-  const m = String(istDate.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(istDate.getUTCDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return todayIST();
 }
 
-/**
- * Adds offset days to an IST YYYY-MM-DD string
- */
+/** Adds offset days to an IST YYYY-MM-DD string. */
 export function getDateFromOffsetIST(offsetDays: number, baseDateStr?: string): string {
-  const base = baseDateStr || getTodayIST();
-  const parts = base.split('-').map(Number);
-  const y = parts[0];
-  const m = parts[1];
-  const d = parts[2];
-  const date = new Date(Date.UTC(y, m - 1, d + offsetDays));
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return addDays(baseDateStr || todayIST(), offsetDays);
 }
 
 export function getTomorrowIST(): string {
-  return getDateFromOffsetIST(1);
+  return addDays(todayIST(), 1);
 }
 
 export function getAllStates(): StateInfo[] {
-  return [...data.states].sort((a, b) => a.name.localeCompare(b.name));
+  return getStaticAllStates().map(toStateInfo);
 }
 
 export function getStateBySlug(slug: string): StateInfo | undefined {
-  return data.states.find((s) => s.slug.toLowerCase() === slug.toLowerCase());
+  const found = getStaticState(slug);
+  return found ? toStateInfo(found) : undefined;
 }
 
-/**
- * Archived JSON dataset — TEST FIXTURES AND OFFLINE TOOLING ONLY.
- * Never called by app routes; the public source of truth is Supabase
- * via lib/public-drydays.ts.
- */
+/** Returns all dry-day entries across all states from `data/index.ts`. */
 export function getAllEntries(): DryDayEntry[] {
-  return expandedEntries;
+  const out: DryDayEntry[] = [];
+  for (const state of getStaticAllStates()) {
+    for (const day of state.dryDays) {
+      out.push(mapDryDayToEntry(state.slug, day));
+    }
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * Converts YYYY-MM-DD to a human-readable slug like '2-october-2026'
- */
+/** Converts YYYY-MM-DD to a human-readable slug like '2-october-2026'. */
 export function dateToSlug(dateStr: string): string {
   const parts = dateStr.split('-');
   if (parts.length !== 3) return dateStr;
@@ -282,9 +186,7 @@ export function dateToSlug(dateStr: string): string {
   return `${day}-${monthName}-${year}`;
 }
 
-/**
- * Converts slug like '2-october-2026' or '2026-10-02' back to 'YYYY-MM-DD'
- */
+/** Converts slug like '2-october-2026' or '2026-10-02' back to 'YYYY-MM-DD'. */
 export function slugToDate(slug: string): string | null {
   if (!slug) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(slug)) {
@@ -305,10 +207,7 @@ export function slugToDate(slug: string): string | null {
   return null;
 }
 
-/**
- * Formats YYYY-MM-DD to a friendly string, e.g. "20 October, Tuesday" or "Tue, 20 October 2026".
- * Uses fixed ASCII lookups to guarantee 100% deterministic SSR/client hydration match.
- */
+/** Formats YYYY-MM-DD deterministically. */
 export function formatDateDisplay(
   dateStr: string,
   options?: { showDayOfWeek?: boolean; fullMonth?: boolean; shortFormat?: boolean }
@@ -323,7 +222,6 @@ export function formatDateDisplay(
   const dayOfWeekIdx = dt.getUTCDay();
 
   if (options?.shortFormat) {
-    // "20 October, Tuesday"
     const month = MONTH_NAMES_LONG[m - 1] || '';
     const weekday = WEEKDAY_NAMES_LONG[dayOfWeekIdx] || '';
     return `${d} ${month}, ${weekday}`;
@@ -338,79 +236,44 @@ export function formatDateDisplay(
   return `${dayOfWeekStr}${d} ${monthStr} ${y}`;
 }
 
-/** Public status vocabulary shared by pages, components and copy helpers. */
 export type PublicStatus = 'dry' | 'not_dry' | 'maybe' | 'unavailable';
 
-/**
- * Verification statuses the public site treats as eligible records. Matches
- * the public read layer's query filter (lib/public-drydays.ts): pending drafts
- * are never publicly eligible.
- */
-const PUBLICLY_ELIGIBLE_STATUSES: ReadonlySet<DryDayStatus> = new Set([
-  'confirmed',
-  'reported',
-]);
+const DRY_ELIGIBLE_STATUSES: ReadonlySet<DryDayStatus> = new Set(['confirmed', 'reported']);
 
 /**
  * Returns dry status for a specific state on a specific date:
- * 'dry' | 'not_dry' | 'maybe' | 'unavailable'
- *
- * Decision tree (Default Theka Status logic):
- * - statutory prohibition (prohibition === true) → dry — a standing legal
- *   fact, never overridden by the default-open rule
- * - publicly-eligible statewide confirmed entry → dry
- * - publicly-eligible statewide reported entry (no confirmed) → maybe
- *   (an unconfirmed record must stay distinguishable from no record)
- * - NO publicly-eligible statewide entry → not_dry: the default open status
- *   for every past/present/future date without an admin-created public
- *   record. Applies when the dataset is empty, contains only pending drafts,
- *   or only local-scope records (locals never answer statewide).
- * - unknown state slug → unavailable (defensive; pages validate slugs)
- *
- * 'unavailable' does NOT mean "database fetch failed": a failed query never
- * reaches this function. Pages detect fetch failures through
- * getPublicDataset() (lib/public-drydays.ts) and render the separate
- * data-unavailable state, so an error is never mistaken for "no entry".
+ * - prohibition regime -> 'dry'
+ * - confirmed or reported statewide entry -> 'dry'
+ * - expected statewide entry -> 'maybe' ("Likely dry day (not yet announced)")
+ * - no eligible statewide entry -> 'not_dry'
+ * - unknown state slug -> 'unavailable'
  */
 export function getStatus(
   stateSlug: string,
   dateIST: string,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): PublicStatus {
   const state = getStateBySlug(stateSlug);
   if (!state) {
     return 'unavailable';
   }
-  if (state.prohibition === true) {
+  if (state.regime === 'prohibition' || state.prohibition === true) {
     return 'dry';
   }
 
-  // If the dataset is empty, unverified data must never return not_dry
-  if (!entries || entries.length === 0) {
-    return 'unavailable';
-  }
+  const source = entries ?? getAllEntries();
+  const statewide = getStatewideEntriesOn(state.slug, dateIST, source);
 
-  const eligible = getStatewideEntriesOn(stateSlug, dateIST, entries).filter((e) =>
-    PUBLICLY_ELIGIBLE_STATUSES.has(e.status)
-  );
-
-  if (eligible.some((e) => e.status === 'confirmed')) {
+  if (statewide.some((e) => DRY_ELIGIBLE_STATUSES.has(e.status))) {
     return 'dry';
   }
-  if (eligible.some((e) => e.status === 'reported')) {
+  if (statewide.some((e) => e.status === 'expected')) {
     return 'maybe';
   }
 
-  // Default: when dataset is present and no dry day is reported or confirmed for this date
   return 'not_dry';
 }
 
-/**
- * Required public answer copy for a state/date status. The confirmed outcome
- * refers to the date being checked: "aaj" only when that date is today in
- * IST, otherwise the neutral "is din" wording so no other date is called
- * "today".
- */
 interface StateHeadlineCopy {
   dry: string;
   not_dry: string;
@@ -449,12 +312,12 @@ export function getStatusHeadline(
   todayISTOrStateSlug?: string,
   stateSlug?: string
 ): string {
-  let todayIST = getTodayIST();
+  let today = todayIST();
   let slug = stateSlug;
 
   if (todayISTOrStateSlug) {
     if (todayISTOrStateSlug.includes('-') && /^\d{4}-\d{2}-\d{2}$/.test(todayISTOrStateSlug)) {
-      todayIST = todayISTOrStateSlug;
+      today = todayISTOrStateSlug;
     } else {
       slug = todayISTOrStateSlug;
     }
@@ -464,19 +327,19 @@ export function getStatusHeadline(
     const regional = REGIONAL_HEADLINES[slug];
     if (status === 'dry') return regional.dry;
     if (status === 'not_dry') return regional.not_dry;
-    if (status === 'maybe') return 'Pata nahi, confirm nahi hai.';
-    if (status === 'unavailable') return 'Abhi status check nahi ho pa raha hai.';
+    if (status === 'maybe') return 'Likely dry day (not yet announced)';
+    if (status === 'unavailable') return 'Status check nahi ho pa raha hai.';
   }
 
   switch (status) {
     case 'dry':
-      return dateIST === todayIST
+      return dateIST === today
         ? 'Haan, aaj theka band hai.'
         : 'Haan, is din theka band hai.';
     case 'maybe':
-      return 'Pata nahi, confirm nahi hai.';
+      return 'Likely dry day (not yet announced)';
     case 'unavailable':
-      return 'Abhi status check nahi ho pa raha hai.';
+      return 'Status check nahi ho pa raha hai.';
     default:
       return 'Nahi, theka band nahi hai.';
   }
@@ -495,43 +358,46 @@ export function getStatusEnglish(
     case 'not_dry':
       return 'No, Wine Shops are open';
     case 'maybe':
-      return 'Status unconfirmed (Official circular awaited)';
+      return 'Likely dry day (not yet announced)';
     case 'unavailable':
       return 'Status currently unavailable';
   }
 }
 
-/**
- * Shared copy for the data-unavailable state (the database fetch failed).
- * It explains that the status could not be retrieved and never claims that
- * someone is actively checking.
- */
 export const DATA_UNAVAILABLE_SECONDARY =
-  'Database se status abhi retrieve nahi ho pa raha hai. Thodi der baad dobara try karein.';
+  'Dry day status is temporarily unavailable. Please check again shortly.';
 export const DATA_UNAVAILABLE_LIST_MESSAGE =
-  'Status abhi check nahi ho pa raha hai. Thodi der baad dobara try karein.';
+  'Dry day schedule is temporarily unavailable.';
 
-/**
- * Get active statewide entries for a specific state on a date
- * (excludes local-only restrictions from statewide answers)
- */
+/** Human-readable source label for a DryDay status. */
+export function getEntryStatusLabel(status: DryDayStatus): string {
+  switch (status) {
+    case 'confirmed':
+      return 'Official order';
+    case 'reported':
+      return 'News report';
+    case 'expected':
+    case 'pending':
+      return 'Expected, not yet announced';
+  }
+}
+
+export const PARTIAL_PROHIBITION_LABEL =
+  'Partial prohibition: sale allowed only in licensed areas or outlets';
+
+/** Get active statewide entries for a specific state on a date. */
 export function getEntriesForStateOnDate(
   stateSlug: string,
   dateIST: string,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): DryDayEntry[] {
-  return getStatewideEntriesOn(stateSlug, dateIST, entries);
+  return getStatewideEntriesOn(stateSlug, dateIST, entries ?? getAllEntries());
 }
 
-/**
- * Get the nationwide answer for today/tomorrow.
- * 'maybe' covers any non-dry signal: dryCount > 0 means at least one state is
- * confirmed dry (a partial dry day), dryCount === 0 means only unconfirmed
- * (reported) signals exist.
- */
+/** Nationwide aggregate status for a date. */
 export function getNationwideStatus(
   dateIST: string,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): {
   status: PublicStatus;
   label: 'Yes' | 'No' | 'Maybe' | 'Status not verified';
@@ -539,33 +405,32 @@ export function getNationwideStatus(
   maybeCount: number;
   totalStates: number;
 } {
-  const source = entries;
-  if (!source || source.length === 0) {
-    return {
-      status: 'unavailable',
-      label: 'Status not verified',
-      dryCount: 0,
-      maybeCount: 0,
-      totalStates: data.states.length,
-    };
-  }
-
-  const nonProhibitionStates = data.states.filter((s) => s.prohibition !== true);
+  const source = entries ?? getAllEntries();
+  const allStates = getAllStates();
+  const nonProhibitionStates = allStates.filter((s) => !s.prohibition);
   const dryStates = nonProhibitionStates.filter((s) => getStatus(s.slug, dateIST, source) === 'dry');
-  const maybeStates = nonProhibitionStates.filter((s) => getStatus(s.slug, dateIST, source) === 'maybe');
-  const unavailableStates = nonProhibitionStates.filter((s) => getStatus(s.slug, dateIST, source) === 'unavailable');
-
-  const nationalHoliday = source.find(
-    (e) => e.state === 'all' && e.date === dateIST && e.status === 'confirmed' && isStatewideApplicable(e)
+  const maybeStates = nonProhibitionStates.filter(
+    (s) => getStatus(s.slug, dateIST, source) === 'maybe'
   );
 
-  if (nationalHoliday || (nonProhibitionStates.length > 0 && dryStates.length === nonProhibitionStates.length)) {
+  const nationalHoliday = source.find(
+    (e) =>
+      e.state === 'all' &&
+      e.date === dateIST &&
+      DRY_ELIGIBLE_STATUSES.has(e.status) &&
+      isStatewideApplicable(e)
+  );
+
+  if (
+    nationalHoliday ||
+    (nonProhibitionStates.length > 0 && dryStates.length === nonProhibitionStates.length)
+  ) {
     return {
       status: 'dry',
       label: 'Yes',
-      dryCount: data.states.length,
+      dryCount: allStates.length,
       maybeCount: 0,
-      totalStates: data.states.length,
+      totalStates: allStates.length,
     };
   }
 
@@ -575,17 +440,7 @@ export function getNationwideStatus(
       label: 'Maybe',
       dryCount: dryStates.length,
       maybeCount: maybeStates.length,
-      totalStates: data.states.length,
-    };
-  }
-
-  if (unavailableStates.length === nonProhibitionStates.length && nonProhibitionStates.length > 0) {
-    return {
-      status: 'unavailable',
-      label: 'Status not verified',
-      dryCount: 0,
-      maybeCount: 0,
-      totalStates: data.states.length,
+      totalStates: allStates.length,
     };
   }
 
@@ -594,26 +449,24 @@ export function getNationwideStatus(
     label: 'No',
     dryCount: 0,
     maybeCount: 0,
-    totalStates: data.states.length,
+    totalStates: allStates.length,
   };
 }
 
 /**
- * Returns states with a publicly-eligible statewide dry-day record (or
- * prohibition) on dateIST. Confirmed records list as 'dry', reported
- * (unconfirmed) records as 'maybe'. Pending drafts and local-only records
- * are not publicly eligible, so those states are simply omitted — they fall
- * back to the default open status everywhere else.
+ * Returns states with a statewide dry-day entry (or prohibition regime) on `dateIST`.
+ * Confirmed and reported entries map to status `'dry'`; expected entries map to `'maybe'`.
  */
 export function getDryStatesOn(
   dateIST: string,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): {
   state: StateInfo;
   entry?: DryDayEntry;
   status: 'dry' | 'maybe';
   isProhibition?: boolean;
 }[] {
+  const source = entries ?? getAllEntries();
   const result: {
     state: StateInfo;
     entry?: DryDayEntry;
@@ -621,8 +474,8 @@ export function getDryStatesOn(
     isProhibition?: boolean;
   }[] = [];
 
-  for (const state of data.states) {
-    if (state.prohibition === true) {
+  for (const state of getAllStates()) {
+    if (state.prohibition) {
       result.push({
         state,
         status: 'dry',
@@ -631,35 +484,35 @@ export function getDryStatesOn(
       continue;
     }
 
-    const stateEntries = getStatewideEntriesOn(state.slug, dateIST, entries);
+    const stateEntries = getStatewideEntriesOn(state.slug, dateIST, source);
     const confirmed = stateEntries.find((e) => e.status === 'confirmed');
     const reported = stateEntries.find((e) => e.status === 'reported');
+    const expected = stateEntries.find((e) => e.status === 'expected');
 
     if (confirmed) {
       result.push({ state, entry: confirmed, status: 'dry', isProhibition: false });
     } else if (reported) {
-      result.push({ state, entry: reported, status: 'maybe', isProhibition: false });
+      result.push({ state, entry: reported, status: 'dry', isProhibition: false });
+    } else if (expected) {
+      result.push({ state, entry: expected, status: 'maybe', isProhibition: false });
     }
-    // States without a publicly-eligible statewide record are omitted
-    // (not listed as open or dry).
   }
 
   return result;
 }
 
 /**
- * Get next dry days for a state or nationwide ('all') within a given window
- * from the caller-supplied dataset.
- * Local entries are included for display but never affect getStatus.
+ * Get dry days for a state or nationwide ('all') within `days` from `fromDateIST`.
+ * Local entries are included for display but never affect statewide getStatus().
  */
 export function getNextDryDays(
   stateSlug: string,
   fromDateIST: string,
   days: number,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): DryDayEntry[] {
   const endDate = getDateFromOffsetIST(days, fromDateIST);
-  const source = entries;
+  const source = entries ?? getAllEntries();
 
   const matched = source.filter((e) => {
     const isStateMatch = stateSlug === 'all' || e.state === stateSlug || e.state === 'all';
@@ -669,13 +522,11 @@ export function getNextDryDays(
   return matched.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * Group upcoming dry days across India for next N days by date
- */
+/** Group upcoming dry days across India for next N days by date. */
 export function getUpcomingDryDaysGrouped(
   fromDateIST: string,
   days: number,
-  entries: DryDayEntry[]
+  entries?: DryDayEntry[]
 ): {
   date: string;
   slug: string;
@@ -685,6 +536,7 @@ export function getUpcomingDryDaysGrouped(
   isNational: boolean;
 }[] {
   const groupedSource = getNextDryDays('all', fromDateIST, days, entries);
+  const allStatesCount = getAllStates().length;
   const map = new Map<string, DryDayEntry[]>();
 
   for (const entry of groupedSource) {
@@ -707,7 +559,7 @@ export function getUpcomingDryDaysGrouped(
     const dateEntries = map.get(date)!;
     const isNational = dateEntries.some((e) => e.state === 'all' || e.type === 'national');
     const stateCount = isNational
-      ? data.states.length
+      ? allStatesCount
       : new Set(dateEntries.map((e) => e.state)).size;
 
     result.push({
@@ -723,7 +575,6 @@ export function getUpcomingDryDaysGrouped(
   return result;
 }
 
-// 8+ Fresh witty variants for "(And so is tomorrow)" - all under 6 words, Hinglish flavor
 const AND_SO_IS_TOMORROW_VARIANTS = [
   "(Kal bhi sookha: chai piyo)",
   "(And tomorrow too: stay hydrated)",
@@ -737,7 +588,6 @@ const AND_SO_IS_TOMORROW_VARIANTS = [
   "(Tomorrow too: ginger tea time)",
 ];
 
-// 8+ Fresh witty variants for "(But tomorrow is)" - all under 6 words
 const BUT_TOMORROW_IS_VARIANTS = [
   "(Lekin kal sookha: stock up)",
   "(Tomorrow is dry: last orders)",
@@ -750,7 +600,6 @@ const BUT_TOMORROW_IS_VARIANTS = [
   "(Lekin kal curfew: buy early)",
 ];
 
-// 8+ Fresh witty variants when today is dry and tomorrow opens - all under 6 words
 const TOMORROW_OPENS_VARIANTS = [
   "(Lekin kal khula hai: relief)",
   "(Tomorrow shutters lift: cheers ahead)",
@@ -762,23 +611,18 @@ const TOMORROW_OPENS_VARIANTS = [
   "(Tomorrow open: sunrise resumes action)",
 ];
 
-// 8+ Fresh witty variants for "(Tomorrow's a maybe)" - all under 6 words
 const TOMORROW_MAYBE_VARIANTS = [
-  "(Kal ka suspense: check gazette)",
-  "(Tomorrow might open: stay tuned)",
-  "(Kal ka pata nahi: maybe)",
-  "(Tomorrow's pending: confirmation awaited soon)",
-  "(Kal ka chakkar: district rules)",
-  "(Tomorrow uncertain: verify local circular)",
+  "(Kal ka suspense: check updates)",
+  "(Tomorrow might be dry: stay tuned)",
+  "(Kal ka pata nahi: likely dry)",
+  "(Tomorrow's pending: order awaited soon)",
+  "(Kal ka chakkar: check local updates)",
+  "(Tomorrow uncertain: confirm locally)",
   "(Kal shayad: watch this space)",
   "(Tomorrow's a toss: check back)",
-  "(Kal ka daav: awaited notification)",
+  "(Kal ka daav: announcement awaited)",
 ];
 
-/**
- * Deterministically pick witty secondary line based on today's and tomorrow's status.
- * All variants are strictly under 6 words with light Hindi/Hinglish flavor.
- */
 export function getDeterministicSecondaryLine(
   todayStatus: PublicStatus,
   tomorrowStatus: PublicStatus,
@@ -800,12 +644,11 @@ export function getDeterministicSecondaryLine(
     } else if (tomorrowStatus === 'maybe') {
       return TOMORROW_MAYBE_VARIANTS[hash % TOMORROW_MAYBE_VARIANTS.length];
     } else {
-      return "(Status uncertain today: check gazette)";
+      return "(Likely dry today — confirm locally)";
     }
   } else if (todayStatus === 'unavailable') {
-    return "(Status unavailable: no verified data for this state and date)";
+    return "(Status temporarily unavailable)";
   } else {
-    // Today is not dry
     if (tomorrowStatus === 'dry') {
       return BUT_TOMORROW_IS_VARIANTS[hash % BUT_TOMORROW_IS_VARIANTS.length];
     } else if (tomorrowStatus === 'maybe') {
@@ -826,9 +669,6 @@ export function getDeterministicSecondaryLine(
   }
 }
 
-/**
- * 6 Fresh original footer quips in a rhyming or punchy style
- */
 export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; tone: string } {
   const hash = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
 
@@ -839,8 +679,8 @@ export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; 
         "Jab shutter gire aur theka soona,",
         "Chai samosa bane dildaar doona.",
         "Ek din ka sanyam, ek din ka intazaar,",
-        "Kal fir se khilega rounaq-e-bazaar."
-      ]
+        "Kal fir se khilega rounaq-e-bazaar.",
+      ],
     },
     {
       tone: "The Capital Nightowl",
@@ -848,8 +688,8 @@ export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; 
         "Today the locks keep vigil tight,",
         "Under the starry Delhi night.",
         "No clinking glass, no pouring cheer,",
-        "Tomorrow brings your favorite beer."
-      ]
+        "Tomorrow brings your favorite beer.",
+      ],
     },
     {
       tone: "The Streetwise Poet",
@@ -857,17 +697,17 @@ export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; 
         "Hawa mein khamoshi, counter par tala,",
         "Kismat ne dry day ka panna nikala.",
         "Subah ki pehli kiran ke saath,",
-        "Botal aur pyali karenge baat."
-      ]
+        "Botal aur pyali karenge baat.",
+      ],
     },
     {
       tone: "The Sensible Host",
       rhyme: [
-        "When the gazette marks the quiet day,",
+        "When the notice marks the quiet day,",
         "Put your thirsty plans away.",
         "Save the cash, hydrate the soul,",
-        "Tomorrow welcomes back the bowl."
-      ]
+        "Tomorrow welcomes back the bowl.",
+      ],
     },
     {
       tone: "The Mohalla Chronicler",
@@ -875,18 +715,18 @@ export function getDeterministicFooterQuip(dateStr: string): { rhyme: string[]; 
         "Tala laga hai chaar chaukhedi,",
         "Sookha din hai, sabko hidayat di.",
         "Bas ek raat ki baat hai dost,",
-        "Kal shaam karenge jamkar toast."
-      ]
+        "Kal shaam karenge jamkar toast.",
+      ],
     },
     {
       tone: "The Midnight Pragmatist",
       rhyme: [
         "The calendar rules the evening mood,",
         "Pair your soda with spicy food.",
-        "Patience is bitter, the excise is wise,",
-        "Tomorrow the shutters again will rise."
-      ]
-    }
+        "Patience is bitter, the rules are wise,",
+        "Tomorrow the shutters again will rise.",
+      ],
+    },
   ];
 
   return quips[hash % quips.length];
@@ -1019,7 +859,7 @@ export function getStateExciseTimings(stateSlug: string): StateTimingInfo {
 export const STATE_TITLE_ALIASES: Record<string, string> = {
   'uttar-pradesh': 'UP',
   'madhya-pradesh': 'MP',
-  'tamil-nadu': 'Tamil Nadu',          // keep spaced form; add "Tamilnadu" only in description
+  'tamil-nadu': 'Tamil Nadu',
   'puducherry': 'Puducherry (Pondicherry)',
   'jammu-and-kashmir': 'J&K',
   'andhra-pradesh': 'Andhra Pradesh',

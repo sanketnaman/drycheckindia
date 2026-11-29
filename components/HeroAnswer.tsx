@@ -62,7 +62,7 @@ export default function HeroAnswer({
       border: 'border-amber-500/40',
       bgGlow: 'bg-amber-500/10 shadow-[0_0_24px_rgba(245,158,11,0.15)]',
       badgeBg: 'bg-amber-950/80 border-amber-700/60 text-amber-300',
-      subtext: 'Reported — official confirmation awaited',
+      subtext: 'Expected, not yet announced',
       icon: HelpCircle,
     },
     unavailable: {

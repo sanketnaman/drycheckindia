@@ -2,8 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { DryDayEntry, dateToSlug, formatDateDisplay, getTodayIST } from '@/lib/dryday';
-import { Calendar, ExternalLink, ShieldCheck, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  DryDayEntry,
+  dateToSlug,
+  getEntryStatusLabel,
+  getTodayIST,
+} from '@/lib/dryday';
+import { Calendar, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface StateCalendarProps {
   stateName: string;
@@ -12,36 +17,57 @@ interface StateCalendarProps {
   prohibition?: boolean;
 }
 
-const MONTHS = [
+const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
+
+function getNext12MonthsIST(): Array<{ key: string; label: string; shortMonth: string }> {
+  const [startYear, startMonth] = getTodayIST().split('-').map(Number);
+  const months: Array<{ key: string; label: string; shortMonth: string }> = [];
+
+  for (let i = 0; i < 12; i += 1) {
+    const dt = new Date(Date.UTC(startYear, startMonth - 1 + i, 1));
+    const y = dt.getUTCFullYear();
+    const m = dt.getUTCMonth();
+    const key = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const name = MONTH_NAMES[m] ?? '';
+    months.push({
+      key,
+      label: `${name} ${y}`,
+      shortMonth: name.slice(0, 3),
+    });
+  }
+
+  return months;
+}
 
 export default function StateCalendar({
   stateName,
-  stateSlug,
   entries,
   prohibition,
 }: StateCalendarProps) {
-  // Mobile accordion state: default to current month in IST (0..11)
-  const currentMonthIdx = Math.max(0, Math.min(11, parseInt(getTodayIST().split('-')[1], 10) - 1));
-  const [openMonth, setOpenMonth] = useState<number>(currentMonthIdx);
+  const months = getNext12MonthsIST();
 
-  // Group entries by month (0..11)
-  const entriesByMonth = new Map<number, DryDayEntry[]>();
-  for (let m = 0; m < 12; m++) {
-    entriesByMonth.set(m, []);
+  const entriesByMonth = new Map<string, DryDayEntry[]>();
+  for (const m of months) {
+    entriesByMonth.set(m.key, []);
   }
 
   for (const entry of entries) {
-    const parts = entry.date.split('-');
-    if (parts.length === 3) {
-      const monthIdx = parseInt(parts[1], 10) - 1;
-      const list = entriesByMonth.get(monthIdx) || [];
+    const monthKey = entry.date.slice(0, 7);
+    const list = entriesByMonth.get(monthKey);
+    if (list) {
       list.push(entry);
-      entriesByMonth.set(monthIdx, list);
     }
   }
+
+  const firstPopulatedIdx = months.findIndex(
+    (m) => (entriesByMonth.get(m.key) ?? []).length > 0
+  );
+  const [openMonth, setOpenMonth] = useState<number>(
+    firstPopulatedIdx >= 0 ? firstPopulatedIdx : 0
+  );
 
   return (
     <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-6">
@@ -49,11 +75,11 @@ export default function StateCalendar({
         <div className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-amber-400" />
           <h2 className="text-base sm:text-lg font-bold text-white">
-            12-Month 2026 Calendar &bull; {stateName}
+            Next 12 Months Calendar &bull; {stateName}
           </h2>
         </div>
         <span className="text-xs font-mono text-neutral-400">
-          {entries.length} recorded entries
+          {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
         </span>
       </div>
 
@@ -64,18 +90,21 @@ export default function StateCalendar({
             In {stateName}, the sale and retail consumption of alcohol is prohibited year-round under statutory state legislation. Every day is a dry day.
           </p>
         </div>
+      ) : entries.length === 0 ? (
+        <div className="mt-4 rounded-xl border border-neutral-800/80 bg-neutral-950/60 p-5 text-center text-xs sm:text-sm text-neutral-300">
+          The dry day list for this state is being verified against official orders.
+        </div>
       ) : (
         <div className="mt-4 space-y-2">
-          {MONTHS.map((month, idx) => {
-            const monthEntries = entriesByMonth.get(idx) || [];
+          {months.map((month, idx) => {
+            const monthEntries = entriesByMonth.get(month.key) || [];
             const isOpen = openMonth === idx;
 
             return (
               <div
-                key={month}
+                key={month.key}
                 className="rounded-xl border border-neutral-800/80 bg-neutral-950 overflow-hidden"
               >
-                {/* Collapsible Month Header (Mobile accordion tap target >= 44px) */}
                 <button
                   type="button"
                   onClick={() => setOpenMonth(isOpen ? -1 : idx)}
@@ -83,7 +112,7 @@ export default function StateCalendar({
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-bold text-white">{month}</span>
+                    <span className="text-sm font-bold text-white">{month.label}</span>
                     <span
                       className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
                         monthEntries.length > 0
@@ -100,19 +129,20 @@ export default function StateCalendar({
                   </div>
                 </button>
 
-                {/* Collapsible Month Content */}
                 {isOpen && (
                   <div className="p-3 sm:p-4 pt-1 border-t border-neutral-800/60 bg-neutral-950/40">
                     {monthEntries.length === 0 ? (
-                      <div className="py-3 text-center text-xs text-neutral-400 flex items-center justify-center gap-1.5">
-                        <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                        <span>No scheduled dry days recorded for {month} in {stateName}.</span>
+                      <div className="py-3 text-center text-xs text-neutral-400">
+                        No dry days listed for {month.label} in {stateName}.
                       </div>
                     ) : (
                       <div className="space-y-2">
                         {monthEntries.map((entry, eIdx) => {
                           const dateSlug = dateToSlug(entry.date);
                           const isConfirmed = entry.status === 'confirmed';
+                          const isReported = entry.status === 'reported';
+                          const isExpected = entry.status === 'expected' || entry.status === 'pending';
+                          const statusLabel = getEntryStatusLabel(entry.status);
 
                           return (
                             <div
@@ -121,7 +151,7 @@ export default function StateCalendar({
                             >
                               <div className="flex items-start sm:items-center gap-3">
                                 <span className="text-xs font-mono px-2 py-1 rounded bg-neutral-950 text-amber-400 font-bold shrink-0">
-                                  {entry.date.split('-')[2]} {month.substring(0, 3)}
+                                  {entry.date.split('-')[2]} {month.shortMonth}
                                 </span>
                                 <div>
                                   <Link
@@ -131,28 +161,48 @@ export default function StateCalendar({
                                     {entry.reason}
                                   </Link>
                                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400 mt-0.5">
-                                    <span className="capitalize">{entry.type}</span>
+                                    <span>
+                                      {entry.type === 'local'
+                                        ? `Partial${entry.locality ? `: ${entry.locality}` : ''}`
+                                        : 'Statewide'}
+                                    </span>
+                                    {entry.hours && (
+                                      <>
+                                        <span>&bull;</span>
+                                        <span>{entry.hours}</span>
+                                      </>
+                                    )}
                                     <span>&bull;</span>
                                     {isConfirmed ? (
-                                      <span className="text-rose-400 font-medium">Confirmed</span>
-                                    ) : (
-                                      <span className="text-amber-400 font-medium">
-                                        Maybe &bull; Official confirmation awaited
+                                      <span className="text-rose-400 font-medium">{statusLabel}</span>
+                                    ) : isReported ? (
+                                      <span className="text-rose-300 font-medium">
+                                        {statusLabel}
+                                        {entry.sourcePublisher ? ` (${entry.sourcePublisher})` : ''}
                                       </span>
+                                    ) : (
+                                      <span className="text-amber-400 font-medium">{statusLabel}</span>
                                     )}
                                   </div>
+                                  {isExpected && entry.sourceNote && (
+                                    <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
+                                  )}
                                 </div>
                               </div>
 
                               <div className="flex items-center gap-3 justify-end pt-1 sm:pt-0 text-xs">
-                                {entry.sourceUrl ? (
+                                {!isExpected && entry.sourceUrl ? (
                                   <a
                                     href={entry.sourceUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1 text-amber-400 hover:underline min-h-[36px]"
                                   >
-                                    <span>Source</span>
+                                    <span>
+                                      {isReported && entry.sourcePublisher
+                                        ? entry.sourcePublisher
+                                        : 'Source'}
+                                    </span>
                                     <ExternalLink className="h-3 w-3" />
                                   </a>
                                 ) : null}

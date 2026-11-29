@@ -164,7 +164,7 @@ export default function StatesIndexPage() {
 
           <p className="text-sm sm:text-base text-neutral-400 max-w-3xl leading-relaxed">
             In the Republic of India, alcohol manufacturing, sale, and dry-day enforcement are state subjects under
-            Entry 8 of the State List (Seventh Schedule of the Constitution). Explore verified regulatory frameworks,
+            Entry 8 of the State List (Seventh Schedule of the Constitution). Explore state regulatory frameworks,
             legal drinking ages, theka timings, domestic possession quotas, and interstate carriage rules across all 28
             states and 8 Union Territories.
           </p>

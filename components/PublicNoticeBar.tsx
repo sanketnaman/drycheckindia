@@ -3,8 +3,14 @@
 import { usePathname } from 'next/navigation';
 import { Megaphone } from 'lucide-react';
 
-import { NOTICE_SEVERITY_META } from '@/lib/admin/types';
+import type { NoticeSeverity } from '@/data/notices';
 import type { PublicNotice } from '@/lib/public-drydays';
+
+const NOTICE_SEVERITY_META: Record<NoticeSeverity, { label: string; badge: string }> = {
+  info: { label: 'Info', badge: 'bg-sky-950/70 text-sky-300 border-sky-800/70' },
+  warning: { label: 'Warning', badge: 'bg-amber-950/70 text-amber-300 border-amber-800/70' },
+  critical: { label: 'Critical', badge: 'bg-rose-950/70 text-rose-300 border-rose-800/70' },
+};
 
 /**
  * Published public notices (from public_notices, fetched server-side).

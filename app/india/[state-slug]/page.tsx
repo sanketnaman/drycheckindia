@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import HeroAnswer from '@/components/HeroAnswer';
 import StateCalendar from '@/components/StateCalendar';
+import Disclaimer from '@/components/Disclaimer';
 import AdSlot from '@/components/AdSlot';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -12,12 +13,13 @@ import {
   getTomorrowIST,
   getStatus,
   getStatusHeadline,
+  getEntriesForStateOnDate,
+  getEntryStatusLabel,
   getNextDryDays,
   getDeterministicSecondaryLine,
   formatDateDisplay,
   dateToSlug,
-  DATA_UNAVAILABLE_SECONDARY,
-  DATA_UNAVAILABLE_LIST_MESSAGE,
+  PARTIAL_PROHIBITION_LABEL,
   getStateMajorCities,
   getStateExciseTimings,
   getStatePageTitle,
@@ -127,44 +129,37 @@ export default async function StatePage({ params }: Props) {
 
   const dataset = await getPublicDataset();
   const entries = dataset.entries;
-  // True when the database could not be reached at all — the status is
-  // unknown, which is NOT the same as "no entries published".
-  const dataUnavailable = !dataset.ok;
-  const datasetEmpty = dataset.ok && entries.length === 0;
   const todayIST = getTodayIST();
   const tomorrowIST = getTomorrowIST();
 
-  const todayStatus: PublicStatus = dataUnavailable
-    ? 'unavailable'
-    : getStatus(state.slug, todayIST, entries);
-  const tomorrowStatus: PublicStatus = dataUnavailable
-    ? 'unavailable'
-    : getStatus(state.slug, tomorrowIST, entries);
+  const isProhibition = state.regime === 'prohibition';
+  const isPartialProhibition = state.regime === 'partial-prohibition';
 
-  // Primary hero answer: the required status sentences; statutory prohibition
-  // keeps its own standing presentation ("Always" + the legal note).
-  const heroAnswer =
-    state.prohibition === true ? 'Always' : getStatusHeadline(todayStatus, todayIST, todayIST, state.slug);
+  const todayStatus: PublicStatus = getStatus(state.slug, todayIST, entries);
+  const tomorrowStatus: PublicStatus = getStatus(state.slug, tomorrowIST, entries);
 
-  // Short badge label for the Today comparison card.
-  const todayBadge =
-    state.prohibition === true
-      ? 'Always'
-      : todayStatus === 'dry'
-      ? 'Yes'
-      : todayStatus === 'maybe'
-      ? 'Maybe'
-      : todayStatus === 'unavailable'
-      ? 'Unavailable'
-      : 'No';
+  const todayEntry = getEntriesForStateOnDate(state.slug, todayIST, entries)[0];
+  const tomorrowEntry = getEntriesForStateOnDate(state.slug, tomorrowIST, entries)[0];
 
-  const secondaryLine = state.prohibition
+  const heroAnswer = isProhibition
+    ? 'Always'
+    : todayStatus === 'maybe'
+    ? 'Likely dry day (not yet announced)'
+    : getStatusHeadline(todayStatus, todayIST, todayIST, state.slug);
+
+  const todayBadge = isProhibition
+    ? 'Always'
+    : todayStatus === 'dry'
+    ? 'Yes'
+    : todayStatus === 'maybe'
+    ? 'Likely dry'
+    : 'No';
+
+  const secondaryLine = isProhibition
     ? `Total statutory prohibition in ${state.name}. Alcohol is prohibited 365 days a year.`
-    : dataUnavailable
-    ? DATA_UNAVAILABLE_SECONDARY
     : getDeterministicSecondaryLine(todayStatus, tomorrowStatus, `${todayIST}-${state.slug}`);
 
-  const next30Days = state.prohibition ? [] : getNextDryDays(state.slug, todayIST, 30, entries);
+  const next30Days = isProhibition ? [] : getNextDryDays(state.slug, todayIST, 30, entries);
 
   const allEntries = entries.filter(
     (e) => e.state === state.slug || e.state === 'all'
@@ -172,10 +167,6 @@ export default async function StatePage({ params }: Props) {
 
   const majorCities = getStateMajorCities(state.slug);
   const timingInfo = getStateExciseTimings(state.slug);
-
-  const hasVerifiedSource = allEntries.some(
-    (e) => e.status === 'confirmed' && Boolean(e.sourceUrl && e.sourceUrl.trim().length > 0)
-  );
 
   const formattedToday = formatDateDisplay(todayIST, { showDayOfWeek: true });
   const formattedTomorrow = formatDateDisplay(tomorrowIST, { showDayOfWeek: true });
@@ -230,14 +221,12 @@ export default async function StatePage({ params }: Props) {
         name: `Is today a dry day in ${state.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: state.prohibition
+          text: isProhibition
             ? `Yes, ${state.name} observes complete statewide statutory prohibition. Every day is a dry day.`
             : todayStatus === 'dry'
-            ? `Yes, today (${formattedToday}) is a scheduled dry day in ${state.name} under official state excise department notifications.`
+            ? `Yes, today (${formattedToday}) is a dry day in ${state.name}${todayEntry ? ` (${getEntryStatusLabel(todayEntry.status)}: ${todayEntry.reason})` : ''}.`
             : todayStatus === 'maybe'
-            ? `Today has a reported dry day signal in ${state.name}. Official confirmation awaited.`
-            : todayStatus === 'unavailable'
-            ? `Today's dry-day status in ${state.name} could not be retrieved from the database right now.`
+            ? `Likely dry day (not yet announced) in ${state.name}. ${todayEntry?.sourceNote || 'Official order pending.'}`
             : `No, today is not a scheduled dry day in ${state.name}. Licensed retail vendors operate during normal trading hours.`,
         },
       },
@@ -246,15 +235,13 @@ export default async function StatePage({ params }: Props) {
         name: `Are wine shops and thekas open today in ${state.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: state.prohibition
+          text: isProhibition
             ? `No, ${state.name} is a statutory prohibition state. Wine shops and thekas are permanently closed.`
             : todayStatus === 'dry'
-            ? `No, all retail wine shops and thekas in ${state.name} are closed today (${formattedToday}) due to official dry day directives.`
+            ? `No, retail wine shops and thekas in ${state.name} are closed today (${formattedToday}).`
             : todayStatus === 'maybe'
-            ? `Wine shop status is pending official confirmation for today in ${state.name}.`
-            : todayStatus === 'unavailable'
-            ? `Wine shop operating status in ${state.name} is temporarily unavailable.`
-            : `Yes, licensed retail wine shops and thekas in ${state.name} are open today (${formattedToday}) during standard excise hours (${timingInfo.retailHours}).`,
+            ? `Likely dry day (not yet announced) in ${state.name}; confirm with your local shop or state excise department.`
+            : `Yes, licensed retail wine shops and thekas in ${state.name} operate today (${formattedToday}) during standard excise hours (${timingInfo.retailHours}).`,
         },
       },
       ...bespokeFaqItems,
@@ -263,14 +250,12 @@ export default async function StatePage({ params }: Props) {
         name: `Kya aaj ${state.name} me theka ya wine shop khula hai? (Is wine shop open today?)`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: state.prohibition
+          text: isProhibition
             ? `Nahi, ${state.name} ek statutory prohibition (sharab-bandi) state hai. Yahan theke aur wine shops hamesha band rehte hain.`
             : todayStatus === 'dry'
-            ? `Nahi, aaj (${formattedToday}) ${state.name} me official dry day hone ke karan sabhi retail theke aur wine shops poori tarah band hain.`
+            ? `Nahi, aaj (${formattedToday}) ${state.name} me dry day hone ke karan retail theke aur wine shops band hain.`
             : todayStatus === 'maybe'
-            ? `Aaj ${state.name} me theke khule hone ya band hone ki official pushti hona baki hai.`
-            : todayStatus === 'unavailable'
-            ? `Theka status ki jankari abhi server se uplabdh nahi ho pa rahi hai.`
+            ? `Aaj (${formattedToday}) ${state.name} me likely dry day hai (official order abhi announce nahi hua hai).`
             : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai. Sabhi licensed theke aur wine shops apne nirdharit samay (${timingInfo.retailHours}) par khule hain.`,
         },
       },
@@ -279,19 +264,25 @@ export default async function StatePage({ params }: Props) {
         name: `Kya kal ${state.name} me dry day hai ya theka band rahega?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: state.prohibition
+          text: isProhibition
             ? `${state.name} me complete prohibition lagu hai.`
             : tomorrowStatus === 'dry'
-            ? `Haan, kal (${formattedTomorrow}) ${state.name} me official dry day hai aur sabhi retail theke band rahenge.`
+            ? `Haan, kal (${formattedTomorrow}) ${state.name} me dry day hai aur retail theke band rahenge.`
             : tomorrowStatus === 'maybe'
-            ? `Kal ke dry day status ki official pushti hona baki hai.`
-            : tomorrowStatus === 'unavailable'
-            ? `Kal ka status abhi uplabdh nahi hai.`
+            ? `Kal (${formattedTomorrow}) ${state.name} me likely dry day hai (official order abhi announce nahi hua hai).`
             : `Nahi, kal (${formattedTomorrow}) ${state.name} me koi dry day schedule nahi hai. Sabhi retail wine shops regular timings par khule rahenge.`,
         },
       },
     ],
   };
+
+  const tomorrowBadge = isProhibition
+    ? 'Always Dry'
+    : tomorrowStatus === 'dry'
+    ? 'Dry'
+    : tomorrowStatus === 'maybe'
+    ? 'Likely dry'
+    : 'Open';
 
   return (
     <>
@@ -327,13 +318,22 @@ export default async function StatePage({ params }: Props) {
           stateSlug={state.slug}
         />
 
-        {/* Last Verified Badge */}
+        {isPartialProhibition && (
+          <div className="my-3 flex items-center justify-center">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/50 border border-amber-800/60 text-xs text-amber-200 font-medium text-center">
+              <ShieldAlert className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span>{PARTIAL_PROHIBITION_LABEL}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Last Checked Badge */}
         {state.lastVerified && (
           <div className="my-3 flex items-center justify-center">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs text-neutral-400">
               <Clock className="h-3 w-3 text-amber-400" />
               <span>
-                Last verified: <strong className="text-neutral-200">{state.lastVerified}</strong> (IST)
+                Last checked: <strong className="text-neutral-200">{state.lastVerified}</strong> (IST)
               </span>
             </div>
           </div>
@@ -352,8 +352,6 @@ export default async function StatePage({ params }: Props) {
                     ? 'bg-rose-950/70 text-rose-300 border-rose-800/60'
                     : todayStatus === 'maybe'
                     ? 'bg-amber-950/70 text-amber-300 border-amber-800/60'
-                    : todayStatus === 'unavailable'
-                    ? 'bg-neutral-800/80 text-neutral-300 border-neutral-600/60'
                     : 'bg-emerald-950/70 text-emerald-300 border-emerald-800/60'
                 }`}
               >
@@ -361,16 +359,31 @@ export default async function StatePage({ params }: Props) {
               </span>
             </div>
             <p className="mt-2 text-xs sm:text-sm text-neutral-200">
-              {state.prohibition
+              {isProhibition
                 ? 'Total statutory prohibition in effect. Retail liquor stores do not operate.'
+                : todayStatus === 'dry' && todayEntry
+                ? `${todayEntry.reason} — ${getEntryStatusLabel(todayEntry.status)}${todayEntry.status === 'reported' && todayEntry.sourcePublisher ? ` (${todayEntry.sourcePublisher})` : ''}.`
                 : todayStatus === 'dry'
-                ? 'Liquor retail shops and bars are mandated closed under state excise rules.'
+                ? 'Liquor retail shops and bars are closed under state excise rules.'
                 : todayStatus === 'maybe'
-                ? 'Reported closure — official confirmation awaited.'
-                : todayStatus === 'unavailable'
-                ? 'Database se status abhi retrieve nahi ho pa raha hai.'
+                ? `Likely dry day (not yet announced)${todayEntry?.reason ? ` — ${todayEntry.reason}` : ''}.${todayEntry?.sourceNote ? ` ${todayEntry.sourceNote}` : ''}`
                 : 'No scheduled dry day for this date.'}
             </p>
+            {!isProhibition && todayStatus === 'dry' && todayEntry?.sourceUrl && (
+              <a
+                href={todayEntry.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-amber-400 hover:underline"
+              >
+                <span>
+                  {todayEntry.status === 'reported' && todayEntry.sourcePublisher
+                    ? todayEntry.sourcePublisher
+                    : 'View source'}
+                </span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
 
           <div className="rounded-xl border border-neutral-800 bg-neutral-900/70 p-4">
@@ -380,34 +393,47 @@ export default async function StatePage({ params }: Props) {
               </span>
               <span
                 className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${
-                  state.prohibition || tomorrowStatus === 'dry'
+                  isProhibition || tomorrowStatus === 'dry'
                     ? 'bg-rose-950/70 text-rose-300 border-rose-800/60'
                     : tomorrowStatus === 'maybe'
                     ? 'bg-amber-950/70 text-amber-300 border-amber-800/60'
-                    : tomorrowStatus === 'unavailable'
-                    ? 'bg-neutral-800/80 text-neutral-300 border-neutral-600/60'
                     : 'bg-emerald-950/70 text-emerald-300 border-emerald-800/60'
                 }`}
               >
-                {state.prohibition ? 'Always Dry' : tomorrowStatus === 'dry' ? 'Dry' : tomorrowStatus === 'maybe' ? 'Maybe' : tomorrowStatus === 'unavailable' ? 'Unavailable' : 'Open'}
+                {tomorrowBadge}
               </span>
             </div>
             <p className="mt-2 text-xs sm:text-sm text-neutral-200">
-              {state.prohibition
+              {isProhibition
                 ? 'Total statutory prohibition remains actively enforced year-round.'
+                : tomorrowStatus === 'dry' && tomorrowEntry
+                ? `${tomorrowEntry.reason} — ${getEntryStatusLabel(tomorrowEntry.status)}${tomorrowEntry.status === 'reported' && tomorrowEntry.sourcePublisher ? ` (${tomorrowEntry.sourcePublisher})` : ''}.`
                 : tomorrowStatus === 'dry'
-                ? 'Official dry day directive scheduled for tomorrow.'
+                ? 'Dry day closure scheduled for tomorrow.'
                 : tomorrowStatus === 'maybe'
-                ? 'Reported closure — official confirmation awaited for tomorrow.'
-                : tomorrowStatus === 'unavailable'
-                ? 'Database se status abhi retrieve nahi ho pa raha hai.'
+                ? `Likely dry day (not yet announced)${tomorrowEntry?.reason ? ` — ${tomorrowEntry.reason}` : ''}.${tomorrowEntry?.sourceNote ? ` ${tomorrowEntry.sourceNote}` : ''}`
                 : 'No dry day order scheduled for tomorrow.'}
             </p>
+            {!isProhibition && tomorrowStatus === 'dry' && tomorrowEntry?.sourceUrl && (
+              <a
+                href={tomorrowEntry.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-amber-400 hover:underline"
+              >
+                <span>
+                  {tomorrowEntry.status === 'reported' && tomorrowEntry.sourcePublisher
+                    ? tomorrowEntry.sourcePublisher
+                    : 'View source'}
+                </span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
         </div>
 
-        {/* Retail Theka & Bar Operating Hours Card */}
-        {!state.prohibition && (
+        {/* Retail Theka & Bar Operating Hours Card (hidden for prohibition states) */}
+        {!isProhibition && (
           <section className="my-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800/80">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
@@ -418,10 +444,16 @@ export default async function StatePage({ params }: Props) {
                 className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
                   todayStatus === 'dry'
                     ? 'bg-rose-950/70 text-rose-300 border-rose-800/60'
+                    : todayStatus === 'maybe'
+                    ? 'bg-amber-950/70 text-amber-300 border-amber-800/60'
                     : 'bg-emerald-950/70 text-emerald-300 border-emerald-800/60'
                 }`}
               >
-                {todayStatus === 'dry' ? 'Thekas Closed Today' : 'Thekas Open Today'}
+                {todayStatus === 'dry'
+                  ? 'Thekas Closed Today'
+                  : todayStatus === 'maybe'
+                  ? 'Likely Closed Today'
+                  : 'Thekas Open Today'}
               </span>
             </div>
 
@@ -455,7 +487,7 @@ export default async function StatePage({ params }: Props) {
         )}
 
         {/* Next 30 Days List */}
-        {!state.prohibition && (
+        {!isProhibition && (
           <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <div>
@@ -468,29 +500,22 @@ export default async function StatePage({ params }: Props) {
                 </p>
               </div>
               <span className="text-xs font-mono text-neutral-400">
-                {dataUnavailable
-                  ? 'Data unavailable'
-                  : datasetEmpty
-                  ? 'No dry days listed for this period yet'
-                  : `${next30Days.length} ${next30Days.length === 1 ? 'date' : 'dates'}`}
+                {`${next30Days.length} ${next30Days.length === 1 ? 'date' : 'dates'}`}
               </span>
             </div>
 
             {next30Days.length === 0 ? (
               <div className="mt-3 p-4 rounded-xl border border-neutral-800 bg-neutral-950/40 text-center text-xs text-neutral-400">
                 <ShieldCheck className="h-5 w-5 text-emerald-400 mx-auto mb-1.5" />
-                {dataUnavailable
-                  ? DATA_UNAVAILABLE_LIST_MESSAGE
-                  : datasetEmpty
-                  ? 'No verified dry-day entries published yet. This list will update once state excise notifications are published.'
-                  : `No verified dry days scheduled for ${state.name} in the next 30 days.`}
+                {`No dry days scheduled for ${state.name} in the next 30 days.`}
               </div>
             ) : (
               <div className="mt-3 space-y-2">
                 {next30Days.map((entry, idx) => {
-                  const isPending = entry.status === 'pending';
+                  const isExpected = entry.status === 'expected' || entry.status === 'pending';
                   const isReported = entry.status === 'reported';
                   const isLocal = entry.type === 'local';
+                  const statusLabel = getEntryStatusLabel(entry.status);
 
                   return (
                     <div
@@ -509,43 +534,51 @@ export default async function StatePage({ params }: Props) {
                             {entry.reason}
                           </Link>
                           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400 mt-0.5">
-                            <span className="capitalize">
-                              {isLocal ? 'Local restriction' : entry.type}
-                              {entry.locality ? `: ${entry.locality}` : ''}
+                            <span>
+                              {isLocal
+                                ? `Partial${entry.locality ? `: ${entry.locality}` : ''}`
+                                : 'Statewide'}
                             </span>
+                            {entry.hours && (
+                              <>
+                                <span>&bull;</span>
+                                <span>{entry.hours}</span>
+                              </>
+                            )}
                             <span>&bull;</span>
-                            {isReported ? (
-                              <span className="text-amber-400 font-medium">
-                                Reported — not officially confirmed
-                              </span>
-                            ) : isPending || isLocal ? (
-                              <span className="text-amber-400 font-medium">
-                                Maybe &bull; Official confirmation awaited
+                            {isExpected ? (
+                              <span className="text-amber-400 font-medium">{statusLabel}</span>
+                            ) : isReported ? (
+                              <span className="text-rose-300 font-medium">
+                                {statusLabel}
+                                {entry.sourcePublisher ? ` (${entry.sourcePublisher})` : ''}
                               </span>
                             ) : (
-                              <span className="text-rose-400 font-medium">Confirmed</span>
+                              <span className="text-rose-400 font-medium">{statusLabel}</span>
                             )}
                           </div>
+                          {isExpected && entry.sourceNote && (
+                            <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
+                          )}
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 justify-end text-xs">
-                        {entry.sourceUrl ? (
+                        {!isExpected && entry.sourceUrl ? (
                           <a
                             href={entry.sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] text-neutral-400 hover:text-amber-400 min-h-[36px] px-2"
+                            className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline min-h-[36px] px-2"
                           >
-                            <span>Source</span>
+                            <span>
+                              {isReported && entry.sourcePublisher
+                                ? entry.sourcePublisher
+                                : 'Source'}
+                            </span>
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         ) : null}
-                        {entry.sourceNote && (
-                          <span className="text-[10px] text-neutral-500 mt-1 block">
-                            {entry.sourceNote}
-                          </span>
-                        )}
                       </div>
                     </div>
                   );
@@ -555,13 +588,15 @@ export default async function StatePage({ params }: Props) {
           </section>
         )}
 
-        {/* 12-Month Calendar Grid (Collapsible month by month on mobile) */}
+        {/* Rolling 12-Month Calendar Grid */}
         <StateCalendar
           stateName={state.name}
           stateSlug={state.slug}
           entries={allEntries}
-          prohibition={state.prohibition}
+          prohibition={isProhibition}
         />
+
+        <Disclaimer />
 
         {/* Internal links to 5 nearby or popular states */}
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
@@ -571,17 +606,13 @@ export default async function StatePage({ params }: Props) {
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {nearbyStates.map((nb) => {
-              const nbStatus: PublicStatus = dataUnavailable
-                ? 'unavailable'
-                : getStatus(nb.slug, todayIST, entries);
+              const nbStatus: PublicStatus = getStatus(nb.slug, todayIST, entries);
               const nbLabel = nb.prohibition
                 ? 'Always Dry'
                 : nbStatus === 'dry'
                 ? 'Dry Today'
                 : nbStatus === 'maybe'
-                ? 'Maybe'
-                : nbStatus === 'unavailable'
-                ? 'Unavailable'
+                ? 'Likely Dry'
                 : 'Open Today';
 
               return (
@@ -599,8 +630,6 @@ export default async function StatePage({ params }: Props) {
                         ? 'text-rose-400'
                         : nbStatus === 'maybe'
                         ? 'text-amber-400'
-                        : nbStatus === 'unavailable'
-                        ? 'text-neutral-400'
                         : 'text-emerald-400'
                     }`}
                   >
@@ -621,7 +650,7 @@ export default async function StatePage({ params }: Props) {
                 <span>Excise Policy &amp; Complete Legal Guide &bull; {state.name}</span>
               </h2>
               <p className="text-xs text-neutral-400 mt-1">
-                Statutory framework, licensing categories, border transit, and delivery rules verified under official state notifications.
+                Statutory framework, licensing categories, border transit, and delivery rules compiled from state excise rules.
               </p>
             </div>
             {exciseProfile && (
@@ -761,7 +790,7 @@ export default async function StatePage({ params }: Props) {
             </p>
             {state.slug === 'kerala' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed legal analysis of election-related alcohol closures in Kerala, read our verified guide:{' '}
+                For detailed legal analysis of election-related alcohol closures in Kerala, read our guide:{' '}
                 <Link
                   href="/guides/kerala-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -773,7 +802,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'uttar-pradesh' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on upcoming festival closures, shop operating hours, and interstate limits, read our verified guide:{' '}
+                For detailed rules on upcoming festival closures, shop operating hours, and interstate limits, read our guide:{' '}
                 <Link
                   href="/guides/uttar-pradesh-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -785,7 +814,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'delhi' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on standing gazette dry days, 10 PM government vend timings, and Gurugram/Noida border transit limits, read our verified guide:{' '}
+                For detailed rules on standing dry days, 10 PM government vend timings, and Gurugram/Noida border transit limits, read our guide:{' '}
                 <Link
                   href="/guides/delhi-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -797,7 +826,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'maharashtra' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed Mumbai and Pune festival closures, Kartiki Ekadashi, and Wardha/Gadchiroli prohibition rules, read our verified guide:{' '}
+                For detailed Mumbai and Pune festival closures, Kartiki Ekadashi, and Wardha/Gadchiroli prohibition rules, read our guide:{' '}
                 <Link
                   href="/guides/maharashtra-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -809,7 +838,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'karnataka' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Kannada Rajyotsava (1 Nov), Bengaluru pub timings, and CL-2 retail hours, read our verified guide:{' '}
+                For detailed rules on Kannada Rajyotsava (1 Nov), Bengaluru pub timings, and CL-2 retail hours, read our guide:{' '}
                 <Link
                   href="/guides/karnataka-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -821,7 +850,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'rajasthan' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on the strict 8 PM wine shop curfew, Jaipur/Jodhpur dates, and Mount Abu tourist limits, read our verified guide:{' '}
+                For detailed rules on the strict 8 PM wine shop curfew, Jaipur/Jodhpur dates, and Mount Abu tourist limits, read our guide:{' '}
                 <Link
                   href="/guides/rajasthan-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -833,7 +862,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'gujarat' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For complete legal details on Gujarat visitor liquor permits, GIFT City dining rules, and national prohibition laws, read our comprehensive guide:{' '}
+                For complete legal details on Gujarat visitor liquor permits, GIFT City dining rules, and national prohibition laws, read our guide:{' '}
                 <Link
                   href="/guides/dry-states-in-india-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -845,7 +874,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'bihar' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For official statutory context on Bihar&apos;s 2016 total prohibition act, interstate transit penalties, and the national dry states list, read our comprehensive guide:{' '}
+                For statutory context on Bihar&apos;s 2016 total prohibition act, interstate transit penalties, and the national dry states list, read our guide:{' '}
                 <Link
                   href="/guides/dry-states-in-india-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -857,7 +886,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'west-bengal' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Kolkata retail shop timings, Durga Puja/Bijoya Dashami closures, and December/Christmas party rules, read our verified guide:{' '}
+                For detailed rules on Kolkata retail shop timings, Durga Puja/Bijoya Dashami closures, and December/Christmas party rules, read our guide:{' '}
                 <Link
                   href="/guides/west-bengal-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -869,7 +898,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'goa' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Goa excise permits, beach shack closing hours, and the strict 2-bottle border transit limit, read our verified guide:{' '}
+                For detailed rules on Goa excise permits, beach shack closing hours, and the strict 2-bottle border transit limit, read our guide:{' '}
                 <Link
                   href="/guides/goa-dry-days-and-liquor-rules"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -881,7 +910,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'punjab' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Punjab retail vends, 10 PM operating limits, and Chandigarh border transit rules, read our verified guide:{' '}
+                For detailed rules on Punjab retail vends, 10 PM operating limits, and Chandigarh border transit rules, read our guide:{' '}
                 <Link
                   href="/guides/punjab-dry-days-and-liquor-timings"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -893,7 +922,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {(state.slug === 'punjab' || state.slug === 'haryana' || state.slug === 'chandigarh') && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Guru Nanak Jayanti (24 Nov), Punjab Excise Act vends closure, and Chandigarh border rules, read our verified guide:{' '}
+                For detailed rules on Guru Nanak Jayanti (24 Nov), Punjab Excise Act vends closure, and Chandigarh border rules, read our guide:{' '}
                 <Link
                   href="/guides/guru-nanak-jayanti-2026-dry-day"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -905,7 +934,7 @@ export default async function StatePage({ params }: Props) {
             )}
             <div className="text-xs text-neutral-400 pt-2 border-t border-neutral-800/60 mt-3 space-y-1.5">
               <p className="font-medium text-neutral-300">
-                Planning ahead for upcoming nationwide festival dates and year-end celebrations? Check our verified editorial guides:
+                Planning ahead for upcoming festival dates and year-end celebrations? Check our editorial guides:
               </p>
               <ul className="list-disc list-inside space-y-1 text-neutral-300">
                 <li>
@@ -915,7 +944,7 @@ export default async function StatePage({ params }: Props) {
                   >
                     November Dry Days 2026: All-India Calendar
                   </Link>{' '}
-                  &bull; Complete statewide gazette schedules
+                  &bull; Statewide dry day schedules
                 </li>
                 <li>
                   <Link
@@ -970,7 +999,7 @@ export default async function StatePage({ params }: Props) {
               ))}
             </div>
             <p className="text-[11px] text-neutral-400">
-              Whether you are searching if wine shops or thekas are open today in {majorCities.slice(0, 3).join(', ')}, or other towns, the legal status displayed on DryCheck is verified under {state.name} State Excise Department circulars.
+              Whether you are checking if wine shops or thekas are open today in {majorCities.slice(0, 3).join(', ')}, or other towns, confirm locally with your licensed shop or {state.name} Excise Department before making plans.
             </p>
           </section>
         )}
@@ -982,10 +1011,10 @@ export default async function StatePage({ params }: Props) {
               <div>
                 <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                   <BookOpen className="h-4 w-4 text-amber-400" />
-                  <span>Official Regulatory &amp; Election Guides &bull; {state.name}</span>
+                  <span>State &amp; Election Guides &bull; {state.name}</span>
                 </h2>
                 <p className="text-xs text-neutral-400 mt-0.5">
-                  In-depth legal breakdown of government orders, polling restrictions, and excise policies for {state.name}.
+                  Legal overview of excise orders, polling restrictions, and retail policies for {state.name}.
                 </p>
               </div>
             </div>
@@ -999,7 +1028,7 @@ export default async function StatePage({ params }: Props) {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                        Official Gazette Analysis
+                        State Guide
                       </span>
                       {guide.isHistorical && (
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">

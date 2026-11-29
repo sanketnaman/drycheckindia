@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CalendarDays, ChevronRight, Globe } from 'lucide-react';
-import { DryDayEntry, DATA_UNAVAILABLE_LIST_MESSAGE } from '@/lib/dryday';
+import { DryDayEntry, getEntryStatusLabel } from '@/lib/dryday';
 
 interface GroupedDryDay {
   date: string;
@@ -13,16 +13,13 @@ interface GroupedDryDay {
 
 interface UpcomingDryDaysProps {
   groups: GroupedDryDay[];
-  /** True when the public dataset has no published entries at all. */
   datasetEmpty?: boolean;
-  /** True when the public dataset fetch failed — the status is unknown. */
   dataUnavailable?: boolean;
 }
 
 export default function UpcomingDryDays({
   groups,
   datasetEmpty = false,
-  dataUnavailable = false,
 }: UpcomingDryDaysProps) {
   return (
     <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
@@ -33,32 +30,31 @@ export default function UpcomingDryDays({
             <span>Upcoming Dry Days Across India</span>
           </h2>
           <p className="text-xs text-neutral-400 mt-0.5">
-            Confirmed and reported festive, national, and gazetted dates ahead
+            Official orders, news reports, and expected dates ahead
           </p>
         </div>
         <span className="text-xs font-mono text-neutral-400">
-          {dataUnavailable
-            ? 'Data unavailable'
-            : datasetEmpty
-            ? 'No dry days listed for this period yet'
-            : `Showing ${groups.length} dates`}
+          {datasetEmpty && groups.length === 0
+            ? 'Schedule updating'
+            : `Showing ${groups.length} ${groups.length === 1 ? 'date' : 'dates'}`}
         </span>
       </div>
 
       {groups.length === 0 ? (
         <div className="mt-3 p-5 rounded-xl border border-neutral-800 bg-neutral-950/40 text-center text-xs text-neutral-400">
-          {dataUnavailable
-            ? DATA_UNAVAILABLE_LIST_MESSAGE
-            : datasetEmpty
-            ? 'No verified dry-day entries published yet'
-            : 'No verified dry days scheduled in the next 4 weeks'}
+          No upcoming dry days recorded in this window yet.
         </div>
       ) : (
         <div className="mt-3 space-y-2.5">
           {groups.map((group) => {
             const primaryEntry = group.entries[0];
             const isNational = group.isNational;
-            const hasPending = group.entries.some((e) => e.status === 'pending');
+            const hasExpected = group.entries.some(
+              (e) => e.status === 'expected' || e.status === 'pending'
+            );
+            const primaryStatusLabel = primaryEntry
+              ? getEntryStatusLabel(primaryEntry.status)
+              : 'Festival';
 
             return (
               <div
@@ -85,13 +81,13 @@ export default function UpcomingDryDays({
                           <Globe className="h-2.5 w-2.5" />
                           Pan-India National Holiday
                         </span>
-                      ) : hasPending ? (
+                      ) : hasExpected ? (
                         <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800/60">
-                          Pending confirmation
+                          {primaryStatusLabel}
                         </span>
                       ) : (
                         <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-neutral-700">
-                          {primaryEntry?.type || 'Festival'}
+                          {primaryStatusLabel}
                         </span>
                       )}
                     </div>

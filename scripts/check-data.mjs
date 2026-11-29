@@ -10,6 +10,7 @@ const STATES_DIR = path.join(ROOT_DIR, 'data', 'states');
 const APP_STATES_JSON = path.join(ROOT_DIR, 'data', 'dry-days.json');
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ALLOWED_STATUSES = new Set(['confirmed', 'reported', 'expected']);
 
 function isValidDateString(value) {
   if (typeof value !== 'string' || !DATE_RE.test(value)) return false;
@@ -33,6 +34,15 @@ function todayIST() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 }
 
+function addDays(dateStr, days) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  const year = dt.getUTCFullYear();
+  const month = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(dt.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function padRight(text, width) {
   const str = String(text);
   return str.length >= width ? str : str + ' '.repeat(width - str.length);
@@ -45,6 +55,7 @@ function padLeft(text, width) {
 
 async function main() {
   const errors = [];
+  const warnings = [];
 
   if (!fs.existsSync(APP_STATES_JSON)) {
     console.error(`Missing app state reference file: ${APP_STATES_JSON}`);
@@ -63,6 +74,8 @@ async function main() {
     .filter((f) => f.endsWith('.ts'))
     .sort();
 
+  const today = todayIST();
+  const sevenDaysLater = addDays(today, 7);
   const fileSlugs = new Set();
   const loadedStates = [];
   const todoItems = [];
@@ -130,10 +143,43 @@ async function main() {
         seenDates.add(entry.date);
       }
 
-      if (entry?.status === 'confirmed' && !isValidHttpUrl(entry?.source?.url)) {
-        errors.push(
-          `${ctx}: confirmed entry is missing a valid source.url.`
-        );
+      if (!ALLOWED_STATUSES.has(entry?.status)) {
+        errors.push(`${ctx}: invalid status "${entry?.status}" (expected confirmed | reported | expected).`);
+      }
+
+      const hasSource = Boolean(entry?.source && typeof entry.source === 'object');
+      const hasValidUrl = Boolean(hasSource && isValidHttpUrl(entry.source.url));
+      const hasNote = Boolean(typeof entry?.note === 'string' && entry.note.trim().length > 0);
+
+      if (!hasSource && !hasNote) {
+        errors.push(`${ctx}: entry must have either a source or a note.`);
+      }
+
+      if (entry?.status === 'confirmed') {
+        if (!hasSource || entry.source.kind !== 'official' || !hasValidUrl) {
+          errors.push(
+            `${ctx}: confirmed entry requires source with kind === "official" and a non-empty valid url.`
+          );
+        }
+      } else if (entry?.status === 'reported') {
+        if (!hasSource || !hasValidUrl) {
+          errors.push(
+            `${ctx}: reported entry requires source with a non-empty valid url.`
+          );
+        }
+      } else if (entry?.status === 'expected') {
+        if (!hasNote) {
+          errors.push(`${ctx}: expected entry requires a non-empty note.`);
+        }
+        if (
+          isValidDateString(entry?.date) &&
+          entry.date >= today &&
+          entry.date <= sevenDaysLater
+        ) {
+          warnings.push(
+            `recheck soon: ${state.slug} ${entry.date} (${entry.occasion}) is marked "expected" within the next 7 days IST`
+          );
+        }
       }
 
       if (
@@ -155,7 +201,6 @@ async function main() {
     }
   }
 
-  const today = todayIST();
   const rows = loadedStates
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -163,6 +208,7 @@ async function main() {
       const dryDays = Array.isArray(state.dryDays) ? state.dryDays : [];
       const confirmed = dryDays.filter((d) => d.status === 'confirmed').length;
       const reported = dryDays.filter((d) => d.status === 'reported').length;
+      const expected = dryDays.filter((d) => d.status === 'expected').length;
       const upcoming = dryDays
         .filter((d) => typeof d.date === 'string' && d.date >= today)
         .sort((a, b) => a.date.localeCompare(b.date))[0];
@@ -171,6 +217,7 @@ async function main() {
         total: String(dryDays.length),
         confirmed: String(confirmed),
         reported: String(reported),
+        expected: String(expected),
         nextUpcoming: upcoming ? upcoming.date : '-',
       };
     });
@@ -180,19 +227,20 @@ async function main() {
     total: Math.max('total'.length, ...rows.map((r) => r.total.length)),
     confirmed: Math.max('confirmed'.length, ...rows.map((r) => r.confirmed.length)),
     reported: Math.max('reported'.length, ...rows.map((r) => r.reported.length)),
+    expected: Math.max('expected'.length, ...rows.map((r) => r.expected.length)),
     nextUpcoming: Math.max('next upcoming'.length, ...rows.map((r) => r.nextUpcoming.length)),
   };
 
   console.log('');
   console.log(
-    `${padRight('state', colWidths.state)}  ${padLeft('total', colWidths.total)}  ${padLeft('confirmed', colWidths.confirmed)}  ${padLeft('reported', colWidths.reported)}  ${padRight('next upcoming', colWidths.nextUpcoming)}`
+    `${padRight('state', colWidths.state)}  ${padLeft('total', colWidths.total)}  ${padLeft('confirmed', colWidths.confirmed)}  ${padLeft('reported', colWidths.reported)}  ${padLeft('expected', colWidths.expected)}  ${padRight('next upcoming', colWidths.nextUpcoming)}`
   );
   console.log(
-    `${'-'.repeat(colWidths.state)}  ${'-'.repeat(colWidths.total)}  ${'-'.repeat(colWidths.confirmed)}  ${'-'.repeat(colWidths.reported)}  ${'-'.repeat(colWidths.nextUpcoming)}`
+    `${'-'.repeat(colWidths.state)}  ${'-'.repeat(colWidths.total)}  ${'-'.repeat(colWidths.confirmed)}  ${'-'.repeat(colWidths.reported)}  ${'-'.repeat(colWidths.expected)}  ${'-'.repeat(colWidths.nextUpcoming)}`
   );
   for (const row of rows) {
     console.log(
-      `${padRight(row.state, colWidths.state)}  ${padLeft(row.total, colWidths.total)}  ${padLeft(row.confirmed, colWidths.confirmed)}  ${padLeft(row.reported, colWidths.reported)}  ${padRight(row.nextUpcoming, colWidths.nextUpcoming)}`
+      `${padRight(row.state, colWidths.state)}  ${padLeft(row.total, colWidths.total)}  ${padLeft(row.confirmed, colWidths.confirmed)}  ${padLeft(row.reported, colWidths.reported)}  ${padLeft(row.expected, colWidths.expected)}  ${padRight(row.nextUpcoming, colWidths.nextUpcoming)}`
     );
   }
   console.log('');
@@ -206,6 +254,14 @@ async function main() {
     }
   }
   console.log('');
+
+  if (warnings.length > 0) {
+    console.log(`Warnings (${warnings.length}):`);
+    for (const warn of warnings) {
+      console.log(`  - ${warn}`);
+    }
+    console.log('');
+  }
 
   if (errors.length > 0) {
     console.error(`Data check failed with ${errors.length} error(s):`);

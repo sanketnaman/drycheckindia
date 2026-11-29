@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Wine, BookOpen, Clock, Scale, UserCheck, ShieldCheck, RefreshCw } from 'lucide-react';
 import { EDITOR_NAME, EDITOR_ROLE, EDITOR_BIO, CONTACT_EMAIL } from '@/lib/site-config';
+import Disclaimer from '@/components/Disclaimer';
 
 const SITE_URL = 'https://drycheck.in';
 
@@ -140,41 +141,42 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* How We Verify Dry Days */}
+        {/* How We Compile & Label Dry Days */}
         <section className="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
           <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-amber-400" />
-            <span>How We Verify</span>
+            <span>How We Label Status</span>
           </h2>
           <div className="space-y-3 text-xs sm:text-sm text-neutral-300">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-                Authoritative Sources We Rely On:
+                Sources We Use:
               </h3>
               <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-400">
-                <li><strong className="text-neutral-200">State Excise Notifications &amp; Official Gazettes:</strong> Direct circulars, annual dry-day lists, and statutory orders issued by state governments and union territory excise departments.</li>
+                <li><strong className="text-neutral-200">State Excise Notifications &amp; Orders:</strong> Circulars, annual dry-day lists, and statutory orders issued by state governments and union territory excise departments.</li>
                 <li><strong className="text-neutral-200">Election Commission Statutory Orders:</strong> Notifications issued under Section 135C of the Representation of the People Act, 1951 by the Election Commission of India (ECI) and State Election Commissions, mandating liquor sale bans in polling areas 48 hours prior to poll close and on counting days.</li>
-                <li><strong className="text-neutral-200">Reputable News Reports:</strong> Major national and state media outlets for emergency law-and-order restrictions or breaking administrative circulars.</li>
+                <li><strong className="text-neutral-200">News Reports &amp; Prior-Year Schedules:</strong> Major national and state news outlets or previous-year schedules when an order has not yet been published.</li>
               </ul>
             </div>
 
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-                How We Label Status:
+                Status Labels:
               </h3>
               <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-400">
-                <li><strong className="text-rose-400">Confirmed (Dry / Closed):</strong> Backed by an official gazette notification, confirmed government circular, or standing statutory prohibition.</li>
-                <li><strong className="text-amber-400">Maybe / Reported (Not Officially Confirmed):</strong> Supported by local reporting or preliminary announcement, but awaiting gazette publication or official administrative confirmation.</li>
-                <li><strong className="text-emerald-400">Open / Not Dry:</strong> Standard retail operations permitted under normal state excise hours when no dry day notification applies.</li>
+                <li><strong className="text-rose-400">Official order:</strong> Backed by a linked state excise order, government circular, or standing statutory prohibition.</li>
+                <li><strong className="text-rose-300">News report:</strong> Backed by a linked news report with publisher attribution.</li>
+                <li><strong className="text-amber-400">Expected, not yet announced:</strong> Listed from recurring rules or prior-year schedules while an official announcement is still pending.</li>
+                <li><strong className="text-emerald-400">Open / Not Dry:</strong> No dry day entry listed for the date; standard state excise hours apply.</li>
               </ul>
             </div>
 
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-                Conflicting Sources &amp; Independence:
+                Independence:
               </h3>
               <p className="text-xs text-neutral-400 leading-relaxed">
-                When official notices conflict or local reports are ambiguous, we do not guess or speculate. We mark the record as unconfirmed (<span className="text-amber-400">Maybe</span>) or note the conflicting scopes so users are informed.
+                Every date is labelled with its source type so you can see whether it comes from an official order, a news report, or a recurring expectation.
               </p>
               <p className="text-xs text-neutral-400 leading-relaxed mt-1.5">
                 DryCheck India is an independent public-service website. We are neither an official government agency nor affiliated with any state excise department.
@@ -198,10 +200,12 @@ export default function AboutPage() {
               {' '}or via our <Link href="/contact" className="text-amber-400 underline hover:text-white">Contact page</Link>.
             </p>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              We aim to review submitted excise notices and gazette links within <strong>48 hours</strong>. When updates occur, our in-depth guides show an &ldquo;Updated&rdquo; and &ldquo;Last reviewed&rdquo; date so readers can verify freshness.
+              We aim to review submitted excise notices and links within <strong>48 hours</strong>.
             </p>
           </div>
         </section>
+
+        <Disclaimer />
 
         {/* Public Notice Disclaimer */}
         <section className="rounded-xl border border-neutral-800 bg-neutral-900/40 p-4">

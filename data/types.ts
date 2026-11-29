@@ -1,11 +1,19 @@
-export type Source = { title: string; orderNo?: string; issued?: string; url: string };
+export type SourceKind = 'official' | 'news';
+export type Source = {
+  kind: SourceKind;
+  title: string;
+  publisher?: string;
+  url: string;
+  published?: string;
+  orderNo?: string;
+};
 export type DryDay = {
   date: string; // YYYY-MM-DD
   occasion: string;
   scope: 'statewide' | 'partial';
   areas?: string[];
   hours?: string;
-  status: 'confirmed' | 'reported';
+  status: 'confirmed' | 'reported' | 'expected';
   source?: Source;
   note?: string;
 };

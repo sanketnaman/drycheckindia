@@ -158,7 +158,7 @@ export default function ContactPage() {
                 <span>How to Submit a Gazette or DM Notification</span>
               </h2>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Because alcohol regulation falls exclusively under the State List (Entry 8, List II) of the Constitution of India, District Collectors and Police Commissioners frequently declare localized dry days on short notice. To help us maintain 100% ground accuracy, please include:
+                Because alcohol regulation falls exclusively under the State List (Entry 8, List II) of the Constitution of India, District Collectors and Police Commissioners frequently declare localized dry days on short notice. To help us keep records accurate and up to date, please include:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-neutral-400">
                 <li><strong className="text-neutral-200">State &amp; District/City:</strong> Specify whether the order is statewide or confined to municipal/taluk boundaries.</li>
@@ -203,7 +203,7 @@ export default function ContactPage() {
                 9:30 AM to 6:30 PM (IST UTC+5:30)
               </p>
               <p className="text-[11px] text-neutral-400">
-                Automated status trackers and verified Supabase datasets update continuously 24/7 across all time zones.
+                Static IST calendars and status pages operate continuously across all time zones.
               </p>
             </div>
 

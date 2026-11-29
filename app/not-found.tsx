@@ -54,7 +54,7 @@ export default function NotFound() {
             <span>Editorial Guides</span>
           </div>
           <p className="text-[11px] text-neutral-400 mt-1">
-            In-depth legal gazette analysis and festival calendars.
+            In-depth state dry day rules and festival calendars.
           </p>
         </Link>
       </div>

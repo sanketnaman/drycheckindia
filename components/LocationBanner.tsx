@@ -51,9 +51,9 @@ export default function LocationBanner({
     : status === 'dry'
     ? 'Haan — aaj theka band'
     : status === 'maybe'
-    ? 'Pata nahi'
+    ? 'Likely dry (not yet announced)'
     : status === 'unavailable'
-    ? 'Check nahi ho pa raha'
+    ? 'Status unavailable'
     : 'Nahi — theka khula';
 
   return (
