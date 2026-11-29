@@ -506,7 +506,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'Which Indian states and union territories are completely dry (Total Prohibition)?',
     answer:
-      'Currently, five Indian jurisdictions enforce total prohibition: \n1. Bihar: Enacted total prohibition in April 2016 under the Bihar Prohibition and Excise Act. \n2. Gujarat: Total prohibition since state inception in 1960 under the Bombay Prohibition (Gujarat Amendment) Act (exemptions exist only via digital tourist permits in star hotels and designated GIFT City zones). \n3. Nagaland: Enacted in 1989 under the Nagaland Liquor Total Prohibition (NLTP) Act. \n4. Mizoram: Re-enacted total prohibition under the Mizoram Liquor (Prohibition) Act, 2019. \n5. Lakshadweep: 100% dry across all inhabited islands (only the resort at uninhabited Bangaram Island serves alcohol exclusively to international and domestic tourists).',
+      'The following Indian jurisdictions enforce total prohibition: \n1. Bihar: Enacted total prohibition in April 2016 under the Bihar Prohibition and Excise Act. \n2. Gujarat: Total prohibition since state inception in 1960 under the Bombay Prohibition (Gujarat Amendment) Act (exemptions exist only via digital tourist permits in star hotels and designated GIFT City zones). \n3. Nagaland: Enacted in 1989 under the Nagaland Liquor Total Prohibition (NLTP) Act. \n4. Mizoram: Re-enacted total prohibition under the Mizoram Liquor (Prohibition) Act, 2019.\nIn Lakshadweep and Manipur, liquor sale is heavily restricted; check locally before travelling.',
   },
 ];
 

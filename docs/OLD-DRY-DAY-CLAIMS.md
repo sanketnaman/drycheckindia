@@ -72,6 +72,7 @@ States archived: **36** | Total saved claims: **47**
 - **standingDryDaysSummary**: All inhabited islands observe permanent dry days 365 days a year. The licensed resort bar on Bangaram island observes mandatory closures on national dry days (26 Jan, 15 Aug, 2 Oct).
 - **statutorySummary (old prohibition wording)**: Lakshadweep enforces total statutory prohibition across all 10 of its inhabited islands (including Kavaratti, Agatti, Amini, Andrott, and Minicoy) under the Lakshadweep Prohibition Regulation, 1979, respecting local cultural traditions. However, the uninhabited island resort of Bangaram operates an exclusive tourist bar license catering to visiting domestic and international travelers.
 - **FAQ (Is alcohol banned across the Lakshadweep islands?)**: Yes. All 10 inhabited islands (including Kavaratti and Agatti) enforce total statutory prohibition under the Lakshadweep Prohibition Regulation, 1979, to respect local cultural traditions.
+- **lib/state-matrix-data.ts (STATE_DIRECTORY_FAQS)**: Currently, five Indian jurisdictions enforce total prohibition: / 5. Lakshadweep: 100% dry across all inhabited islands (only the resort at uninhabited Bangaram Island serves alcohol exclusively to international and domestic tourists).
 
 ### madhya-pradesh
 - **standingDryDaysSummary**: Statewide mandatory dry days include Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), and the death anniversary of Mahatma Gandhi (30 Jan). Religious dry days include Mahavir Jayanti, Buddha Purnima, Guru Nanak Jayanti, Eid-ul-Fitr, and Muharram.
