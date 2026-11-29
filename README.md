@@ -96,6 +96,7 @@ The project is configured for Cloudflare Workers using `@opennextjs/cloudflare` 
 - Build command: `npm run build`
 - OpenNext preview: `npm run preview`
 - Manual deploy: `npm run deploy`
+- Next.js 15 is past OpenNext's support window; deploy uses `--dangerouslyUseUnsupportedNextVersion` until we upgrade to Next.js 16.
 
 ### Cloudflare Redirect Rules (Recommended)
 To handle HTTP to HTTPS and non-www domain canonicalization at Cloudflare edge:

@@ -1,0 +1,83 @@
+[
+  {
+    "path": "/",
+    "url": "https://drycheck.in/",
+    "status": 200,
+    "title": "Is Today a Dry Day in India? State-wise Check | DryCheck India",
+    "canonical": "https://drycheck.in",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/states",
+    "url": "https://drycheck.in/states",
+    "status": 200,
+    "title": "All 36 States &amp; UTs Dry Day Directory | Drinking Age &amp; Excise Rules 2026 | DryCheck India",
+    "canonical": "https://drycheck.in/states",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/india/maharashtra",
+    "url": "https://drycheck.in/india/maharashtra",
+    "status": 200,
+    "title": "Is Today a Dry Day in Maharashtra? Theka Status &amp; Rules | DryCheck India",
+    "canonical": "https://drycheck.in/india/maharashtra",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/india/delhi",
+    "url": "https://drycheck.in/india/delhi",
+    "status": 200,
+    "title": "Is Today a Dry Day in Delhi (NCT)? Theka Status &amp; Rules | DryCheck India",
+    "canonical": "https://drycheck.in/india/delhi",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/india/kerala",
+    "url": "https://drycheck.in/india/kerala",
+    "status": 200,
+    "title": "Is Today a Dry Day in Kerala? Theka Status &amp; Rules | DryCheck India",
+    "canonical": "https://drycheck.in/india/kerala",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/india/bihar",
+    "url": "https://drycheck.in/india/bihar",
+    "status": 200,
+    "title": "Is Today a Dry Day in Bihar? Theka Status &amp; Rules | DryCheck India",
+    "canonical": "https://drycheck.in/india/bihar",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/guides/delhi-dry-days-2026",
+    "url": "https://drycheck.in/guides/delhi-dry-days-2026",
+    "status": 200,
+    "title": "Delhi Dry Days 2026: Calendar &amp; Theka Timings | DryCheck India",
+    "canonical": "https://drycheck.in/guides/delhi-dry-days-2026",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/dry-days/25-december-2026",
+    "url": "https://drycheck.in/dry-days/25-december-2026",
+    "status": 200,
+    "title": "25 December 2026: Dry Day in India? Christmas | DryCheck India",
+    "canonical": "https://drycheck.in/dry-days/25-december-2026",
+    "robots": "index, follow"
+  },
+  {
+    "path": "/sitemap.xml",
+    "url": "https://drycheck.in/sitemap.xml",
+    "status": 200,
+    "title": "",
+    "canonical": "",
+    "robots": "",
+    "urlCount": 60
+  },
+  {
+    "path": "/robots.txt",
+    "url": "https://drycheck.in/robots.txt",
+    "status": 200,
+    "title": "",
+    "canonical": "",
+    "robots": ""
+  }
+]

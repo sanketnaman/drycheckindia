@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy",
     "clean": "next clean",
     "data:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-data.mjs"
   },
