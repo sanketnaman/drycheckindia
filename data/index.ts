@@ -94,11 +94,13 @@ export function getState(slug: string): StateData | undefined {
   return STATE_BY_SLUG.get(slug.toLowerCase());
 }
 
+const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+});
+
 /** Returns today's calendar date in IST (Asia/Kolkata) as YYYY-MM-DD. */
 export function todayIST(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(
-    new Date()
-  );
+  return IST_DATE_FORMATTER.format(new Date());
 }
 
 /** Adds `n` calendar days to a YYYY-MM-DD date string without local timezone drift. */

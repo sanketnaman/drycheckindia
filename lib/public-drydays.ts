@@ -49,11 +49,17 @@ export function isNoticeWindowActive(
   return true;
 }
 
+let cachedPublicDataset: PublicDataset | null = null;
+
 /**
  * Returns all dry-day entries from the static `data/states/*.ts` dataset.
  * Never throws and makes no network/database calls.
  */
 export async function getPublicDataset(): Promise<PublicDataset> {
+  if (cachedPublicDataset) {
+    return cachedPublicDataset;
+  }
+
   const entries: DryDayEntry[] = [];
 
   for (const state of getAllStates()) {
@@ -78,7 +84,8 @@ export async function getPublicDataset(): Promise<PublicDataset> {
   }
 
   entries.sort((a, b) => a.date.localeCompare(b.date));
-  return { ok: true, entries };
+  cachedPublicDataset = { ok: true, entries };
+  return cachedPublicDataset;
 }
 
 /** Convenience wrapper returning the entries array directly. */
