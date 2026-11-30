@@ -544,7 +544,7 @@ export const GUIDES: Guide[] = [
         organization: 'Excise Department, Government of Karnataka',
         url: 'https://stateexcise.karnataka.gov.in',
         claimSupported:
-          'Authoritative statutory dry-day notifications, standing gazetted holiday schedules, CL-2 retail vend licensing rules, and operational timings across Karnataka.',
+          'State dry-day notifications, holiday schedules, CL-2 retail vend licensing rules, and operational timings across Karnataka.',
       },
       {
         title: 'Karnataka Excise Act, 1965 (Karnataka Act 21 of 1966)',
@@ -1319,7 +1319,7 @@ export const GUIDES: Guide[] = [
     stateName: 'Maharashtra',
     region: 'West',
     excerpt:
-      'Authoritative guide to alcohol sales, extended bar curfews, and retail vend timings for New Year’s Eve (31 December 2026) and New Year’s Day (1 January 2027). Discover metro-by-metro operating hours and traffic police breathalyzer laws.',
+      'Guide to alcohol sales, extended bar curfews, and retail vend timings for New Year’s Eve (31 December 2026) and New Year’s Day (1 January 2027). Discover metro-by-metro operating hours and traffic police breathalyzer laws.',
     primaryKeywords: [
       'new year dry day 2027',
       'is 31 december dry day',

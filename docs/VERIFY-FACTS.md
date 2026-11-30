@@ -432,3 +432,8 @@ Total rows: **406**
 | `components/guides/PunjabGuideArticle.tsx` | 76 | Timing, Legal Age | 9:00 AM – 11:00 PM (municipal corporations; 10:00 PM rural); 25 years minimum age (Section 29 Punjab Excise Act, 1914) |  |
 | `components/guides/PunjabGuideArticle.tsx` | 205 | Penalty / Jail | Section 61(1) Punjab Excise Act, 1914: up to 3 years imprisonment and fines |  |
 | `app/about/page.tsx` | 157 | Act / Rule | and on counting days (Section 135C covers the 48-hour period; counting-day bans come from separate orders) |  |
+| `lib/state-matrix-data.ts` | 474 | Rupee Amount | ~₹20 to ₹50 personal tourist transit permit fee (Goa Excise Department) |  |
+| `lib/state-matrix-data.ts` | 474 | Possession / Limit | up to two sealed 750ml bottles of Indian-Made Foreign Liquor (IMFL) out of Goa |  |
+| `lib/state-matrix-data.ts` | 474 | Act / Rule | Karnataka Excise Act (Sections 32 & 34) |  |
+| `lib/state-matrix-data.ts` | 474 | Act / Rule | Maharashtra Prohibition Act, 1949 |  |
+| `lib/state-matrix-data.ts` | 474 | Border / Checkpost | border checkposts near Majali (Karwar), Banda, and Chorla Ghat |  |

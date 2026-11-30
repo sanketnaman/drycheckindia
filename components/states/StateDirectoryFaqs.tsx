@@ -14,7 +14,7 @@ export default function StateDirectoryFaqs() {
           Frequently Asked Questions on Indian State Liquor Laws &amp; Interstate Travel
         </h2>
         <p className="text-xs sm:text-sm text-neutral-400 mt-1 max-w-3xl leading-relaxed">
-          Authoritative answers to the most common questions regarding alcohol carrying limits across state borders,
+          Answers to the most common questions regarding alcohol carrying limits across state borders,
           minimum drinking ages, DGCA domestic flight rules, and theka timings.
         </p>
       </div>
