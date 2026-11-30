@@ -76,10 +76,10 @@ function renderStateCards(list: DryStateItem[], dateSlug?: string) {
           );
         })}
       </div>
-      {extraCount > 0 && dateSlug && (
+      {extraCount > 0 && (
         <div className="mt-2.5 text-right">
           <Link
-            href={`/dry-days/${dateSlug}`}
+            href={dateSlug ? `/dry-days/${dateSlug}` : '/states'}
             className="text-xs font-medium text-amber-400 hover:underline"
           >
             +{extraCount} more

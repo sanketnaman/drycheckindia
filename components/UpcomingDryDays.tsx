@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CalendarDays, ChevronRight, Globe } from 'lucide-react';
-import { DryDayEntry, getEntryStatusLabel, getStateBySlug } from '@/lib/dryday';
+import { DryDayEntry, getEntryStatusLabel, getStateBySlug, isDatePageIndexable } from '@/lib/dryday';
 
 interface GroupedDryDay {
   date: string;
@@ -30,11 +30,11 @@ function uniqueStateNames(entries: DryDayEntry[]): string[] {
 function StateSummaryLine({
   prefix,
   names,
-  dateSlug,
+  targetHref,
 }: {
   prefix: string;
   names: string[];
-  dateSlug: string;
+  targetHref: string;
 }) {
   const visible = names.slice(0, 8);
   const extraCount = names.length - visible.length;
@@ -45,7 +45,7 @@ function StateSummaryLine({
         <>
           {' '}
           <Link
-            href={`/dry-days/${dateSlug}`}
+            href={targetHref}
             className="text-amber-400 hover:underline font-medium"
           >
             +{extraCount} more
@@ -100,6 +100,12 @@ export default function UpcomingDryDays({
             const primaryStatusLabel = primaryEntry
               ? getEntryStatusLabel(primaryEntry.status)
               : 'Official order';
+            const uniqueStatesForDate = uniqueStateNames(group.entries);
+            const targetHref = isDatePageIndexable(group.date)
+              ? `/dry-days/${group.slug}`
+              : uniqueStatesForDate.length === 1
+                ? `/india/${group.entries[0].state}`
+                : '/states';
 
             return (
               <div
@@ -149,13 +155,13 @@ export default function UpcomingDryDays({
                           <StateSummaryLine
                             prefix={`Dry day in ${confirmedNames.length} ${confirmedNames.length === 1 ? 'state' : 'states'}`}
                             names={confirmedNames}
-                            dateSlug={group.slug}
+                            targetHref={targetHref}
                           />
                           {expectedNames.length > 0 && (
                             <StateSummaryLine
                               prefix={`Expected, not yet announced (${expectedNames.length})`}
                               names={expectedNames}
-                              dateSlug={group.slug}
+                              targetHref={targetHref}
                             />
                           )}
                         </>
@@ -163,7 +169,7 @@ export default function UpcomingDryDays({
                         <StateSummaryLine
                           prefix={`Expected in ${expectedNames.length} ${expectedNames.length === 1 ? 'state' : 'states'} (not yet announced)`}
                           names={expectedNames}
-                          dateSlug={group.slug}
+                          targetHref={targetHref}
                         />
                       )}
                     </div>
@@ -172,7 +178,7 @@ export default function UpcomingDryDays({
 
                 <div className="flex items-center justify-end pt-2 md:pt-0 border-t md:border-t-0 border-neutral-800/60">
                   <Link
-                    href={`/dry-days/${group.slug}`}
+                    href={targetHref}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-amber-400 hover:text-white bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-colors min-h-[44px]"
                   >
                     <span>View all states</span>

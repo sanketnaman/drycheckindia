@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllStates, StateInfo, getStateExciseTimings } from '@/lib/dryday';
+import { getPublishedGuides, isPastEventGuide } from '@/lib/guides';
 import { getStateExciseProfile } from '@/lib/state-excise-profiles';
 import JsonLd from '@/components/JsonLd';
 import AdSlot from '@/components/AdSlot';
@@ -229,6 +230,27 @@ export default function StatesIndexPage() {
 
         {/* 5. Authoritative FAQs on State Liquor Laws */}
         <StateDirectoryFaqs />
+
+        {/* 6. State Dry Day Guides */}
+        <section className="mt-14 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 sm:p-6">
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-4">
+            State Dry Day Guides
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {getPublishedGuides()
+              .filter((g) => !isPastEventGuide(g.slug))
+              .map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800 bg-neutral-950/70 p-3.5 text-xs sm:text-sm font-medium text-neutral-200 hover:border-amber-500/50 hover:text-white transition-colors"
+                >
+                  <span>{guide.title}</span>
+                  <ChevronRight className="h-4 w-4 text-amber-400 shrink-0" />
+                </Link>
+              ))}
+          </div>
+        </section>
 
         {/* Informational Constitutional Context Box */}
         <section className="mt-14 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 text-xs text-neutral-400 space-y-3 leading-relaxed">

@@ -16,6 +16,7 @@ import {
   getStatusHeadline,
   getStatusEnglish,
   formatDateDisplay,
+  isDatePageIndexable,
   dateToSlug,
   SITE_URL,
   type PublicStatus,
@@ -124,7 +125,7 @@ export default async function HomePage() {
         <DryStateList
           title="Dry Today In:"
           dateDisplay={formattedToday}
-          dateSlug={dateToSlug(todayIST)}
+          dateSlug={isDatePageIndexable(todayIST, todayIST) ? dateToSlug(todayIST) : undefined}
           items={dryStatesToday}
           datasetEmpty={datasetEmpty}
           emptyMessage={listEmptyMessage}
@@ -133,7 +134,7 @@ export default async function HomePage() {
         <DryStateList
           title="Dry Tomorrow In:"
           dateDisplay={formattedTomorrow}
-          dateSlug={dateToSlug(tomorrowIST)}
+          dateSlug={isDatePageIndexable(tomorrowIST, todayIST) ? dateToSlug(tomorrowIST) : undefined}
           items={dryStatesTomorrow}
           datasetEmpty={datasetEmpty}
           emptyMessage={listEmptyMessage}
