@@ -170,4 +170,41 @@ States archived: **36** | Total saved claims: **47**
 - **h1Title**: Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules
 - **metaDescription**: Official Karnataka dry days 2026 calendar. Check Kannada Rajyotsava (1 Nov) closure rules, Bengaluru pub timings, CL-2 retail hours, and Hubballi/Mysuru excise orders.
 
+## Step 8B Part 2: Removed guide metadata claims (2026-11-30)
+
+### kerala-dry-days-2026
+- **metaDescription**: Official Kerala dry day dates for 2026, 1st of every month BEVCO closures under Foreign Liquor Rule 7A, Assembly election gazette restrictions, and store operating hours.
+- **FAQ (Q7)**: Beyond election-specific orders, Kerala observes standing dry days on the 1st day of every English calendar month under Rule 7A of the Foreign Liquor Rules and state Abkari policy, alongside national holidays (Republic Day, Independence Day, Gandhi Jayanti) and state commemorations like Sree Narayana Guru Jayanti and Samadhi.
+
+### delhi-dry-days-2026
+- **excerpt**: Official guide to Delhi dry days in 2026, covering standing excise gazette closures (Republic Day, Independence Day, Gandhi Jayanti, Diwali, Guru Nanak Jayanti), government vend hours (10 AM–10 PM), Gurugram/Noida cross-border transit rules, and legal drinking age 21.
+- **FAQ (Q1)**: Standard mandatory gazetted dry days in Delhi include 26 January (Republic Day), 15 August (Independence Day), 2 October (Gandhi Jayanti), Diwali, and Guru Nanak Jayanti, alongside election notification closures.
+
+### maharashtra-dry-days-2026
+- **metaDescription**: Official Maharashtra dry days 2026 calendar. Check Mumbai & Pune festival closures (Kartiki Ekadashi, Ganpati Visarjan), dry districts (Wardha, Gadchiroli), and bar timings.
+- **excerpt**: Comprehensive guide to Maharashtra dry days in 2026, detailing Mumbai & Pune retail timings (10 AM–10:30 PM), major religious closures (Kartiki Ekadashi on 20 Nov, Ashadi Ekadashi, Ganpati Visarjan), total prohibition in Wardha & Gadchiroli districts, and Bombay Prohibition Act rules.
+- **FAQ (Q1)**: Key recurring dry days include 26 January, 1 May (Maharashtra Day), 15 August, 2 October, Ashadi Ekadashi, Kartiki Ekadashi, and Anant Chaturdashi (Ganpati Visarjan).
+- **FAQ (Q2)**: Kartiki Ekadashi marks the conclusion of the holy Pandharpur Wari pilgrimage dedicated to Lord Vitthal. The Government of Maharashtra and State Excise Department mandate a statewide dry day on this auspicious date, closing all retail wine shops, beer bars, and permit rooms across all revenue districts.
+- **FAQ (Q3)**: No. Anant Chaturdashi (the final day of Ganesh Visarjan) is an official mandatory 24-hour dry day throughout Maharashtra. In cities like Mumbai, Pune, Thane, and Nashik, all licensed retail stores and permit rooms remain closed during immersion processions to maintain public order.
+
+### rajasthan-dry-days-2026
+- **excerpt**: Authoritative guide to Rajasthan dry days in 2026, detailing the strict statewide 8:00 PM wine shop closing rule, annual gazetted festival closures (Mahavir Jayanti, Dussehra, Diwali), city-specific rules for Jaipur, Jodhpur, Udaipur, and Mount Abu tourist zones.
+- **FAQ (Q2)**: Major recurring dry days include 26 January, 30 January (Shaheed Diwas), Mahavir Jayanti, Independence Day (15 August), Gandhi Jayanti (2 October), Dussehra, and Diwali.
+
+### west-bengal-dry-days-2026
+- **metaDescription**: Official West Bengal dry days calendar 2026. Kolkata wine shop & bar timings, December/Christmas party rules, BEVCO regulations, and Bijoya Dashami dry dates.
+- **excerpt**: Complete legal guide to West Bengal alcohol laws and dry days in 2026. Discover mandatory state gazette dry dates, Kolkata retail shop and late-night bar timings, December and Christmas operating rules, BEVCO regulations, and Bihar border transit warnings.
+- **FAQ (Q1)**: Standard mandatory statutory dry days in West Bengal are among the lowest in India, limited to Republic Day (26 January), Independence Day (15 August), Mahatma Gandhi Jayanti (2 October), Muharram, and Bijoya Dashami (idol immersion hours).
+- **FAQ (Q2)**: No, Christmas (25 December) is NOT a dry day in West Bengal or Kolkata.
+- **FAQ (Q3)**: No, New Year's Eve (31 December) and New Year's Day (1 January) are strictly regular trading days in West Bengal.
+- **FAQ (Q4)**: Yes, retail wine shops and bars remain completely open throughout the peak days of Durga Puja (Maha Saptami, Maha Ashtami, and Maha Navami) across Kolkata and West Bengal. The only dry restriction is notified on Bijoya Dashami (Dussehra), where liquor sales are prohibited either from 4:00 PM onwards or for the designated idol immersion window under local police commissionerate circulars.
+
+### goa-dry-days-and-liquor-rules
+- **FAQ (Q1)**: Goa has only 3 standing gazetted dry days each year: Republic Day (26 January), Independence Day (15 August), and Gandhi Jayanti (2 October), alongside temporary election curfews.
+- **FAQ (Q8)**: Yes, retail stores, beach shacks, and night lounges in North and South Goa are completely open on both Christmas (25 Dec) and New Year (31 Dec & 1 Jan).
+
+### punjab-dry-days-and-liquor-timings
+- **FAQ (Q3)**: Yes, Guru Nanak Jayanti (Prakash Parv) is a full statewide dry day across Punjab. All retail vends, bars, and commercial hospitality counters are closed for 24 hours.
+- **FAQ (Q6)**: Yes, the Punjab Government frequently notifies 23 March as a gazetted dry day in homage to Shaheed Bhagat Singh, Rajguru, and Sukhdev.
+
 

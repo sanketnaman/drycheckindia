@@ -81,16 +81,16 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: 'kerala-dry-days-2026',
-    title: 'Kerala Dry Days 2026: Official Dates, Election Restrictions and Rules',
-    h1Title: 'Kerala Dry Days 2026: Official Dates, Election Restrictions and Rules',
+    title: 'Kerala Dry Days 2026: Dates, Election Restrictions and Rules',
+    h1Title: 'Kerala Dry Days 2026: Dates, Election Restrictions and Rules',
     seoTitle: 'Kerala Dry Days 2026: Dates, 1st-of-Month Rule',
     metaDescription:
-      'Official Kerala dry day dates for 2026, 1st of every month BEVCO closures under Foreign Liquor Rule 7A, Assembly election gazette restrictions, and store operating hours.',
+      'Kerala dry day dates for 2026, Assembly election restrictions, and store operating hours. Check the Kerala calendar.',
     stateSlug: 'kerala',
     stateName: 'Kerala',
     region: 'South',
     excerpt:
-      'An exhaustive analysis of Kerala Government Order G.O.(Rt)No.332/2026/TAXES governing alcohol sales restrictions during the 2026 Legislative Assembly election, covering polling closures, counting day rules, hotel/club bans, and official verification steps.',
+      'An exhaustive analysis of Kerala Government Order G.O.(Rt)No.332/2026/TAXES governing alcohol sales restrictions during the 2026 Legislative Assembly election, covering polling closures, counting day rules, hotel/club bans, and verification steps.',
     primaryKeywords: [
       'Kerala dry days 2026',
       'Kerala dry day list 2026',
@@ -140,7 +140,7 @@ export const GUIDES: Guide[] = [
         documentNumber: 'G.O.(Rt)No.332/2026/TAXES',
         datePublished: '2026-03-19',
         claimSupported:
-          'Authoritative state government order mandating dry days for the 48 hours ending with poll conclusion on 09.04.2026, counting day on 04.05.2026, and re-polls; specifies bans across retail outlets, star hotels, clubs, and private storage.',
+          'State government order for dry days during the 48 hours ending with poll conclusion on 09.04.2026, counting day on 04.05.2026, and re-polls; specifies bans across retail outlets, star hotels, clubs, and private storage.',
       },
       {
         title: 'Section 135C, Representation of the People Act, 1951 (Dry day on polling day in polling area)',
@@ -157,7 +157,7 @@ export const GUIDES: Guide[] = [
         documentNumber: 'Letter No. 576/14/2026/EPS dated 16.03.2026 & Press Note ECI/PN/029/2026',
         datePublished: '2026-03-16',
         claimSupported:
-          'ECI communication directing the State Government of Kerala to declare statutory dry days for 48 hours prior to poll closure and on the date of counting of votes.',
+          'ECI communication directing the State Government of Kerala to declare dry days for 48 hours prior to poll closure and on the date of counting of votes.',
       },
       {
         title: 'Chief Electoral Officer, Kerala Election Communication',
@@ -166,21 +166,21 @@ export const GUIDES: Guide[] = [
         documentNumber: 'Letter No. EL3/65/2026-ELEC dated 16.03.2026',
         datePublished: '2026-03-16',
         claimSupported:
-          'Official transmission of ECI directives to the Government of Kerala Taxes Department for statutory gazetting.',
+          'Transmission of ECI directives to the Government of Kerala Taxes Department.',
       },
       {
         title: 'Kerala Abkari Act (1 of 1077 M.E.) & Foreign Liquor Rules',
         organization: 'Excise Department, Government of Kerala',
         url: 'https://excise.kerala.gov.in',
         claimSupported:
-          'Statutory framework governing state liquor monopolies (BEVCO/Consumerfed), FL-3/FL-4A licensing, and standard recurring dry days (such as the 1st of every calendar month under Rule 7A).',
+          'Framework governing state liquor monopolies (BEVCO/Consumerfed) and FL-3/FL-4A licensing.',
       },
     ],
     faqs: [
       {
         question: 'Was Kerala under an election-related dry-day order in 2026?',
         answer:
-          'Yes. Under Government Order G.O.(Rt)No.332/2026/TAXES dated 19 March 2026, issued by the Taxes (A) Department by order of the Governor, Kerala declared statutory dry days for the 2026 Legislative Assembly election covering the 48 hours ending with poll conclusion on 9 April 2026 and the full counting day on 4 May 2026.',
+          'Yes. Under Government Order G.O.(Rt)No.332/2026/TAXES dated 19 March 2026, issued by the Taxes (A) Department by order of the Governor, Kerala declared dry days for the 2026 Legislative Assembly election covering the 48 hours ending with poll conclusion on 9 April 2026 and the full counting day on 4 May 2026.',
       },
       {
         question: 'What were the exact polling and counting dates covered by the order?',
@@ -195,7 +195,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Did the order prohibit alcohol in star hotels, private clubs, and restaurants?',
         answer:
-          'Yes. Paragraph 4 of the order explicitly directed that non-proprietary clubs, star hotels, and restaurants—even if holding valid excise licenses for possession and supply of liquor (such as FL-3 or FL-4A licenses)—were strictly prohibited from serving or selling liquor to anyone during the mandated periods.',
+          'Yes. Paragraph 4 of the order explicitly directed that non-proprietary clubs, star hotels, and restaurants—even if holding valid excise licenses for possession and supply of liquor (such as FL-3 or FL-4A licenses)—were prohibited from serving or selling liquor to anyone during the restricted periods.',
       },
       {
         question: 'Does this historical election order confirm whether today is a dry day in Kerala?',
@@ -205,12 +205,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Where can I find and verify the original Kerala Government dry-day order?',
         answer:
-          'The original order (G.O.(Rt)No.332/2026/TAXES) is officially hosted in PDF format by the Chief Electoral Officer, Kerala at https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/government-orders/go-dry-day.pdf.',
+          'The original order (G.O.(Rt)No.332/2026/TAXES) is hosted in PDF format by the Chief Electoral Officer, Kerala at https://www.ceo.kerala.gov.in/ceokerala/pdf/govt_orders/legislative-assembly-2026/government-orders/go-dry-day.pdf.',
       },
       {
-        question: 'Why does Kerala observe regular dry days on the 1st of every calendar month?',
+        question: 'Does Kerala close liquor outlets on the 1st of every month?',
         answer:
-          'Beyond election-specific orders, Kerala observes standing dry days on the 1st day of every English calendar month under Rule 7A of the Foreign Liquor Rules and state Abkari policy, alongside national holidays (Republic Day, Independence Day, Gandhi Jayanti) and state commemorations like Sree Narayana Guru Jayanti and Samadhi.',
+          'Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar for listed dates.',
       },
     ],
     relatedStateSlug: 'kerala',
@@ -324,16 +324,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'delhi-dry-days-2026',
-    title: 'Delhi Dry Days 2026: Official Calendar, Theka Timings & NCR (Gurugram/Noida) Rules',
-    h1Title: 'Delhi Dry Days 2026: Official Calendar, Theka Timings & NCR (Gurugram/Noida) Rules',
+    title: 'Delhi Dry Days 2026: Calendar, Timings & NCR Rules',
+    h1Title: 'Delhi Dry Days 2026: Calendar, Theka Timings & NCR Rules',
     seoTitle: 'Delhi Dry Days 2026: Calendar & Theka Timings',
     metaDescription:
-      'Complete Delhi dry days 2026 calendar & excise department rules. Check festival closures, 10 AM–10 PM retail theka timings, and Gurugram/Noida border transit limits.',
+      'Delhi dry days 2026 calendar & excise department rules. Check 10 AM–10 PM retail theka timings and Gurugram/Noida border transit limits.',
     stateSlug: 'delhi',
     stateName: 'Delhi',
     region: 'North',
     excerpt:
-      'Official guide to Delhi dry days in 2026, covering standing excise gazette closures (Republic Day, Independence Day, Gandhi Jayanti, Diwali, Guru Nanak Jayanti), government vend hours (10 AM–10 PM), Gurugram/Noida cross-border transit rules, and legal drinking age 21.',
+      'Guide to Delhi dry days in 2026, covering government vend hours (10 AM–10 PM), Gurugram/Noida cross-border transit rules, and legal drinking age 21.',
     primaryKeywords: [
       'delhi dry days 2026',
       'dry day in delhi tomorrow',
@@ -364,7 +364,7 @@ export const GUIDES: Guide[] = [
         organization: 'Excise Department, Government of NCT of Delhi',
         url: 'https://excise.delhi.gov.in/notifications',
         claimSupported:
-          'Authoritative statutory dry day notifications, annual holiday gazette lists, L-1/L-2 retail vend licensing guidelines, and operating timings across the National Capital Territory of Delhi.',
+          'Dry day notifications, annual holiday lists, L-1/L-2 retail vend licensing guidelines, and operating timings across the National Capital Territory of Delhi.',
       },
       {
         title: 'Delhi Excise Act, 2009 (Delhi Act 07 of 2010)',
@@ -372,24 +372,24 @@ export const GUIDES: Guide[] = [
         url: 'https://delhi.gov.in',
         documentNumber: 'Act No. 07 of 2010',
         claimSupported:
-          'Statutory framework establishing statutory legal drinking age (21 years), personal possession allowances (up to 9 litres of IMFL and 18 litres of beer/wine), and Section 33 penalties for unlawful interstate transport from Haryana/UP without permit.',
+          'Framework establishing legal drinking age (21 years), personal possession allowances (up to 9 litres of IMFL and 18 litres of beer/wine), and Section 33 penalties for unlawful interstate transport from Haryana/UP without permit.',
       },
     ],
     faqs: [
       {
         question: 'Is tomorrow a dry day in Delhi?',
         answer:
-          'To verify if tomorrow is a dry day in Delhi, check our real-time IST tracker at https://drycheck.in/india/delhi. Standard mandatory gazetted dry days in Delhi include 26 January (Republic Day), 15 August (Independence Day), 2 October (Gandhi Jayanti), Diwali, and Guru Nanak Jayanti, alongside election notification closures.',
+          'To verify if tomorrow is a dry day in Delhi, check our real-time IST tracker at https://drycheck.in/india/delhi. Check the Delhi calendar for listed dates.',
       },
       {
         question: 'What are the normal theka and wine shop timings in Delhi?',
         answer:
-          'Licensed retail liquor vends operated by Delhi government corporations (DTTDC, DSIIDC, DCCWS, and DSCSC) operate strictly from 10:00 AM to 10:00 PM throughout the week, except on declared statutory dry days.',
+          'Licensed retail liquor vends operated by Delhi government corporations (DTTDC, DSIIDC, DCCWS, and DSCSC) operate strictly from 10:00 AM to 10:00 PM throughout the week, except on declared dry days.',
       },
       {
         question: 'Are bars and restaurants open in Delhi on dry days?',
         answer:
-          'On gazetted dry days, sale and service of alcohol is strictly prohibited in standalone bars, clubs, and dining restaurants (L-17/L-18 licenses). However, licensed bars located within luxury star-rated hotels (such as 4-star and 5-star properties holding valid excise permits) are occasionally permitted to serve in-house resident guests depending on specific excise orders.',
+          'On declared dry days, sale and service of alcohol is prohibited in standalone bars, clubs, and dining restaurants (L-17/L-18 licenses). However, licensed bars located within luxury star-rated hotels (such as 4-star and 5-star properties holding valid excise permits) are occasionally permitted to serve in-house resident guests depending on specific excise orders.',
       },
       {
         question: 'Can I legally bring alcohol from Gurugram (Haryana) into Delhi on a dry day?',
@@ -399,7 +399,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'What is the legal drinking age in Delhi?',
         answer:
-          'The statutory legal drinking age in the National Capital Territory of Delhi is 21 years. Retail vends and licensed bars are legally prohibited from selling or serving alcohol to any individual below 21 years of age.',
+          'The legal drinking age in the National Capital Territory of Delhi is 21 years. Retail vends and licensed bars are legally prohibited from selling or serving alcohol to any individual below 21 years of age.',
       },
       {
         question: 'Which areas and localities of Delhi NCR are covered under these rules?',
@@ -411,16 +411,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'maharashtra-dry-days-2026',
-    title: 'Maharashtra Dry Days 2026: Mumbai & Pune Calendar, Local Bans & Festival Rules',
-    h1Title: 'Maharashtra Dry Days 2026: Mumbai & Pune Calendar, Local Bans & Festival Rules',
+    title: 'Maharashtra Dry Days 2026: Mumbai & Pune Calendar & Rules',
+    h1Title: 'Maharashtra Dry Days 2026: Mumbai & Pune Calendar, Local Bans & Rules',
     seoTitle: 'Maharashtra Dry Days 2026: Dates, Rules & Timings',
     metaDescription:
-      'Official Maharashtra dry days 2026 calendar. Check Mumbai & Pune festival closures (Kartiki Ekadashi, Ganpati Visarjan), dry districts (Wardha, Gadchiroli), and bar timings.',
+      'Maharashtra dry days 2026 calendar. Check Mumbai & Pune rules, dry districts (Wardha, Gadchiroli), and bar timings.',
     stateSlug: 'maharashtra',
     stateName: 'Maharashtra',
     region: 'West',
     excerpt:
-      'Comprehensive guide to Maharashtra dry days in 2026, detailing Mumbai & Pune retail timings (10 AM–10:30 PM), major religious closures (Kartiki Ekadashi on 20 Nov, Ashadi Ekadashi, Ganpati Visarjan), total prohibition in Wardha & Gadchiroli districts, and Bombay Prohibition Act rules.',
+      'Comprehensive guide to Maharashtra dry days in 2026, detailing Mumbai & Pune retail timings (10 AM–10:30 PM), prohibition in Wardha & Gadchiroli districts, and Maharashtra Prohibition Act rules.',
     primaryKeywords: [
       'maharashtra dry days 2026',
       'tomorrow is dry day in maharashtra',
@@ -453,7 +453,7 @@ export const GUIDES: Guide[] = [
         organization: 'State Excise Department, Government of Maharashtra',
         url: 'https://stateexcise.maharashtra.gov.in',
         claimSupported:
-          'Official calendar of gazetted dry days in Maharashtra, including Ashadi Ekadashi, Kartiki Ekadashi, Ganpati Visarjan, and FL-I/FL-II liquor license operating frameworks.',
+          'Holiday dry-day schedules in Maharashtra and FL-I/FL-II liquor license operating frameworks.',
       },
       {
         title: 'Maharashtra Prohibition Act, 1949 (Bombay Act XXV of 1949)',
@@ -461,24 +461,24 @@ export const GUIDES: Guide[] = [
         url: 'https://bombayhighcourt.nic.in',
         documentNumber: 'Bombay Act XXV of 1949',
         claimSupported:
-          'Statutory foundation governing alcohol possession permits, legal drinking age (21 for mild beer/wine, 25 for hard spirits), and district-level total statutory prohibition in Wardha and Gadchiroli.',
+          'Framework governing alcohol possession permits, legal drinking age (21 for mild beer/wine, 25 for hard spirits), and district-level restrictions in Wardha and Gadchiroli.',
       },
     ],
     faqs: [
       {
         question: 'Is tomorrow a dry day in Maharashtra (Mumbai/Pune)?',
         answer:
-          'To check if tomorrow is a dry day across Mumbai, Pune, Nagpur, or anywhere in Maharashtra, visit DryCheck India\'s live tracker at https://drycheck.in/india/maharashtra. Key recurring dry days include 26 January, 1 May (Maharashtra Day), 15 August, 2 October, Ashadi Ekadashi, Kartiki Ekadashi, and Anant Chaturdashi (Ganpati Visarjan).',
+          'To check if tomorrow is a dry day across Mumbai, Pune, Nagpur, or anywhere in Maharashtra, visit DryCheck India\'s live tracker at https://drycheck.in/india/maharashtra. Check the Maharashtra calendar for listed dates.',
       },
       {
-        question: 'Why is Kartiki Ekadashi (20 November 2026) a dry day in Maharashtra?',
+        question: 'How are religious festival dry days decided in Maharashtra?',
         answer:
-          'Kartiki Ekadashi marks the conclusion of the holy Pandharpur Wari pilgrimage dedicated to Lord Vitthal. The Government of Maharashtra and State Excise Department mandate a statewide dry day on this auspicious date, closing all retail wine shops, beer bars, and permit rooms across all revenue districts.',
+          'Festival dry days in Maharashtra are notified by the State Excise Department and District Collectors. Check the Maharashtra calendar for listed dates.',
       },
       {
-        question: 'Are wine shops and bars open on Ganpati Visarjan in Mumbai and Pune?',
+        question: 'Are wine shops and bars open during Ganesh Visarjan in Mumbai and Pune?',
         answer:
-          'No. Anant Chaturdashi (the final day of Ganesh Visarjan) is an official mandatory 24-hour dry day throughout Maharashtra. In cities like Mumbai, Pune, Thane, and Nashik, all licensed retail stores and permit rooms remain closed during immersion processions to maintain public order.',
+          'Local excise and district orders determine closures during Anant Chaturdashi (Ganesh Visarjan). Check the Maharashtra calendar for listed dates.',
       },
       {
         question: 'What are the standard liquor store and bar operating hours in Maharashtra?',
@@ -486,9 +486,9 @@ export const GUIDES: Guide[] = [
           'In major urban areas like Mumbai, Pune, Thane, and Navi Mumbai, licensed retail wine shops (FL-BR-II) generally operate from 10:00 AM to 10:30 PM (country liquor vends close by 10:00 PM). Licensed permit rooms and bars operate from 11:00 AM to 1:30 AM, subject to municipal corporation permissions.',
       },
       {
-        question: 'Which districts in Maharashtra enforce total statutory prohibition?',
+        question: 'Which districts in Maharashtra enforce district-level prohibition?',
         answer:
-          'Wardha and Gadchiroli districts in Maharashtra are under complete statutory prohibition. Alcohol cannot be sold, purchased, transported, or possessed anywhere in Wardha (the historic home of Mahatma Gandhi\'s Sevagram and Acharya Vinoba Bhave\'s ashram) or Gadchiroli. In Chandrapur, prohibition was previously enacted in 2015 but lifted in 2021 by the state cabinet.',
+          'Wardha and Gadchiroli districts in Maharashtra are under district-level prohibition. Alcohol cannot be sold, purchased, transported, or possessed anywhere in Wardha (the historic home of Mahatma Gandhi\'s Sevagram and Acharya Vinoba Bhave\'s ashram) or Gadchiroli. In Chandrapur, prohibition was previously enacted in 2015 but lifted in 2021 by the state cabinet.',
       },
       {
         question: 'What is the legal drinking age in Maharashtra and is a permit required?',
@@ -498,7 +498,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Which major cities in Maharashtra are covered under these excise rules?',
         answer:
-          'Statewide excise rules and gazetted dry days apply uniformly across Mumbai, Pune, Nagpur, Nashik, Thane, Kalyan-Dombivli, Navi Mumbai, Chhatrapati Sambhajinagar, Amravati, Kolhapur, and Solapur.',
+          'Statewide excise rules and dry day orders apply uniformly across Mumbai, Pune, Nagpur, Nashik, Thane, Kalyan-Dombivli, Navi Mumbai, Chhatrapati Sambhajinagar, Amravati, Kolhapur, and Solapur.',
       },
     ],
     relatedStateSlug: 'maharashtra',
@@ -592,16 +592,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'rajasthan-dry-days-2026',
-    title: 'Rajasthan Dry Days 2026: Official Dates, 8 PM Theka Rules & City List',
-    h1Title: 'Rajasthan Dry Days 2026: Official Dates, 8 PM Theka Rules & City List',
+    title: 'Rajasthan Dry Days 2026: Dates, 8 PM Rules & City List',
+    h1Title: 'Rajasthan Dry Days 2026: Dates, 8 PM Theka Rules & City List',
     seoTitle: 'Rajasthan Dry Days 2026: Dates & 8 PM Theka Rules',
     metaDescription:
-      'Official Rajasthan dry days 2026 calendar & excise rules. Check Jaipur, Jodhpur, Udaipur closures, strict 8 PM wine shop closing timings, and Mount Abu tourist limits.',
+      'Rajasthan dry days 2026 calendar & excise rules. Check Jaipur, Jodhpur, Udaipur rules, 8 PM wine shop closing timings, and Mount Abu limits.',
     stateSlug: 'rajasthan',
     stateName: 'Rajasthan',
     region: 'North',
     excerpt:
-      'Authoritative guide to Rajasthan dry days in 2026, detailing the strict statewide 8:00 PM wine shop closing rule, annual gazetted festival closures (Mahavir Jayanti, Dussehra, Diwali), city-specific rules for Jaipur, Jodhpur, Udaipur, and Mount Abu tourist zones.',
+      'Guide to Rajasthan dry days in 2026, detailing the statewide 8:00 PM wine shop closing rule and city-specific rules for Jaipur, Jodhpur, Udaipur, and Mount Abu tourist zones.',
     primaryKeywords: [
       'dry day in rajasthan',
       'rajasthan dry day list 2026',
@@ -630,7 +630,7 @@ export const GUIDES: Guide[] = [
         organization: 'Excise Department, Government of Rajasthan',
         url: 'https://rajexcise.gov.in',
         claimSupported:
-          'Official calendar of annual gazetted dry days in Rajasthan, 8:00 PM mandatory retail shop closing rules, and licensing guidelines for retail shops and hotel bars.',
+          'Annual dry day notifications in Rajasthan, 8:00 PM retail shop closing rules, and licensing guidelines for retail shops and hotel bars.',
       },
       {
         title: 'Rajasthan Excise Act, 1950 (Act No. II of 1950)',
@@ -638,7 +638,7 @@ export const GUIDES: Guide[] = [
         url: 'https://kaanoon.com',
         documentNumber: 'Act No. 02 of 1950',
         claimSupported:
-          'Statutory foundation establishing legal drinking age (21 years), personal possession limits (12 bottles of IMFL/beer), and district-level dry day declaration powers of District Collectors.',
+          'Framework establishing legal drinking age (21 years), personal possession limits (12 bottles of IMFL/beer), and district-level dry day declaration powers of District Collectors.',
       },
     ],
     faqs: [
@@ -650,7 +650,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is today or tomorrow a dry day in Rajasthan (Jaipur, Jodhpur, Udaipur)?',
         answer:
-          'To verify today\'s or tomorrow\'s live status in Rajasthan, check DryCheck India\'s real-time tracker at https://drycheck.in/india/rajasthan. Major recurring dry days include 26 January, 30 January (Shaheed Diwas), Mahavir Jayanti, Independence Day (15 August), Gandhi Jayanti (2 October), Dussehra, and Diwali.',
+          'To verify today\'s or tomorrow\'s live status in Rajasthan, check DryCheck India\'s real-time tracker at https://drycheck.in/india/rajasthan. Check the Rajasthan calendar for listed dates.',
       },
       {
         question: 'Is Mount Abu a dry state or dry town in Rajasthan?',
@@ -660,7 +660,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Are bars open in heritage hotels and resorts in Rajasthan?',
         answer:
-          'Yes, licensed heritage hotels, luxury resorts, and standalone restaurants holding valid bar permits in Jaipur, Jodhpur, Udaipur, and Kota are permitted to serve liquor to dining guests until 11:00 PM (or 12:00 Midnight for special heritage permits). On statutory dry days, however, bar service is strictly closed.',
+          'Yes, licensed heritage hotels, luxury resorts, and standalone restaurants holding valid bar permits in Jaipur, Jodhpur, Udaipur, and Kota are permitted to serve liquor to dining guests until 11:00 PM (or 12:00 Midnight for special heritage permits). On declared dry days, however, bar service is closed.',
       },
       {
         question: 'What is the legal drinking age in Rajasthan?',
@@ -677,8 +677,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'dry-states-in-india-2026',
-    title: 'Dry States in India 2026: Complete List of Prohibition States vs Open States',
-    h1Title: 'Dry States in India 2026: Complete List of Prohibition States vs Open States',
+    title: 'Dry States in India 2026: Prohibition States vs Open States',
+    h1Title: 'Dry States in India 2026: Prohibition States vs Open States',
     seoTitle: 'Dry States in India 2026: Prohibition List & Rules',
     metaDescription:
       'Complete legal list of dry states in India 2026. Total prohibition in Bihar, Gujarat & Nagaland, restricted regimes in Mizoram & Lakshadweep, and open states.',
@@ -738,7 +738,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Which states in India are currently complete dry states?',
         answer:
-          'In India, 3 states enforce complete statutory alcohol prohibition: Gujarat (since 1960), Bihar (enacted in 2016), and Nagaland (enacted under NLTP Act 1989). Special restricted regimes apply in Mizoram and Lakshadweep (check local rules). In total-prohibition states, retail liquor sale is permanently banned 365 days a year.',
+          'In India, 3 states enforce total prohibition: Gujarat (since 1960), Bihar (enacted in 2016), and Nagaland (enacted under NLTP Act 1989). Special restricted regimes apply in Mizoram and Lakshadweep (check local rules). In total-prohibition states, retail liquor sale is permanently banned 365 days a year.',
       },
       {
         question: 'Is Uttarakhand a dry state?',
@@ -976,16 +976,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'west-bengal-dry-days-2026',
-    title: 'West Bengal Dry Days 2026: Official Dates, Kolkata Rules & December Guidelines',
-    h1Title: 'West Bengal Dry Days 2026: Official Dates, Kolkata Rules & December Guidelines',
+    title: 'West Bengal Dry Days 2026: Calendar & Kolkata Rules',
+    h1Title: 'West Bengal Dry Days 2026: Calendar, Kolkata Rules & Guidelines',
     seoTitle: 'West Bengal Dry Days 2026: Dates, Rules & Kolkata Timings',
     metaDescription:
-      'Official West Bengal dry days calendar 2026. Kolkata wine shop & bar timings, December/Christmas party rules, BEVCO regulations, and Bijoya Dashami dry dates.',
+      'West Bengal dry days calendar 2026. Kolkata wine shop & bar timings, December party rules, and BEVCO regulations.',
     stateSlug: 'west-bengal',
     stateName: 'West Bengal',
     region: 'East',
     excerpt:
-      'Complete legal guide to West Bengal alcohol laws and dry days in 2026. Discover mandatory state gazette dry dates, Kolkata retail shop and late-night bar timings, December and Christmas operating rules, BEVCO regulations, and Bihar border transit warnings.',
+      'Complete legal guide to West Bengal alcohol laws and dry days in 2026. Discover Kolkata retail shop and late-night bar timings, December operating rules, BEVCO regulations, and Bihar border transit warnings.',
     primaryKeywords: [
       'west bengal dry days 2026',
       'dry day in west bengal 2026',
@@ -1014,11 +1014,11 @@ export const GUIDES: Guide[] = [
     isHistorical: false,
     sources: [
       {
-        title: 'Directorate of Excise - Official Gazette & Dry Day Orders',
+        title: 'Directorate of Excise - Dry Day Orders',
         organization: 'Department of Finance, Government of West Bengal',
         url: 'https://excise.wb.gov.in',
         claimSupported:
-          'Authoritative statutory dry-day notifications declaring mandatory closures for retail Foreign Liquor (FL) off-shops, Country Spirit (CS) outlets, and commercial on-shops across West Bengal.',
+          'Dry-day notifications for retail Foreign Liquor (FL) off-shops, Country Spirit (CS) outlets, and commercial on-shops across West Bengal.',
       },
       {
         title: 'West Bengal State Beverages Corporation Limited (WBSBCL / BEVCO)',
@@ -1032,29 +1032,29 @@ export const GUIDES: Guide[] = [
         organization: 'West Bengal Legislative Assembly / Ministry of Law',
         url: 'https://wbexcise.gov.in',
         claimSupported:
-          'Statutory legal framework prescribing legal drinking age (21 years per Section 51), individual possession quotas (9L Foreign Liquor), licensing categories (Off-Shop vs On-Shop), and penalty provisions.',
+          'Legal framework prescribing legal drinking age (21 years per Section 51), individual possession quotas (9L Foreign Liquor), licensing categories (Off-Shop vs On-Shop), and penalty provisions.',
       },
     ],
     faqs: [
       {
         question: 'Is today a dry day in West Bengal / Kolkata?',
         answer:
-          'To check today\'s real-time legal status in Kolkata, Howrah, Siliguri, or anywhere in West Bengal, consult our live IST tracker at https://drycheck.in/india/west-bengal. Standard mandatory statutory dry days in West Bengal are among the lowest in India, limited to Republic Day (26 January), Independence Day (15 August), Mahatma Gandhi Jayanti (2 October), Muharram, and Bijoya Dashami (idol immersion hours).',
+          'To check today\'s real-time legal status in Kolkata, Howrah, Siliguri, or anywhere in West Bengal, consult our live IST tracker at https://drycheck.in/india/west-bengal. Check the West Bengal calendar for listed dates.',
       },
       {
         question: 'Is Christmas (25 December) a dry day in West Bengal?',
         answer:
-          'No, Christmas (25 December) is NOT a dry day in West Bengal or Kolkata. Retail wine shops (FL off-shops) operate regular excise hours from 12:00 PM to 10:00 PM. In Kolkata, dining establishments, clubs, and pubs around Park Street, Salt Lake, and New Town often enjoy special extended night operating hours sanctioned by the Excise Department.',
+          'No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Retail wine shops (FL off-shops) in West Bengal generally operate regular excise hours from 12:00 PM to 10:00 PM.',
       },
       {
         question: 'Is New Year\'s Eve (31 December) a dry day in Kolkata?',
         answer:
-          'No, New Year\'s Eve (31 December) and New Year\'s Day (1 January) are strictly regular trading days in West Bengal. Bars, lounges, clubs, and star hotels in Kolkata operate throughout the evening with late-closing permits (often permitted until 1:00 AM, 2:00 AM, or 4:00 AM under special festive license extensions).',
+          'No dry day is currently listed in our calendar for 31 Dec 2026 or 1 Jan 2027. Check your state calendar for updates. Bars, lounges, clubs, and star hotels in Kolkata generally operate with late-closing permits under festive license extensions.',
       },
       {
         question: 'Are wine shops and thekas open during Durga Puja in West Bengal?',
         answer:
-          'Yes, retail wine shops and bars remain completely open throughout the peak days of Durga Puja (Maha Saptami, Maha Ashtami, and Maha Navami) across Kolkata and West Bengal. The only dry restriction is notified on Bijoya Dashami (Dussehra), where liquor sales are prohibited either from 4:00 PM onwards or for the designated idol immersion window under local police commissionerate circulars.',
+          'Retail wine shops and bars generally remain open during Durga Puja, while local police commissionerate circulars may notify restrictions on Bijoya Dashami (Dussehra). Check the West Bengal calendar for listed dates.',
       },
       {
         question: 'What are the normal liquor shop and bar timings in West Bengal?',
@@ -1422,12 +1422,12 @@ export const GUIDES: Guide[] = [
     h1Title: 'Goa Dry Days & Liquor Rules 2026: Permits & Transit Limits',
     seoTitle: 'Goa Dry Days 2026: Permits & Transit Rules',
     metaDescription:
-      'Official Goa dry days list for 2026, 2-bottle tourist permit rules, Form 25 transit guidelines, flight baggage limits & border checkpost penalties.',
+      'Goa dry days list for 2026, 2-bottle tourist permit rules, Form 25 transit guidelines, flight baggage limits & border checkpost penalties.',
     stateSlug: 'goa',
     stateName: 'Goa',
     region: 'West',
     excerpt:
-      'Exhaustive guide to Goa’s standing dry days calendar, the mandatory 2-bottle liquor transit permit (Form 25), flight check-in baggage allowances under BCAS regulations, and severe border checkpost penalties along Maharashtra and Karnataka state lines.',
+      'Guide to Goa’s dry days calendar, the 2-bottle liquor transit permit (Form 25), flight check-in baggage allowances under BCAS regulations, and border checkpost penalties along Maharashtra and Karnataka state lines.',
     primaryKeywords: [
       'goa dry days 2026',
       'goa liquor permit',
@@ -1470,19 +1470,19 @@ export const GUIDES: Guide[] = [
         organization: 'State Excise Department, Government of Maharashtra',
         url: 'https://stateexcise.maharashtra.gov.in',
         claimSupported:
-          'Statutory penalties and vehicle impoundment for transporting non-duty paid Goa liquor across Patradevi/Banda checkposts.',
+          'Penalties and vehicle impoundment for transporting non-duty paid Goa liquor across Patradevi/Banda checkposts.',
       },
     ],
     faqs: [
       {
         question: 'How many dry days does Goa have in a year?',
         answer:
-          'Goa has only 3 standing gazetted dry days each year: Republic Day (26 January), Independence Day (15 August), and Gandhi Jayanti (2 October), alongside temporary election curfews.',
+          'Check the Goa calendar for listed dates, including national holidays and election curfews.',
       },
       {
         question: 'How many bottles of alcohol can I legally carry out of Goa?',
         answer:
-          'Under Goa Excise rules, a tourist holding an official Form 25 permit can carry a maximum of 2 bottles (up to 750ml each) of IMFL, foreign liquor, or wine.',
+          'Under Goa Excise rules, a tourist holding a Form 25 permit can carry a maximum of 2 bottles (up to 750ml each) of IMFL, foreign liquor, or wine.',
       },
       {
         question: 'How do I get a Goa liquor transport permit (Form 25)?',
@@ -1512,7 +1512,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Are liquor shops open in Goa on Christmas and New Year?',
         answer:
-          'Yes, retail stores, beach shacks, and night lounges in North and South Goa are completely open on both Christmas (25 Dec) and New Year (31 Dec & 1 Jan).',
+          'No dry day is currently listed in our calendar for 25 Dec 2026, 31 Dec 2026, or 1 Jan 2027. Check your state calendar for updates.',
       },
     ],
     relatedStateSlug: 'goa',
@@ -1530,12 +1530,12 @@ export const GUIDES: Guide[] = [
     h1Title: 'Punjab Dry Days & Liquor Timings 2026: Theka Rules',
     seoTitle: 'Punjab Dry Days 2026: Rules & Timings',
     metaDescription:
-      'Official Punjab dry days 2026 list, theka operating hours (9 AM–11 PM), Punjab Excise Act 1914 rules, L-2 vends & Chandigarh border transit quotas.',
+      'Punjab dry days 2026 list, theka operating hours (9 AM–11 PM), Punjab Excise Act 1914 rules, L-2 vends & Chandigarh border transit quotas.',
     stateSlug: 'punjab',
     stateName: 'Punjab',
     region: 'North',
     excerpt:
-      'Authoritative breakdown of Punjab’s retail liquor shop (theka) timings, L-2 and L-14A licenses under the Punjab Excise Act 1914, village panchayat prohibition powers under Section 26, standing religious dry days, and strict Chandigarh border smuggling penalties.',
+      'Breakdown of Punjab’s retail liquor shop (theka) timings, L-2 and L-14A licenses under the Punjab Excise Act 1914, village panchayat prohibition powers under Section 26, and Chandigarh border transit penalties.',
     primaryKeywords: [
       'punjab dry days 2026',
       'punjab theka timings',
@@ -1564,7 +1564,7 @@ export const GUIDES: Guide[] = [
         organization: 'Government of Punjab',
         url: 'https://excise.punjab.gov.in',
         claimSupported:
-          'Statutory operating hours (9:00 AM to 11:00 PM) for L-2 and L-14A retail vends in municipal corporation areas.',
+          'Operating hours (9:00 AM to 11:00 PM) for L-2 and L-14A retail vends in municipal corporation areas.',
       },
       {
         title: 'Punjab Excise Act, 1914 - Sections 29, 54 & 61 Enforcement Directives',
@@ -1578,24 +1578,24 @@ export const GUIDES: Guide[] = [
         organization: 'Government of Punjab',
         url: 'https://pbrdp.gov.in',
         claimSupported:
-          'Statutory powers of Gram Sabhas to pass resolutions banning retail liquor vends within village boundaries.',
+          'Powers of Gram Sabhas to pass resolutions banning retail liquor vends within village boundaries.',
       },
     ],
     faqs: [
       {
-        question: 'What are the official retail liquor shop (theka) timings in Punjab?',
+        question: 'What are the retail liquor shop (theka) timings in Punjab?',
         answer:
           'Under Punjab Excise Department rules, retail vends (L-2 for IMFL and L-14A for country liquor) in municipal corporations operate from 9:00 AM to 11:00 PM.',
       },
       {
         question: 'What is the legal drinking age in Punjab?',
         answer:
-          'Under Section 29 of the Punjab Excise Act, 1914, the statutory legal drinking age in Punjab is 25 years. Selling liquor to persons under 25 is an offense.',
+          'Under Section 29 of the Punjab Excise Act, 1914, the legal drinking age in Punjab is 25 years. Selling liquor to persons under 25 is an offense.',
       },
       {
-        question: 'Is Guru Nanak Jayanti a mandatory dry day in Punjab?',
+        question: 'How are festival dry days decided in Punjab?',
         answer:
-          'Yes, Guru Nanak Jayanti (Prakash Parv) is a full statewide dry day across Punjab. All retail vends, bars, and commercial hospitality counters are closed for 24 hours.',
+          'Festival dry days in Punjab are notified by the Punjab Excise Department. Check the Punjab calendar for listed dates.',
       },
       {
         question: 'Can I bring cheaper liquor from Chandigarh into Punjab?',
@@ -1610,12 +1610,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is Shaheed Bhagat Singh Martyrdom Day (23 March) a dry day in Punjab?',
         answer:
-          'Yes, the Punjab Government frequently notifies 23 March as a gazetted dry day in homage to Shaheed Bhagat Singh, Rajguru, and Sukhdev.',
+          'Local and state excise notifications determine dry days on 23 March. Check the Punjab calendar for listed dates.',
       },
       {
         question: 'Are thekas open in Mohali on Sundays?',
         answer:
-          'Yes, retail liquor stores in Mohali and across Punjab operate 7 days a week from 9:00 AM to 11:00 PM, closing only on gazetted dry days or election polling curfews.',
+          'Yes, retail liquor stores in Mohali and across Punjab operate 7 days a week from 9:00 AM to 11:00 PM, closing only on declared dry days or election polling curfews.',
       },
       {
         question: 'What are the personal possession limits for alcohol in Punjab?',
