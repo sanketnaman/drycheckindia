@@ -1,16 +1,8 @@
-'use client';
-
-import React, { useState } from 'react';
-import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
-import { STATE_DIRECTORY_FAQS, StateFaqItem } from '@/lib/state-matrix-data';
+import React from 'react';
+import { HelpCircle, ChevronDown } from 'lucide-react';
+import { STATE_DIRECTORY_FAQS } from '@/lib/state-matrix-data';
 
 export default function StateDirectoryFaqs() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
     <section className="mt-14 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-5 sm:p-7 backdrop-blur-sm">
       <div className="border-b border-neutral-800 pb-5">
@@ -28,28 +20,19 @@ export default function StateDirectoryFaqs() {
       </div>
 
       <div className="mt-6 divide-y divide-neutral-800/80">
-        {STATE_DIRECTORY_FAQS.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div key={idx} className="py-4">
-              <button
-                onClick={() => toggle(idx)}
-                className="w-full flex items-center justify-between text-left text-sm sm:text-base font-semibold text-neutral-200 hover:text-amber-400 transition-colors focus:outline-none"
-                aria-expanded={isOpen}
-              >
-                <span className="pr-4">{faq.question}</span>
-                <span className="shrink-0 text-neutral-400">
-                  {isOpen ? <ChevronUp className="h-4 w-4 text-amber-400" /> : <ChevronDown className="h-4 w-4" />}
-                </span>
-              </button>
-              {isOpen && (
-                <div className="mt-3 text-xs sm:text-sm text-neutral-300 leading-relaxed whitespace-pre-line pl-0.5">
-                  {faq.answer}
-                </div>
-              )}
+        {STATE_DIRECTORY_FAQS.map((faq, idx) => (
+          <details key={idx} open={idx === 0} className="group py-4">
+            <summary className="list-none cursor-pointer w-full flex items-center justify-between text-left text-sm sm:text-base font-semibold text-neutral-200 hover:text-amber-400 transition-colors focus:outline-none">
+              <span className="pr-4">{faq.question}</span>
+              <span className="shrink-0 text-neutral-400">
+                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180 group-open:text-amber-400" />
+              </span>
+            </summary>
+            <div className="mt-3 text-xs sm:text-sm text-neutral-300 leading-relaxed whitespace-pre-line pl-0.5">
+              {faq.answer}
             </div>
-          );
-        })}
+          </details>
+        ))}
       </div>
     </section>
   );
