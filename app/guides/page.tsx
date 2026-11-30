@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { getPublishedGuides, getGuideStateSummary } from '@/lib/guides';
+import { getPublishedGuides, getGuideStateSummary, isPastEventGuide } from '@/lib/guides';
 import GuideCard from '@/components/guides/GuideCard';
 import JsonLd from '@/components/JsonLd';
 import AdSlot from '@/components/AdSlot';
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesIndexPage() {
-  const publishedGuides = getPublishedGuides();
+  const publishedGuides = getPublishedGuides().filter((g) => !isPastEventGuide(g.slug));
   const stateSummary = getGuideStateSummary();
 
   const featuredGuide = publishedGuides.find((g) => g.slug === 'kerala-dry-days-2026') || publishedGuides[0];

@@ -507,10 +507,10 @@ export const GUIDES: Guide[] = [
   {
     slug: 'karnataka-dry-days-2026',
     title: 'Karnataka Dry Days 2026: Bengaluru Timings & Rules',
-    h1Title: 'Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules',
+    h1Title: 'Karnataka Dry Days 2026: Bengaluru Timings & Rules',
     seoTitle: 'Karnataka Dry Days 2026: Dates, Rules & Theka Timings',
     metaDescription:
-      'Official Karnataka dry days 2026 calendar. Check Kannada Rajyotsava (1 Nov) closure rules, Bengaluru pub timings, CL-2 retail hours, and Hubballi/Mysuru excise orders.',
+      'Karnataka dry days 2026 calendar. Check Bengaluru pub timings, CL-2 retail hours, and Hubballi/Mysuru excise orders.',
     stateSlug: 'karnataka',
     stateName: 'Karnataka',
     region: 'South',

@@ -821,38 +821,38 @@ export default async function StatePage({ params }: Props) {
                   href="/guides/kerala-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Learn more about Kerala&apos;s 2026 election dry-day order, including the official dates and restrictions
+                  Learn more about Kerala&apos;s 2026 election dry-day order, including the dates and restrictions
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'uttar-pradesh' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on upcoming festival closures, shop operating hours, and interstate limits, read our guide:{' '}
+                For detailed rules, shop operating hours, and interstate limits, read our guide:{' '}
                 <Link
                   href="/guides/uttar-pradesh-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Uttar Pradesh Dry Days 2026: Upcoming Dates, Rules &amp; Liquor Timings
+                  Uttar Pradesh Dry Days 2026: Dates, Rules &amp; Liquor Timings
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'delhi' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on standing dry days, 10 PM government vend timings, and Gurugram/Noida border transit limits, read our guide:{' '}
+                For detailed rules, 10 PM government vend timings, and Gurugram/Noida border transit limits, read our guide:{' '}
                 <Link
                   href="/guides/delhi-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Delhi Dry Days 2026: Official Calendar, Theka Timings &amp; NCR Rules
+                  Delhi Dry Days 2026: Calendar, Theka Timings &amp; NCR Rules
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'maharashtra' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed Mumbai and Pune festival closures, Kartiki Ekadashi, and Wardha/Gadchiroli prohibition rules, read our guide:{' '}
+                For detailed Mumbai and Pune rules and Wardha/Gadchiroli prohibition rules, read our guide:{' '}
                 <Link
                   href="/guides/maharashtra-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -864,36 +864,36 @@ export default async function StatePage({ params }: Props) {
             )}
             {state.slug === 'karnataka' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Kannada Rajyotsava (1 Nov), Bengaluru pub timings, and CL-2 retail hours, read our guide:{' '}
+                For detailed rules, Bengaluru pub timings, and CL-2 retail hours, read our guide:{' '}
                 <Link
                   href="/guides/karnataka-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings &amp; Rules
+                  Karnataka Dry Days 2026: Bengaluru Timings &amp; Rules
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'rajasthan' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on the strict 8 PM wine shop curfew, Jaipur/Jodhpur dates, and Mount Abu tourist limits, read our guide:{' '}
+                For detailed rules on the 8 PM wine shop curfew, Jaipur/Jodhpur dates, and Mount Abu tourist limits, read our guide:{' '}
                 <Link
                   href="/guides/rajasthan-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Rajasthan Dry Days 2026: Official Dates, 8 PM Theka Rules &amp; City List
+                  Rajasthan Dry Days 2026: Dates, 8 PM Theka Rules &amp; City List
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'gujarat' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For complete legal details on Gujarat visitor liquor permits, GIFT City dining rules, and national prohibition laws, read our guide:{' '}
+                For legal details on Gujarat visitor liquor permits, GIFT City dining rules, and national prohibition laws, read our guide:{' '}
                 <Link
                   href="/guides/dry-states-in-india-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Dry States in India 2026: Complete List of Prohibition States vs Open States
+                  Dry States in India 2026: Prohibition States vs Open States
                 </Link>
                 .
               </p>
@@ -905,26 +905,26 @@ export default async function StatePage({ params }: Props) {
                   href="/guides/dry-states-in-india-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Dry States in India 2026: Complete List of Prohibition States vs Open States
+                  Dry States in India 2026: Prohibition States vs Open States
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'west-bengal' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Kolkata retail shop timings, Durga Puja/Bijoya Dashami closures, and December/Christmas party rules, read our guide:{' '}
+                For detailed rules on Kolkata retail shop timings and holiday rules, read our guide:{' '}
                 <Link
                   href="/guides/west-bengal-dry-days-2026"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  West Bengal Dry Days 2026: Official Calendar, Kolkata Rules &amp; December Guidelines
+                  West Bengal Dry Days 2026: Calendar, Kolkata Rules &amp; Guidelines
                 </Link>
                 .
               </p>
             )}
             {state.slug === 'goa' && (
               <p className="text-xs text-neutral-300 pt-1">
-                For detailed rules on Goa excise permits, beach shack closing hours, and the strict 2-bottle border transit limit, read our guide:{' '}
+                For detailed rules on Goa excise permits, beach shack closing hours, and the 2-bottle border transit limit, read our guide:{' '}
                 <Link
                   href="/guides/goa-dry-days-and-liquor-rules"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -941,7 +941,7 @@ export default async function StatePage({ params }: Props) {
                   href="/guides/punjab-dry-days-and-liquor-timings"
                   className="text-amber-400 underline font-medium hover:text-white"
                 >
-                  Punjab Dry Days 2026: Vend Timings, Official Calendar &amp; Chandigarh Border Rules
+                  Punjab Dry Days 2026: Vend Timings, Calendar &amp; Chandigarh Border Rules
                 </Link>
                 .
               </p>

@@ -159,4 +159,15 @@ States archived: **36** | Total saved claims: **47**
 - **title**: Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules
 - **excerpt**: Complete legal guide to Karnataka dry days in 2026, featuring Kannada Rajyotsava (1 November) holiday closure rules, Bengaluru pub & microbrewery timings, CL-2 retail theka hours (10 AM–10:30 PM), Hubballi-Dharwad city coverage, and legal drinking age 21.
 
+## Step 8B Part 1: Removed callout & Karnataka H1/meta claims (2026-11-30)
+
+### app/india/[state-slug]/page.tsx
+- **maharashtra**: For detailed Mumbai and Pune festival closures, Kartiki Ekadashi, and Wardha/Gadchiroli prohibition rules, read our guide:
+- **karnataka**: For detailed rules on Kannada Rajyotsava (1 Nov), Bengaluru pub timings, and CL-2 retail hours, read our guide:
+- **west-bengal**: For detailed rules on Kolkata retail shop timings, Durga Puja/Bijoya Dashami closures, and December/Christmas party rules, read our guide:
+
+### karnataka-dry-days-2026
+- **h1Title**: Karnataka Dry Days 2026: Kannada Rajyotsava (1 Nov), Bengaluru Timings & Rules
+- **metaDescription**: Official Karnataka dry days 2026 calendar. Check Kannada Rajyotsava (1 Nov) closure rules, Bengaluru pub timings, CL-2 retail hours, and Hubballi/Mysuru excise orders.
+
 
