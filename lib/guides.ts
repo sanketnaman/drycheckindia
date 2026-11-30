@@ -681,12 +681,12 @@ export const GUIDES: Guide[] = [
     h1Title: 'Dry States in India 2026: Prohibition States vs Open States',
     seoTitle: 'Dry States in India 2026: Prohibition List & Rules',
     metaDescription:
-      'Complete legal list of dry states in India 2026. Total prohibition in Bihar, Gujarat & Nagaland, restricted regimes in Mizoram & Lakshadweep, and open states.',
+      'Dry states in India 2026. Total prohibition in Bihar, Gujarat, Mizoram & Nagaland, restricted sale in Lakshadweep & Manipur, and open states.',
     stateSlug: 'gujarat',
     stateName: 'Gujarat',
     region: 'West',
     excerpt:
-      'An exhaustive legal breakdown of alcohol prohibition in India under Article 47. Discover total prohibition states (Gujarat, Bihar, Nagaland), special restricted regimes (Mizoram, Lakshadweep), partial town bans in Uttarakhand (Haridwar, Rishikesh), tourist permit exemptions, and states debunked (Sikkim, Meghalaya, Jharkhand).',
+      'An exhaustive legal breakdown of alcohol prohibition in India under Article 47. Discover total prohibition states (Gujarat, Bihar, Nagaland, Mizoram), restricted regimes (Lakshadweep), partial town bans in Uttarakhand (Haridwar, Rishikesh), tourist permit exemptions, and states debunked (Sikkim, Meghalaya, Jharkhand).',
     primaryKeywords: [
       'dry states in india',
       'indian dry state list',
@@ -738,7 +738,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Which states in India are currently complete dry states?',
         answer:
-          'In India, 3 states enforce total prohibition: Gujarat (since 1960), Bihar (enacted in 2016), and Nagaland (enacted under NLTP Act 1989). Special restricted regimes apply in Mizoram and Lakshadweep (check local rules). In total-prohibition states, retail liquor sale is permanently banned 365 days a year.',
+          'In India, total prohibition applies in Gujarat (since 1960), Bihar (enacted in 2016), Nagaland (enacted under NLTP Act 1989), and Mizoram. Special restricted regimes apply in Lakshadweep (check local rules). In total-prohibition states, retail liquor sale is permanently banned 365 days a year.',
       },
       {
         question: 'Is Uttarakhand a dry state?',

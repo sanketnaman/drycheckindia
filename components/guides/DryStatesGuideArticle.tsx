@@ -124,7 +124,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
             <span>2. Total Prohibition States &amp; Restricted Regimes in India</span>
           </h2>
           <p>
-            Currently, <strong className="text-white">3 Indian states</strong> enforce complete, 365-day total prohibition on the sale, purchase, and consumption of alcoholic beverages under state Acts, while <strong className="text-white">Mizoram and Lakshadweep</strong> maintain special restricted regimes (check local rules):
+            Currently, <strong className="text-white">Gujarat, Bihar, Nagaland, and Mizoram</strong> enforce complete, 365-day total prohibition on the sale, purchase, and consumption of alcoholic beverages under state Acts, while <strong className="text-white">Lakshadweep</strong> maintains a special restricted regime (check local rules):
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -163,7 +163,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">Mizoram</td>
                   <td className="p-3 text-neutral-300">2019</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Mizoram Liquor Prohibition Act, 2019</strong> (Special restricted regime)</td>
+                  <td className="p-3 text-neutral-200"><strong className="text-white">Mizoram Liquor Prohibition Act, 2019</strong></td>
                   <td className="p-3 text-neutral-300">Defence personnel quotas; check local notifications</td>
                   <td className="p-3 text-rose-300">Fines and imprisonment</td>
                 </tr>

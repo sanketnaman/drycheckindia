@@ -207,4 +207,7 @@ States archived: **36** | Total saved claims: **47**
 - **FAQ (Q3)**: Yes, Guru Nanak Jayanti (Prakash Parv) is a full statewide dry day across Punjab. All retail vends, bars, and commercial hospitality counters are closed for 24 hours.
 - **FAQ (Q6)**: Yes, the Punjab Government frequently notifies 23 March as a gazetted dry day in homage to Shaheed Bhagat Singh, Rajguru, and Sukhdev.
 
+### dry-states-in-india-2026
+- **metaDescription**: Complete legal list of dry states in India 2026. Total prohibition in Bihar, Gujarat & Nagaland, restricted regimes in Mizoram & Lakshadweep, and open states.
+
 
