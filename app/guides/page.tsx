@@ -102,13 +102,13 @@ export default function GuidesIndexPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-            Official State Dry Day Guides &amp; Regulatory Reference
+            State Dry Day Guides &amp; Regulatory Reference
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-3xl leading-relaxed">
             In-depth legal analyses, election dry-day orders, and state excise department policies.
-            Every guide in this library is researched from primary government gazettes, statutory enactments,
-            and verified official communications.
+            Every guide in this library is researched from primary government gazettes, state laws,
+            and published notifications.
           </p>
         </header>
 
@@ -123,7 +123,7 @@ export default function GuidesIndexPage() {
                 <span>Featured Guide</span>
               </h2>
               <span className="text-xs font-mono text-neutral-400">
-                Verified Government Source
+                Government Source Reference
               </span>
             </div>
 
@@ -156,7 +156,7 @@ export default function GuidesIndexPage() {
                 <span>Browse Guides by State &amp; Union Territory</span>
               </h2>
               <p className="text-xs text-neutral-400 mt-0.5">
-                Detailed regulatory dossiers are published individually following primary gazette verification.
+                Detailed regulatory dossiers are published individually following primary source review.
               </p>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-neutral-800 text-amber-400 shrink-0 font-medium self-start sm:self-auto">
@@ -212,7 +212,7 @@ export default function GuidesIndexPage() {
               <span>Looking for other Indian States and Union Territories?</span>
             </div>
             <p className="text-neutral-400 leading-relaxed">
-              We publish long-form regulatory guides only after primary gazettes, statutory orders, and court directives
+              We publish long-form regulatory guides only after primary gazettes, state orders, and court directives
               are independently reviewed by our editorial team. In the meantime, you can check real-time dry day status,
               prohibition laws, and excise rules for all 36 Indian states and union territories in our live tracker.
             </p>

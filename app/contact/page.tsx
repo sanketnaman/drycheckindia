@@ -97,7 +97,7 @@ export default function ContactPage() {
             Contact &amp; Gazette Corrections Desk
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-2xl">
-            DryCheck India is an independent public-service information utility. We verify statewide alcohol sale closures, Section 135C election curfews, and gazetted theka timings across all 36 Indian states and union territories. If you represent a local administration, hospitality body, or have spotted a regional date discrepancy, reach out directly.
+            DryCheck India is an independent public-service information utility. We track statewide alcohol sale closures, Section 135C election curfews, and dry day timings across all 36 Indian states and union territories. If you represent a local administration, hospitality body, or have spotted a regional date discrepancy, reach out directly.
           </p>
         </div>
 
@@ -173,14 +173,14 @@ export default function ContactPage() {
               </div>
             </section>
 
-            {/* Statutory Compliance & Grievance Officer */}
+            {/* Compliance & Grievance Officer */}
             <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 sm:p-6 space-y-3">
               <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-amber-400" />
-                <span>Grievance Redressal &amp; Statutory Compliance</span>
+                <span>Grievance Redressal &amp; Compliance</span>
               </h2>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                In compliance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and applicable Indian consumer transparency guidelines, editorial inquiries and statutory grievances may be escalated directly to our designated lead:
+                In compliance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and applicable Indian consumer transparency guidelines, editorial inquiries and grievances may be escalated directly to our designated lead:
               </p>
               <div className="p-3.5 rounded-xl border border-neutral-800 bg-neutral-950 text-xs space-y-1 text-neutral-300">
                 <div><strong>Grievance Officer:</strong> {EDITOR_NAME}</div>

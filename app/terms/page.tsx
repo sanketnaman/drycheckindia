@@ -58,9 +58,9 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-white">3. Statutory Prohibition Compliance</h2>
+          <h2 className="text-base font-bold text-white">3. Prohibition Compliance</h2>
           <p>
-            Users are required to obey all prevailing laws of their jurisdiction. In states enforcing total statutory prohibition (such as Gujarat, Bihar, and Nagaland; special restricted regimes apply in Mizoram and Lakshadweep — check local rules), the possession and consumption of alcohol without legal exemption is a punishable criminal offense.
+            Users are required to obey all prevailing laws of their jurisdiction. In states enforcing total prohibition (such as Gujarat, Bihar, and Nagaland; special restricted regimes apply in Mizoram and Lakshadweep — check local rules), the possession and consumption of alcohol without legal exemption is a punishable criminal offense.
           </p>
         </section>
 
@@ -84,7 +84,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-white">6. Age Responsibility &amp; Corrections</h2>
           <p>
-            All excise timing, holiday, and possession information published on this site is intended solely as legal awareness for adults meeting their state&apos;s statutory minimum legal drinking age (which varies between 18, 21, and 25 years across Indian states). If you notice an outdated notice or wish to submit a verified District Magistrate order, please reach out via our{' '}
+            All excise timing, holiday, and possession information published on this site is intended solely as legal awareness for adults meeting their state&apos;s minimum legal drinking age (which varies between 18, 21, and 25 years across Indian states). If you notice an outdated notice or wish to submit a District Magistrate order, please reach out via our{' '}
             <Link href="/contact" className="text-amber-400 hover:underline">
               Contact page
             </Link>.

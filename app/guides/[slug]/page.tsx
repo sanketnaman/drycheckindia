@@ -213,7 +213,7 @@ export default async function GuideDetailPage({ params }: Props) {
         >
           <span>Written by <strong className="text-neutral-300 font-medium">{EDITOR_NAME}</strong></span>
           <span className="text-neutral-600">&middot;</span>
-          <span>Verified against state gazettes</span>
+          <span>Checked against state excise notifications</span>
         </Link>
         <span className="text-[11px] font-mono text-neutral-500">
           Last reviewed {guide.lastReviewedDate}
@@ -248,7 +248,7 @@ export default async function GuideDetailPage({ params }: Props) {
                 Checking today&apos;s real-time dry day status in {guide.stateName}?
               </h2>
               <p className="text-xs text-neutral-300 mt-1">
-                View live IST status, today&apos;s theka open/closed timings, and official 30-day excise calendar for {guide.stateName}.
+                View live IST status, today&apos;s theka open/closed timings, and 30-day calendar for {guide.stateName}.
               </p>
             </div>
             <Link
@@ -310,7 +310,7 @@ export default async function GuideDetailPage({ params }: Props) {
                 <span>State Dry Day Trackers &amp; Theka Timings</span>
               </h2>
               <p className="text-xs text-neutral-400 mt-0.5">
-                Compare official excise operating hours, dry day gazettes, and retail policies across states.
+                Compare state operating hours, dry day schedules, and retail policies across states.
               </p>
             </div>
             <Link
