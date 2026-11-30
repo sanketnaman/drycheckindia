@@ -559,7 +559,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is 1 November (Kannada Rajyotsava) a dry day in Karnataka?',
         answer:
-          'Kannada Rajyotsava (Karnataka Formation Day) is observed as a major state holiday on 1 November. While not a permanent statutory dry day under statewide rules, local District Commissioners and Police Commissioners frequently mandate alcohol closures in Bengaluru, Mysuru, and sensitive urban areas during state formation celebrations, rallies, and processions. Check DryCheck India\'s real-time tracker for the latest district orders.',
+          'Kannada Rajyotsava (Karnataka Formation Day) is observed as a major state holiday on 1 November. While not a permanent statutory dry day under statewide rules, local District Commissioners and Police Commissioners frequently order alcohol closures in Bengaluru, Mysuru, and sensitive urban areas during state formation celebrations, rallies, and processions. Check DryCheck India\'s real-time tracker for the latest district orders.',
       },
       {
         question: 'What are the normal retail wine shop and theka timings in Karnataka?',
@@ -572,9 +572,9 @@ export const GUIDES: Guide[] = [
           'In Bengaluru, licensed pubs, clubs, and microbreweries (CL-9, CL-4 licenses) operate from 10:00 AM to 11:30 PM on weekdays, with weekend extensions permitting operation up to 1:00 AM in designated commercial zones with local police commissionerate clearances.',
       },
       {
-        question: 'What are the mandatory annual dry days in Karnataka?',
+        question: 'What are the standing annual dry days in Karnataka?',
         answer:
-          'Standard statewide mandatory dry days in Karnataka include Republic Day (26 January), Independence Day (15 August), and Mahatma Gandhi Jayanti (2 October), alongside Mahavir Jayanti, Valmiki Jayanti, and election polling/counting windows notified by the Election Commission.',
+          'Standard statewide annual dry days in Karnataka include Republic Day (26 January), Independence Day (15 August), and Mahatma Gandhi Jayanti (2 October), alongside Mahavir Jayanti, Valmiki Jayanti, and election polling/counting windows notified by the Election Commission.',
       },
       {
         question: 'What is the minimum legal drinking age in Karnataka?',

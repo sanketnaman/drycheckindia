@@ -437,3 +437,26 @@ Total rows: **406**
 | `lib/state-matrix-data.ts` | 474 | Act / Rule | Karnataka Excise Act (Sections 32 & 34) |  |
 | `lib/state-matrix-data.ts` | 474 | Act / Rule | Maharashtra Prohibition Act, 1949 |  |
 | `lib/state-matrix-data.ts` | 474 | Border / Checkpost | border checkposts near Majali (Karwar), Banda, and Chorla Ghat |  |
+| `lib/state-matrix-data.ts` | 208 | Act / Rule, Legal Age | Section 36 of Karnataka Excise Act, 1965 sets 21 years |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (uttar-pradesh) | https://upexcise.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (karnataka) | https://karnatakaexcise.karnataka.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (rajasthan) | https://rajexcise.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (punjab) | https://excise.punjab.gov.in (status: ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (west-bengal) | https://excise.wb.gov.in (status: ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (goa) | https://goaexcise.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (telangana) | https://excise.telangana.gov.in (status: UNABLE_TO_GET_ISSUER_CERT_LOCALLY) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (tamil-nadu) | https://tasmac.co.in (status: 200, non-.gov.in/.nic.in domain tasmac.co.in) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (bihar) | https://state.bihar.gov.in/prohibition (status: UNABLE_TO_VERIFY_LEAF_SIGNATURE) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (gujarat) | https://eps.gujaratexcise.gujarat.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (andhra-pradesh) | https://excise.ap.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (jharkhand) | https://excise.jharkhand.gov.in (status: ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (himachal-pradesh) | https://hptax.gov.in (status: UNABLE_TO_VERIFY_LEAF_SIGNATURE) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (chandigarh) | https://chandigarhexcise.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (jammu-and-kashmir) | https://jkexcise.nic.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (ladakh) | https://ladakh.nic.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (puducherry) | https://excise.py.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (dadra-and-nagar-haveli-and-daman-and-diu) | https://daman.nic.in (status: UNABLE_TO_VERIFY_LEAF_SIGNATURE) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (tripura) | https://tax.tripura.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (meghalaya) | https://megexcise.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (arunachal-pradesh) | https://arunachalexcise.gov.in (status: ENOTFOUND) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (andaman-and-nicobar-islands) | https://andaman.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |

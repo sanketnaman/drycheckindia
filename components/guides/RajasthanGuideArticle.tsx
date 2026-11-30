@@ -265,7 +265,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
             <span>5. Cities Covered: Jaipur, Jodhpur, Udaipur, Kota &amp; Beyond</span>
           </h2>
           <p>
-            Rajasthan state excise regulations and dry-day mandates apply uniformly across all major cities and 50 administrative districts:
+            Rajasthan state excise regulations and dry-day rules apply uniformly across all major cities and 50 administrative districts:
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">

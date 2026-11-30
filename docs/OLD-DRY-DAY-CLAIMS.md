@@ -221,4 +221,34 @@ States archived: **36** | Total saved claims: **47**
 ### app/contact/page.tsx
 - **JSON-LD description**: Editorial, verification, and statutory grievance desk for alcohol excise policy updates and gazette notifications across India.
 
+## Step 9 Part 3: Trim shared boilerplate & soften mandates (2026-11-30)
+
+### app/guides/page.tsx
+- **JSON-LD CollectionPage.description**: Authoritative legal analyses and regulatory guides covering alcohol sale restrictions, election notifications, and excise rules across Indian states.
+
+### app/india/[state-slug]/page.tsx
+- **Holiday promo block**: Planning ahead for upcoming festival dates and year-end celebrations? Check our editorial guides: Christmas 2026 Dry Day Guide (25 Dec) • Goa, Mumbai, Meghalaya & nationwide theka rules | New Year 2027 Dry Day & Party Guide (31 Dec – 1 Jan) • Late-night pub extensions & 1-Day event permits
+
+### components/Disclaimer.tsx
+- **How we compile this list**: How we compile this list: dry days are taken from official excise orders where available, and from news reports or the previous year's schedule where an order has not been published. Each date is labelled with its source type. Orders can change at short notice and we can make mistakes, so please confirm with your local licensed shop or the state excise department before making plans. Spotted an error? Email us and we will correct it.
+
+### components/Footer.tsx
+- **Disclaimer**: Information is compiled from official notifications and may change.
+
+### lib/state-matrix-data.ts
+- **karnataka.drinkingAgeNote (L208)**: Section 36 of Karnataka Excise Act, 1965 mandates 21 years
+
+### lib/state-excise-profiles.ts
+- **delhi FAQ (L80)**: Under Delhi Excise Department regulations, these government stores are mandated to close their shutters at exactly 10:00 PM sharp to maintain urban public order and prevent late-night street loitering.
+- **telangana FAQ (L578)**: In rural and non-GHMC district towns, shops are mandated to close earlier at 10:00 PM.
+
+### lib/guides.ts
+- **karnataka-dry-days-2026 FAQ (L562, L575, L577)**: local District Commissioners and Police Commissioners frequently mandate alcohol closures in Bengaluru, Mysuru, and sensitive urban areas | What are the mandatory annual dry days in Karnataka? | Standard statewide mandatory dry days in Karnataka include
+
+### components/guides/KeralaGuideArticle.tsx
+- **Section 3 (L331, L411)**: The storage of liquor by individuals is mandated to be curtailed and prohibited | Paragraph 4 of the order mandated that authorities take concrete steps to "prohibit clandestine movement
+
+### components/guides/RajasthanGuideArticle.tsx
+- **Section 5 (L268)**: Rajasthan state excise regulations and dry-day mandates apply uniformly across all major cities and 50 administrative districts:
+
 

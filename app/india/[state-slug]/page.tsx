@@ -29,6 +29,23 @@ import { getPublicDataset } from '@/lib/public-drydays';
 import { getPublishedGuidesByState, isPastEventGuide } from '@/lib/guides';
 import { getStateExciseProfile } from '@/lib/state-excise-profiles';
 import { getState as getStaticState, getUpcoming } from '@/data/index';
+
+const VERIFIED_EXCISE_PORTALS: Record<string, { url: string; domain: string }> = {
+  delhi: { url: 'https://excise.delhi.gov.in/', domain: 'excise.delhi.gov.in' },
+  maharashtra: { url: 'https://stateexcise.maharashtra.gov.in/1035/Home', domain: 'stateexcise.maharashtra.gov.in' },
+  haryana: { url: 'https://haryanatax.gov.in/', domain: 'haryanatax.gov.in' },
+  kerala: { url: 'https://keralaexcise.gov.in/', domain: 'keralaexcise.gov.in' },
+  nagaland: { url: 'https://excise.nagaland.gov.in/', domain: 'excise.nagaland.gov.in' },
+  mizoram: { url: 'https://excise.mizoram.gov.in/', domain: 'excise.mizoram.gov.in' },
+  lakshadweep: { url: 'https://lakshadweep.gov.in/', domain: 'lakshadweep.gov.in' },
+  'madhya-pradesh': { url: 'https://excise.mp.gov.in/', domain: 'excise.mp.gov.in' },
+  odisha: { url: 'https://excise.odisha.gov.in/', domain: 'excise.odisha.gov.in' },
+  chhattisgarh: { url: 'https://excise.cg.nic.in/', domain: 'excise.cg.nic.in' },
+  assam: { url: 'https://excise.assam.gov.in/', domain: 'excise.assam.gov.in' },
+  uttarakhand: { url: 'https://excise.uk.gov.in/', domain: 'excise.uk.gov.in' },
+  sikkim: { url: 'https://www.sikkim.gov.in/', domain: 'www.sikkim.gov.in' },
+  manipur: { url: 'https://manipur.gov.in/', domain: 'manipur.gov.in' },
+};
 import {
   Calendar,
   ExternalLink,
@@ -710,6 +727,20 @@ export default async function StatePage({ params }: Props) {
                   </div>
                 </div>
 
+                {VERIFIED_EXCISE_PORTALS[state.slug] && (
+                  <p className="text-xs text-neutral-300">
+                    State excise department website:{' '}
+                    <a
+                      href={VERIFIED_EXCISE_PORTALS[state.slug].url}
+                      target="_blank"
+                      rel="noopener"
+                      className="text-amber-400 underline hover:text-white"
+                    >
+                      {VERIFIED_EXCISE_PORTALS[state.slug].domain}
+                    </a>
+                  </p>
+                )}
+
                 {/* 2. Retail Distribution & License Categories */}
                 {exciseProfile.retailAndLicensingDetails && (
                   <div>
@@ -946,31 +977,24 @@ export default async function StatePage({ params }: Props) {
                 .
               </p>
             )}
-            <div className="text-xs text-neutral-400 pt-2 border-t border-neutral-800/60 mt-3 space-y-1.5">
-              <p className="font-medium text-neutral-300">
-                Planning ahead for upcoming festival dates and year-end celebrations? Check our editorial guides:
+            {todayIST <= '2027-01-01' && (
+              <p className="text-xs text-neutral-400 pt-2 border-t border-neutral-800/60 mt-3">
+                See also:{' '}
+                <Link
+                  href="/guides/christmas-2026-dry-day"
+                  className="text-amber-400 underline font-medium hover:text-white"
+                >
+                  Is Christmas 2026 a Dry Day in India? (25 December Rules)
+                </Link>{' '}
+                &middot;{' '}
+                <Link
+                  href="/guides/new-year-2027-dry-day"
+                  className="text-amber-400 underline font-medium hover:text-white"
+                >
+                  Is New Year 2027 a Dry Day? 31 Dec &amp; 1 Jan Rules in India
+                </Link>
               </p>
-              <ul className="list-disc list-inside space-y-1 text-neutral-300">
-                <li>
-                  <Link
-                    href="/guides/christmas-2026-dry-day"
-                    className="text-amber-400 underline font-medium hover:text-white"
-                  >
-                    Christmas 2026 Dry Day Guide (25 Dec)
-                  </Link>{' '}
-                  &bull; Goa, Mumbai, Meghalaya &amp; nationwide theka rules
-                </li>
-                <li>
-                  <Link
-                    href="/guides/new-year-2027-dry-day"
-                    className="text-amber-400 underline font-medium hover:text-white"
-                  >
-                    New Year 2027 Dry Day &amp; Party Guide (31 Dec &ndash; 1 Jan)
-                  </Link>{' '}
-                  &bull; Late-night pub extensions &amp; 1-Day event permits
-                </li>
-              </ul>
-            </div>
+            )}
           </div>
         </section>
 

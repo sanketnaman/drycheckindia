@@ -77,7 +77,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Why do retail liquor thekas in Delhi close strictly at 10:00 PM?",
-        "answer": "All retail liquor vends in Delhi are operated by state government undertakings (DTTDC, DSIIDC, DCCWS, DSCSC). Under Delhi Excise Department regulations, these government stores are mandated to close their shutters at exactly 10:00 PM sharp to maintain urban public order and prevent late-night street loitering."
+        "answer": "All retail liquor vends in Delhi are operated by state government undertakings (DTTDC, DSIIDC, DCCWS, DSCSC). Under Delhi Excise Department regulations, these government stores are scheduled to close their shutters at exactly 10:00 PM sharp to maintain urban public order and prevent late-night street loitering."
       },
       {
         "question": "Which bars in Delhi are allowed to serve alcohol until 3:00 AM?",
@@ -575,7 +575,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "bespokeFaqs": [
       {
         "question": "What are the wine shop timings in Hyderabad compared to rural Telangana?",
-        "answer": "In the Greater Hyderabad Municipal Corporation (GHMC) area, licensed A4 wine shops operate from 10:00 AM to 11:00 PM. In rural and non-GHMC district towns, shops are mandated to close earlier at 10:00 PM."
+        "answer": "In the Greater Hyderabad Municipal Corporation (GHMC) area, licensed A4 wine shops operate from 10:00 AM to 11:00 PM. In rural and non-GHMC district towns, shops are scheduled to close earlier at 10:00 PM."
       },
       {
         "question": "Do Hyderabad pubs and microbreweries stay open until 1:00 AM on weekends?",

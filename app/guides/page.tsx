@@ -70,7 +70,7 @@ export default function GuidesIndexPage() {
     '@type': 'CollectionPage',
     name: 'DryCheck India State Dry Day Guides',
     description:
-      'Authoritative legal analyses and regulatory guides covering alcohol sale restrictions, election notifications, and excise rules across Indian states.',
+      'Legal analyses and regulatory guides covering alcohol sale restrictions, election notifications, and excise rules across Indian states.',
     url: `${SITE_URL}/guides`,
     publisher: {
       '@type': 'Organization',

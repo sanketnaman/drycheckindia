@@ -328,7 +328,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             </li>
             <li>
               <strong className="text-white">Prohibition on Private Storage:</strong> The storage of liquor by individuals is
-              mandated to be curtailed and prohibited, and legal provisions on unlicensed premises are to be vigorously enforced.
+              directed to be curtailed and prohibited, and legal provisions on unlicensed premises are to be vigorously enforced.
             </li>
             <li>
               <strong className="text-white">Inter-State Border Infiltration Checks:</strong> Authorities are directed to prohibit
@@ -408,7 +408,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             Inter-State Border Vigilance &amp; Enclaves
           </h3>
           <p>
-            Paragraph 4 of the order mandated that authorities take concrete steps to &ldquo;prohibit clandestine movement
+            Paragraph 4 of the order directed that authorities take concrete steps to &ldquo;prohibit clandestine movement
             of liquor from adjoining areas of the State of Kerala.&rdquo; In practice, the Kerala Excise Department and State Police
             established inter-agency border checkposts along three critical frontiers:
           </p>

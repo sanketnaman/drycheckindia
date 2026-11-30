@@ -205,7 +205,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     region: 'South',
     status: 'Open',
     legalDrinkingAge: 21,
-    drinkingAgeNote: 'Section 36 of Karnataka Excise Act, 1965 mandates 21 years',
+    drinkingAgeNote: 'Section 36 of Karnataka Excise Act, 1965 sets 21 years',
     retailHours: '10:00 AM – 10:30 PM (CL-2 outlets)',
     possessionLimit: '2.3 Litres IMFL / Spirits, 18.2 Litres Beer, 9L Wine',
     retailModel: 'State Wholesale Monopoly (KSBCL) + Licensed CL-2/CL-9 Retailers',
