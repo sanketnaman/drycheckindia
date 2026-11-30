@@ -23,16 +23,16 @@ interface KarnatakaGuideArticleProps {
 
 export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticleProps) {
   const tocItems = [
-    { id: 'introduction', label: '1. Introduction & Statutory Context' },
+    { id: 'introduction', label: '1. Introduction & Legal Context' },
     { id: 'rajyotsava-closure', label: '2. Kannada Rajyotsava (1 Nov 2026) Rules' },
-    { id: 'gazette-calendar', label: '3. Official Karnataka 2026 Gazette Dry Days Calendar' },
+    { id: 'dry-day-calendar', label: '3. Karnataka 2026 Dry Days Reference Calendar' },
     { id: 'operating-hours', label: '4. CL-2, CL-4, CL-7 & CL-9 Timings & Dry-Day Scope' },
-    { id: 'statutory-enforcement', label: '5. Karnataka Excise Act, 1965 & Border Transit Rules' },
+    { id: 'enforcement', label: '5. Karnataka Excise Act, 1965 & Border Transit Rules' },
     { id: 'cities-covered', label: '6. Major Karnataka Cities: Bengaluru, Mysuru, Hubli & Beyond' },
     { id: 'drinking-age', label: '7. Minimum Legal Drinking Age (21) & Possession Limits' },
-    { id: 'how-to-check', label: '8. How to Verify Real-Time Karnataka Dry-Day Status' },
+    { id: 'how-to-check', label: '8. How to Check Real-Time Karnataka Dry-Day Status' },
     { id: 'faqs', label: '9. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '10. Official Citations & Regulatory References' },
+    { id: 'citations', label: '10. Citations & Regulatory References' },
   ];
 
   return (
@@ -42,13 +42,13 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: Karnataka
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">
-            Active 2026 Gazette
+            2026 Reference
           </span>
         </div>
 
@@ -90,7 +90,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
               Looking for Today&apos;s or Tomorrow&apos;s Live Status in Karnataka?
             </h2>
             <p className="leading-relaxed text-amber-200/90">
-              Need to check whether today or 1 November is a dry day in Bengaluru or elsewhere in Karnataka? Our real-time tracking engine monitors standing gazette notifications and district excise circulars across all 31 Karnataka districts in Indian Standard Time (IST):{' '}
+              Need to check whether today or tomorrow is a dry day in Bengaluru or elsewhere in Karnataka? Our real-time tracking engine monitors state notifications and district excise circulars across all 31 Karnataka districts in Indian Standard Time (IST):{' '}
               <Link href="/india/karnataka" className="underline font-semibold text-white hover:text-amber-300">
                 Check Live Karnataka Dry Day Tracker &rarr;
               </Link>
@@ -109,16 +109,16 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
         <section id="introduction" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Scale className="h-5 w-5 text-amber-400" />
-            <span>1. Introduction &amp; Statutory Context</span>
+            <span>1. Introduction &amp; Legal Context</span>
           </h2>
           <p>
             In Karnataka, retail liquor licensing, retail outlets (thekas), and microbreweries are administered by the{' '}
-            <strong className="text-white">Karnataka State Excise Department</strong> under the statutory provisions of the{' '}
+            <strong className="text-white">Karnataka State Excise Department</strong> under the provisions of the{' '}
             <strong className="text-neutral-100">Karnataka Excise Act, 1965</strong>.
           </p>
           <p>
             Whether you are located in Bengaluru (celebrated as India&apos;s pub capital), Mysuru, Mangaluru, Hubballi-Dharwad, or Belagavi,
-            statewide gazetted dry-day notifications and licensing rules apply across all CL-2 retail wine stores and CL-9 pub establishments.
+            statewide dry-day notifications and licensing rules apply across all CL-2 retail wine stores and CL-9 pub establishments.
           </p>
         </section>
 
@@ -133,15 +133,15 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
           </p>
           <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              The Official 1 November Rule in Karnataka:
+              How 1 November Is Handled in Karnataka:
             </h3>
             <p className="text-xs text-neutral-300 leading-relaxed">
-              1 November is observed as a gazetted state public holiday across Karnataka. Under standard statewide standing excise regulations, Kannada Rajyotsava is not classified as an automatic, permanent calendar dry day. However, the{' '}
-              <strong className="text-white">Bengaluru City Police Commissionerate and District Deputy Commissioners</strong> hold statutory powers under the Karnataka Excise Act and CrPC to preserve public order.
-              During major state formation rallies, government processions, and flag-hoisting gatherings, district authorities frequently issue localized circulars mandating retail thekas and bars to close until 2:00 PM or for the full calendar day in high-density urban areas.
+              1 November is observed as a state public holiday across Karnataka. Under standard statewide excise regulations, Kannada Rajyotsava is not classified as an automatic, permanent calendar dry day. However, the{' '}
+              <strong className="text-white">Bengaluru City Police Commissionerate and District Deputy Commissioners</strong> hold powers under the Karnataka Excise Act and CrPC to preserve public order.
+              During major state formation rallies, government processions, and flag-hoisting gatherings, district authorities may issue localized circulars directing retail thekas and bars to close until 2:00 PM or for the full calendar day in high-density urban areas.
             </p>
             <p className="text-xs text-neutral-400">
-              For confirmed real-time timings on 1 November, always refer to our{' '}
+              For listed dates in Karnataka, always refer to our{' '}
               <Link href="/india/karnataka" className="text-amber-400 underline font-medium hover:text-white">
                 Live Karnataka Tracker
               </Link>{' '}
@@ -150,11 +150,11 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
           </div>
         </section>
 
-        {/* Section 3: Gazette Calendar */}
-        <section id="gazette-calendar" className="space-y-4">
+        {/* Section 3: Reference Calendar */}
+        <section id="dry-day-calendar" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>3. Official Karnataka 2026 Gazette Dry Days Calendar</span>
+            <span>3. Karnataka 2026 Dry Days Reference Calendar</span>
           </h2>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -176,7 +176,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide (All 31 Districts)</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -187,7 +187,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Karnataka</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      State Gazette Dry Day
+                      State Observance
                     </span>
                   </td>
                 </tr>
@@ -198,7 +198,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Karnataka</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -209,7 +209,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Karnataka</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -264,23 +264,23 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
                 <span>Bengaluru Pubs, Bars &amp; Microbreweries (CL-9 / CL-4 / CL-7)</span>
               </h3>
               <p className="text-xs text-neutral-300">
-                <strong className="text-white font-mono">10:00 AM to 11:30 PM (Weekdays) / 1:00 AM (Weekends)</strong>. Licensed CL-9 bars, craft microbreweries, and pubs in Indiranagar, Koramangala, MG Road, and Whitefield serve until 11:30 PM on weekdays, with weekend extensions up to 1:00 AM under Bengaluru City Police orders. Private clubs (CL-4) and star hotels (CL-7) also suspend liquor service on mandatory national, gazette, and election dry days.
+                <strong className="text-white font-mono">10:00 AM to 11:30 PM (Weekdays) / 1:00 AM (Weekends)</strong>. Licensed CL-9 bars, craft microbreweries, and pubs in Indiranagar, Koramangala, MG Road, and Whitefield serve until 11:30 PM on weekdays, with weekend extensions up to 1:00 AM under Bengaluru City Police orders. Private clubs (CL-4) and star hotels (CL-7) also suspend liquor service on declared national, state, and election dry days.
               </p>
             </div>
           </div>
           <p className="text-xs text-neutral-400">
-            Note on <strong className="text-neutral-200">CL-7 Lodging Houses &amp; Luxury Hotels</strong>: Even five-star hotels holding CL-7 licences cannot operate public bar counters during statutory dry days or Section 135C polling curfews, though registered hotel residents remain subject to specific in-room dining rules notified in the District Collector&apos;s order.
+            Note on <strong className="text-neutral-200">CL-7 Lodging Houses &amp; Luxury Hotels</strong>: Even five-star hotels holding CL-7 licences cannot operate public bar counters during declared dry days or Section 135C polling curfews, though registered hotel residents remain subject to specific in-room dining rules notified in the District Collector&apos;s order.
           </p>
         </section>
 
         {/* Section 5: Karnataka Excise Act & Border Transit */}
-        <section id="statutory-enforcement" className="space-y-4">
+        <section id="enforcement" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <ShieldAlert className="h-5 w-5 text-amber-400" />
             <span>5. Karnataka Excise Act, 1965 &amp; Border Transit Rules</span>
           </h2>
           <p>
-            Under <strong className="text-white">Section 21 of the Karnataka Excise Act, 1965</strong>, Deputy Commissioners (District Magistrates) and Police Commissioners have statutory authority to order the temporary closure of all licensed liquor shops within any taluk, city, or revenue district whenever deemed necessary for preserving public peace—such as during major festivals, bandhs, procession routes, or municipal by-elections.
+            Under <strong className="text-white">Section 21 of the Karnataka Excise Act, 1965</strong>, Deputy Commissioners (District Magistrates) and Police Commissioners have authority to order the temporary closure of all licensed liquor shops within any taluk, city, or revenue district whenever deemed necessary for preserving public peace—such as during major festivals, bandhs, procession routes, or municipal by-elections.
           </p>
           <p>
             During Lok Sabha, Karnataka Vidhan Sabha, BBMP, or Gram Panchayat elections, <strong className="text-white">Section 135C of the Representation of the People Act, 1951</strong> enforces a strict 48-hour dry period ending with the conclusion of polling, plus a full dry day on vote-counting dates across affected constituencies and a 5-kilometre belt along state borders.
@@ -361,7 +361,7 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
               <strong className="text-white">Watch District Police Advisories in Bengaluru:</strong> On major state events such as 1 November (Kannada Rajyotsava) or IPL/procession dates, verify whether the Bengaluru City Police Commissionerate has issued a Section 144 / Excise Section 21 half-day or zone-specific bar closure.
             </li>
             <li>
-              <strong className="text-white">Confirm Outlet Licence Category:</strong> Remember that CL-2 MRP stores close at 10:30 PM daily, whereas CL-9 microbreweries and pubs in Bengaluru remain open later under city police timings except on mandatory 24-hour dry days.
+              <strong className="text-white">Confirm Outlet Licence Category:</strong> Remember that CL-2 MRP stores close at 10:30 PM daily, whereas CL-9 microbreweries and pubs in Bengaluru remain open later under city police timings except on declared 24-hour dry days.
             </li>
           </ol>
         </section>
@@ -388,10 +388,10 @@ export default function KarnatakaGuideArticle({ guide }: KarnatakaGuideArticlePr
           </div>
         </section>
 
-        {/* Section 10: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 10: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            10. Official Citations &amp; Regulatory References
+            10. Citations &amp; Regulatory References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

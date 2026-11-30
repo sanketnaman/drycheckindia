@@ -28,8 +28,8 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
   const meta = guide.orderMetadata;
 
   const tocItems = [
-    { id: 'introduction', label: '1. Introduction & Statutory Context' },
-    { id: 'summary-table', label: '2. Verified Order Summary Table' },
+    { id: 'introduction', label: '1. Introduction & Legal Context' },
+    { id: 'summary-table', label: '2. Order Summary Table' },
     { id: 'order-mandate', label: '3. What the Kerala Government Order Says' },
     { id: 'election-dates', label: '4. Kerala Election Dry Days in 2026' },
     { id: 'areas-covered', label: '5. Which Areas Were Covered?' },
@@ -37,7 +37,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
     { id: 'how-to-check', label: '7. How to Check Current Dry-Day Status in Kerala' },
     { id: 'related-info', label: '8. Related Kerala State Information' },
     { id: 'faqs', label: '9. Frequently Asked Questions' },
-    { id: 'official-sources', label: '10. Official References & Editorial Note' },
+    { id: 'citations', label: '10. References & Editorial Note' },
   ];
 
   return (
@@ -47,7 +47,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official Regulatory Analysis
+            Regulatory Analysis
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: Kerala
@@ -105,7 +105,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               <Link href="/india/kerala" className="underline font-semibold text-white hover:text-amber-300">
                 Kerala Dry Day Status Tracker
               </Link>{' '}
-              or consult official notifications published by the Kerala State Excise Department.
+              or consult notifications published by the Kerala State Excise Department.
             </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
         <section id="introduction" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Scale className="h-5 w-5 text-amber-400" />
-            <span>1. Introduction &amp; Statutory Context</span>
+            <span>1. Introduction &amp; Legal Context</span>
           </h2>
           <p>
             In Indian administrative and legal parlance, a <strong className="text-white">&ldquo;dry day&rdquo;</strong> refers
@@ -132,23 +132,23 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             Under the constitutional architecture of India, alcohol regulation is fundamentally a state subject. Pursuant to{' '}
             <strong className="text-white">Entry 8 of List II (State List) in the Seventh Schedule to the Constitution of India</strong>,
             state legislatures exercise plenary authority over the &ldquo;production, manufacture, possession, transport, purchase and sale
-            of intoxicating liquors.&rdquo; In the State of Kerala, this statutory domain is principally governed by the{' '}
+            of intoxicating liquors.&rdquo; In the State of Kerala, this domain is principally governed by the{' '}
             <strong className="text-white">Kerala Abkari Act 1 of 1077 (M.E.)</strong> and subsidiary delegated legislation, including the{' '}
             <em>Foreign Liquor Rules</em>.
           </p>
           <p>
-            However, during democratic elections, central statutory mandates intersect with state excise governance. Under{' '}
+            However, during democratic elections, central statutory mandates under Section 135C intersect with state excise governance. Under{' '}
             <strong className="text-white">Section 135C of the Representation of the People Act, 1951</strong>, Parliament established
             a strict statutory bar prohibiting the sale, distribution, or dispensing of liquor in polling areas during the 48-hour
             period concluding with the close of voting. This statutory embargo overrides routine commercial trading licenses to maintain
             electoral integrity, prevent voter inducement, and uphold public tranquility.
           </p>
           <p>
-            This editorial guide provides an exhaustive, legally verified breakdown of{' '}
+            This editorial guide provides a detailed breakdown of{' '}
             <strong className="text-white">Government Order G.O.(Rt)No.332/2026/TAXES</strong>, promulgated by the Government of Kerala
             Taxes (A) Department in March 2026 for the General Election to the Kerala Legislative Assembly. It details the exact dates,
             hourly curtailments, establishment coverage, and border enforcement mechanisms established by the Governor of Kerala, while
-            offering citizens a clear method for verifying contemporary excise notices.
+            offering citizens a clear method for checking contemporary excise notices.
           </p>
         </section>
 
@@ -156,11 +156,10 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
         <section id="summary-table" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <FileText className="h-5 w-5 text-amber-400" />
-            <span>2. Verified Order Summary Table</span>
+            <span>2. Order Summary Table</span>
           </h2>
           <p>
-            The table below synthesizes the material legal provisions of the official order. Every entry has been verified
-            directly against the official notification published by the Government of Kerala.
+            The table below synthesizes the material legal provisions of the government order against the notification published by the Government of Kerala.
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -208,7 +207,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                 </tr>
                 <tr className="border-b border-neutral-800/80">
                   <th scope="row" className="p-3 font-semibold text-neutral-400 bg-neutral-900/50">
-                    Primary Statutory Authority
+                    Primary Legal Authority
                   </th>
                   <td className="p-3 text-neutral-200">
                     Section 135C, Representation of the People Act, 1951
@@ -240,10 +239,10 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                 </tr>
                 <tr className="border-b border-neutral-800/80">
                   <th scope="row" className="p-3 font-semibold text-neutral-400 bg-neutral-900/50">
-                    Re-Poll Mandate
+                    Re-Poll Provision
                   </th>
                   <td className="p-3 text-neutral-200">
-                    Mandatory dry day on any re-poll date, if ordered
+                    Dry day on any re-poll date, if ordered
                   </td>
                 </tr>
                 <tr className="border-b border-neutral-800/80">
@@ -256,7 +255,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                 </tr>
                 <tr>
                   <th scope="row" className="p-3 font-semibold text-neutral-400 bg-neutral-900/50">
-                    Primary Official Source
+                    Primary Source
                   </th>
                   <td className="p-3 text-neutral-200">
                     <a
@@ -265,7 +264,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-amber-400 hover:underline font-medium min-h-[36px]"
                     >
-                      <span>Chief Electoral Officer, Kerala (Official Order PDF)</span>
+                      <span>Chief Electoral Officer, Kerala (Order PDF)</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </td>
@@ -283,8 +282,8 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
           </h2>
           <p>
             Order <strong className="text-white">G.O.(Rt)No.332/2026/TAXES</strong> represents the formal executive realization
-            of statutory directives issued by the Election Commission of India (ECI). The order explicitly references two prior
-            official communications:
+            of directives issued by the Election Commission of India (ECI) under Section 135C. The order explicitly references two prior
+            communications:
           </p>
           <ol className="list-decimal pl-5 space-y-1.5 text-neutral-300">
             <li>
@@ -345,7 +344,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             <span>4. Kerala Election Dry Days in 2026</span>
           </h2>
           <p>
-            The order created two distinct statutory closure windows during the 2026 election cycle:
+            The order created two distinct election closure windows during the 2026 election cycle:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -358,7 +357,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
                 Section 135C specifies a 48-hour backward countdown ending at the exact hour fixed for the conclusion of voting.
-                Because polling in Kerala typically concludes at 6:00 PM on voting day (09.04.2026), the mandatory dry-day curfew took
+                Because polling in Kerala typically concludes at 6:00 PM on voting day (09.04.2026), the dry-day curfew took
                 effect at 6:00 PM on 07.04.2026 (Tuesday) and remained continuously active through the entire voting day of Thursday,
                 09.04.2026.
               </p>
@@ -493,7 +492,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
                 The order expressly instructed that &ldquo;the storage of liquor by individuals should be curtailed&rdquo; and &ldquo;the
-                storage of liquor by individuals is also prohibited.&rdquo; While possession of legally purchased alcohol within statutory
+                storage of liquor by individuals is also prohibited.&rdquo; While possession of legally purchased alcohol within legal
                 limits is generally permitted on standard dry days under Kerala Abkari Rules, this election decree gave excise officers
                 extraordinary authority to confiscate stockpiled liquor and prosecute unlicensed premises suspected of distribution.
               </p>
@@ -513,7 +512,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             </li>
             <li>
               <strong className="text-white">Kerala Abkari Act:</strong> Commercial establishments face immediate sealing of premises,
-              seizure of inventory, and statutory cancellation of their excise licenses by the Excise Commissioner.
+              seizure of inventory, and cancellation of their excise licenses by the Excise Commissioner.
             </li>
           </ul>
         </section>
@@ -525,8 +524,8 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
             <span>7. How to Check Current Dry-Day Status in Kerala</span>
           </h2>
           <p>
-            Because election notifications are date-specific and temporary, citizens and visitors should follow this verified,
-            six-step procedure whenever verifying dry-day rules in Kerala:
+            Because election notifications are date-specific and temporary, citizens and visitors should follow this
+            six-step procedure whenever checking dry-day rules in Kerala:
           </p>
 
           <div className="space-y-3">
@@ -543,8 +542,8 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                   <Link href="/india/kerala" className="text-amber-400 font-semibold underline hover:text-white">
                     https://drycheck.in/india/kerala
                   </Link>
-                  . Our engine calculates the exact IST status for today and tomorrow across Kerala, accounting for statutory
-                  state rules and published gazettes.
+                  . Our engine calculates the exact IST status for today and tomorrow across Kerala, accounting for
+                  state rules and published notifications.
                 </p>
               </div>
             </div>
@@ -555,12 +554,10 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               </span>
               <div>
                 <h3 className="font-bold text-white text-xs sm:text-sm">
-                  Identify Standing Monthly Dry Days (1st of Every Month)
+                  Check Monthly Dry Day Traditions
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                  Unlike many other Indian states, Kerala observes a mandatory standing dry day on the <strong className="text-white">1st day
-                  of every English calendar month</strong> under Rule 7A of the Foreign Liquor Rules. All BEVCO outlets and bar hotels remain
-                  closed on this day each month.
+                  Kerala has traditionally closed liquor outlets on the 1st of each month. Check the calendar for listed dates.
                 </p>
               </div>
             </div>
@@ -587,7 +584,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               </span>
               <div>
                 <h3 className="font-bold text-white text-xs sm:text-sm">
-                  Inspect the Gazette Order for Precise Hours &amp; Scope
+                  Inspect the Notification for Precise Hours &amp; Scope
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
                   Always inspect whether the government order applies to the entire state or is restricted to a specific municipality,
@@ -602,10 +599,10 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
               </span>
               <div>
                 <h3 className="font-bold text-white text-xs sm:text-sm">
-                  Consult the Official BEVCO Calendar
+                  Consult the BEVCO Calendar
                 </h3>
                 <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                  The Kerala State Beverages Corporation maintains an official portal (
+                  The Kerala State Beverages Corporation maintains a portal (
                   <a
                     href="https://ksbc.kerala.gov.in"
                     target="_blank"
@@ -674,7 +671,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                 State Guides Collection
               </h3>
               <p className="text-xs text-neutral-400 mt-1">
-                Browse verified legal and excise guides for Indian states and UTs.
+                Browse legal and excise guides for Indian states and UTs.
               </p>
             </Link>
 
@@ -725,15 +722,15 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
           </div>
         </section>
 
-        {/* Section J: Official Sources & Citations */}
-        <section id="official-sources" className="space-y-4">
+        {/* Section J: Sources & Citations */}
+        <section id="citations" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <FileText className="h-5 w-5 text-amber-400" />
-            <span>10. Official References &amp; Editorial Note</span>
+            <span>10. References &amp; Editorial Note</span>
           </h2>
           <p>
-            In accordance with DryCheck India&apos;s editorial standards, this guide relies exclusively on verified government
-            gazettes, official notifications, and statutory enactments.
+            In accordance with DryCheck India&apos;s editorial standards, this guide relies on government
+            notifications and enactments.
           </p>
 
           <div className="space-y-3">
@@ -752,7 +749,7 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-mono text-amber-400 hover:underline min-h-[36px]"
                   >
-                    <span>View Official Source</span>
+                    <span>View Source</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -778,8 +775,8 @@ export default function KeralaGuideArticle({ guide }: KeralaGuideArticleProps) {
                 Government of Kerala, the Election Commission of India, or the Kerala State Beverages Corporation.
               </p>
               <p>
-                This publication provides general regulatory analysis based on official government documentation available as of{' '}
-                <strong className="text-neutral-200">{guide.lastReviewedDate}</strong>. Statutory orders, rules, and election
+                This publication provides general regulatory analysis based on government documentation available as of{' '}
+                <strong className="text-neutral-200">{guide.lastReviewedDate}</strong>. Orders, rules, and election
                 schedules are subject to amendment, supersession, or judicial clarification by competent authorities. This article
                 does not constitute legal advice.
               </p>

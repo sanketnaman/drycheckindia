@@ -23,13 +23,13 @@ interface DryStatesGuideArticleProps {
 export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticleProps) {
   const tocItems = [
     { id: 'constitutional-basis', label: '1. Constitutional Basis: Article 47 & Alcohol Laws in India' },
-    { id: 'five-dry-states', label: '2. Complete Statutory Prohibition States & Restricted Regimes' },
+    { id: 'five-dry-states', label: '2. Total Prohibition States & Restricted Regimes' },
     { id: 'gujarat-permits', label: '3. Gujarat Tourist Permits & GIFT City Exceptions' },
     { id: 'uttarakhand-sacred-ban', label: '4. Sacred Town Bans: Is Uttarakhand a Dry State?' },
     { id: 'myth-busting', label: '5. Myth Busting: Are Sikkim, Meghalaya & Jharkhand Dry States?' },
     { id: 'penalties-transit', label: '6. Interstate Smuggling Penalties & Border Checkposts' },
     { id: 'faqs', label: '7. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '8. Official Citations & Regulatory References' },
+    { id: 'citations', label: '8. Citations & Regulatory References' },
   ];
 
   return (
@@ -88,7 +88,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
             </h2>
             <p className="leading-relaxed text-amber-200/90">
               Whether you are planning travel or checking if alcohol is banned in your destination state today,
-              DryCheck India evaluates live gazette notifications in real-time IST for all 36 Indian states and union territories:{' '}
+              DryCheck India evaluates live state notifications in real-time IST for all 36 Indian states and union territories:{' '}
               <Link href="/states" className="underline font-semibold text-white hover:text-amber-300">
                 Explore All 36 States Directory &rarr;
               </Link>
@@ -113,18 +113,18 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
             Under the Constitution of India, <strong className="text-white">Article 47</strong> (Directive Principles of State Policy) explicitly establishes that the State shall endeavor to bring about prohibition of the consumption, except for medicinal purposes, of intoxicating drinks and of drugs which are injurious to health.
           </p>
           <p>
-            Pursuant to the Seventh Schedule to the Constitution of India, <strong className="text-white">Alcohol is a State Subject (Entry 8, List II &ndash; State List)</strong>. As a result, each individual state legislature exercises plenary constitutional authority either to enact complete statutory alcohol prohibition within its borders or to generate public revenue through state excise taxation and licensed commercial retail distribution.
+            Pursuant to the Seventh Schedule to the Constitution of India, <strong className="text-white">Alcohol is a State Subject (Entry 8, List II &ndash; State List)</strong>. As a result, each individual state legislature exercises plenary constitutional authority either to enact total alcohol prohibition within its borders or to generate public revenue through state excise taxation and licensed commercial retail distribution.
           </p>
         </section>
 
-        {/* Section 2: The 5 Complete Prohibition States */}
+        {/* Section 2: The Total Prohibition States */}
         <section id="five-dry-states" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <ShieldAlert className="h-5 w-5 text-amber-400" />
-            <span>2. Complete Statutory Prohibition States &amp; Restricted Regimes in India</span>
+            <span>2. Total Prohibition States &amp; Restricted Regimes in India</span>
           </h2>
           <p>
-            Currently, <strong className="text-white">3 Indian states</strong> enforce complete, 365-day statutory prohibition on the sale, purchase, and consumption of alcoholic beverages, while <strong className="text-white">Mizoram and Lakshadweep</strong> maintain special restricted regimes (check local rules):
+            Currently, <strong className="text-white">3 Indian states</strong> enforce complete, 365-day total prohibition on the sale, purchase, and consumption of alcoholic beverages under state Acts, while <strong className="text-white">Mizoram and Lakshadweep</strong> maintain special restricted regimes (check local rules):
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -133,7 +133,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
                 <tr className="border-b border-neutral-800 bg-neutral-900/80 text-neutral-300">
                   <th className="p-3 font-semibold">State / UT</th>
                   <th className="p-3 font-semibold">Enacted Since</th>
-                  <th className="p-3 font-semibold">Statutory Act / Law</th>
+                  <th className="p-3 font-semibold">Act / Law</th>
                   <th className="p-3 font-semibold">Key Exemptions</th>
                   <th className="p-3 font-semibold">Penalties</th>
                 </tr>
@@ -143,7 +143,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
                   <td className="p-3 font-mono font-bold text-amber-300">Gujarat</td>
                   <td className="p-3 text-neutral-300">1960 (State formation)</td>
                   <td className="p-3 text-neutral-200"><strong className="text-white">Gujarat Prohibition Act, 1949</strong></td>
-                  <td className="p-3 text-neutral-300">Online tourist permits; GIFT City official visitors</td>
+                  <td className="p-3 text-neutral-300">Online tourist permits; GIFT City visitors</td>
                   <td className="p-3 text-rose-300">Fines, bootlegging jail up to 10 years</td>
                 </tr>
                 <tr>
@@ -186,17 +186,17 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
             <span>3. Gujarat Tourist Permits &amp; GIFT City Exceptions</span>
           </h2>
           <p>
-            Gujarat is the sole prohibition state in India that provides a formal statutory mechanism allowing domestic tourists and international visitors to legally purchase and consume alcohol:
+            Gujarat is the sole prohibition state in India that provides a formal mechanism allowing domestic tourists and international visitors to legally purchase and consume alcohol:
           </p>
           <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               How Visitors Can Obtain a Legal Tourist Liquor Permit in Gujarat:
             </h3>
             <ul className="list-disc pl-5 space-y-1.5 text-xs text-neutral-300">
-              <li><strong className="text-white">Online Application:</strong> Travelers can apply directly on the Gujarat State Excise portal (<code className="text-amber-300">eps.gpe.gujarat.gov.in</code>) for an official visitor permit.</li>
+              <li><strong className="text-white">Online Application:</strong> Travelers can apply directly on the Gujarat State Excise portal (<code className="text-amber-300">eps.gpe.gujarat.gov.in</code>) for a visitor permit.</li>
               <li><strong className="text-white">Required Documentation:</strong> Valid government identity proof, travel tickets or boarding passes confirming arrival into Gujarat, and proof of primary residence outside the State of Gujarat.</li>
               <li><strong className="text-white">Authorized Permit Outlets:</strong> Approved permit holders may purchase designated rations from authorized liquor counters situated inside certified 4-star and 5-star hotels in Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar.</li>
-              <li><strong className="text-white">GIFT City Exemption:</strong> In Gandhinagar&apos;s GIFT City financial hub, authorized international business executives and official visitors are permitted to consume alcohol in designated licensed dining and lounge facilities.</li>
+              <li><strong className="text-white">GIFT City Exemption:</strong> In Gandhinagar&apos;s GIFT City financial hub, authorized international business executives and registered visitors are permitted to consume alcohol in designated licensed dining and lounge facilities.</li>
             </ul>
           </div>
         </section>
@@ -219,7 +219,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
               <strong className="text-amber-300">Uttarakhand is NOT a complete dry state.</strong> Licensed retail wine stores, thekas, and hotel dining bars operate routinely across major cities including Dehradun, Mussoorie, Nainital, Haldwani, and Roorkee.
             </p>
             <p className="text-xs text-neutral-300 leading-relaxed">
-              However, complete statutory alcohol bans are enforced in sacred spiritual zones:
+              However, local alcohol bans are enforced in sacred spiritual zones:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-300">
               <li><strong className="text-white">Haridwar &amp; Rishikesh:</strong> The sale and public possession of alcohol and meat are strictly prohibited within municipal areas and along the sacred ghats of the River Ganga.</li>
@@ -235,7 +235,7 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
             <span>5. Myth Busting: Are Sikkim, Meghalaya, Jharkhand &amp; Andaman Dry States?</span>
           </h2>
           <p>
-            Travelers frequently encounter misconceptions regarding alcohol availability across other Indian jurisdictions. Here is the verified legal reality:
+            Travelers frequently encounter misconceptions regarding alcohol availability across other Indian jurisdictions. Here is the legal reality:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -323,10 +323,10 @@ export default function DryStatesGuideArticle({ guide }: DryStatesGuideArticlePr
           </div>
         </section>
 
-        {/* Section 8: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 8: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            8. Official Citations &amp; Legal References
+            8. Citations &amp; Legal References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

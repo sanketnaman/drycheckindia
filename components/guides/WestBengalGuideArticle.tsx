@@ -34,7 +34,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
     { id: 'legal-age-possession', label: '6. Legal Drinking Age & Individual Possession Quotas' },
     { id: 'bihar-border-warning', label: '7. Interstate Transit Warning: West Bengal to Bihar Border' },
     { id: 'faqs', label: '8. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '9. Official Citations & Regulatory References' },
+    { id: 'citations', label: '9. Citations & Regulatory References' },
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: West Bengal
@@ -117,17 +117,21 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
             In the State of West Bengal, alcoholic beverage manufacturing, wholesale warehousing, and retail licensing are governed by the <strong className="text-white">Directorate of Excise, Finance Department, Government of West Bengal</strong> under <strong className="text-white">The Bengal Excise Act, 1909 (Bengal Act V of 1909)</strong>.
           </p>
           <p>
-            Unlike northern Indian states such as Uttar Pradesh or Delhi where dozens of religious and cultural festivals require complete liquor bans, <strong className="text-amber-300">West Bengal maintains one of the most liberal alcohol calendars in India</strong> with very few statutory dry days.
+            Unlike northern Indian states such as Uttar Pradesh or Delhi where dozens of religious and cultural festivals require complete liquor bans, <strong className="text-amber-300">West Bengal maintains one of the most liberal alcohol calendars in India</strong> with very few dry days.
           </p>
           <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               Quick Rule of Thumb for West Bengal:
             </h3>
             <p className="text-xs text-neutral-200">
-              On most regular calendar days and major cultural festivities (including the peak days of Durga Puja, Kali Puja, Christmas, and New Year&apos;s Eve), licensed Foreign Liquor (FL) off-shops, local country spirit vends, and hotel dining bars <strong className="text-emerald-400">operate normally</strong>.
+              On most regular calendar days and major cultural festivities, licensed Foreign Liquor (FL) off-shops, local country spirit vends, and hotel dining bars <strong className="text-emerald-400">operate normally</strong>.
             </p>
             <p className="text-xs text-neutral-400">
-              Full 24-hour mandatory state shutdowns are strictly restricted to the three national holidays (26 January, 15 August, 2 October), Muharram, statutory election voting windows, and specific idol immersion hours during Bijoya Dashami.
+              Full 24-hour state shutdowns are typically observed on the three national holidays (26 January, 15 August, 2 October), Muharram, election voting windows, and specific idol immersion hours during Bijoya Dashami;{' '}
+              <Link href="/india/west-bengal" className="text-amber-400 underline hover:text-white">
+                check the West Bengal calendar for listed dates
+              </Link>
+              .
             </p>
           </div>
         </section>
@@ -136,10 +140,10 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
         <section id="annual-calendar" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>2. West Bengal Annual Dry Days 2026 Calendar</span>
+            <span>2. West Bengal Annual Dry Days 2026 Reference Calendar</span>
           </h2>
           <p>
-            The following table lists the standing gazetted dry days and recurring statutory closures officially recognized under West Bengal Excise circulars:
+            The following table lists traditionally observed dates under West Bengal Excise circulars; check the West Bengal calendar for listed dates:
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -169,7 +173,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
                   <td className="p-3 font-mono font-bold text-amber-300">17 July 2026 (Friday)</td>
                   <td className="p-3 text-neutral-200"><strong className="text-white">Muharram</strong></td>
                   <td className="p-3 text-rose-300 font-medium">Full Day (24 Hours)</td>
-                  <td className="p-3 text-neutral-300">Statewide mandatory closure of retail shops and bars</td>
+                  <td className="p-3 text-neutral-300">Statewide closure of retail shops and bars</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">15 August 2026 (Saturday)</td>
@@ -181,7 +185,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
                   <td className="p-3 font-mono font-bold text-amber-300">2 October 2026 (Friday)</td>
                   <td className="p-3 text-neutral-200"><strong className="text-white">Mahatma Gandhi Jayanti</strong></td>
                   <td className="p-3 text-rose-300 font-medium">Full Day (24 Hours)</td>
-                  <td className="p-3 text-neutral-300">Strict mandatory pan-India dry day across West Bengal</td>
+                  <td className="p-3 text-neutral-300">Pan-India national observance across West Bengal</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">20 October 2026 (Tuesday)</td>
@@ -214,20 +218,20 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
             <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 space-y-2">
               <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>Christmas (25 December): OPEN</span>
+                <span>Christmas (25 December)</span>
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                <strong className="text-white">Christmas is NOT a dry day in West Bengal.</strong> Retail wine shops operate standard business hours (12:00 PM to 10:00 PM). Kolkata&apos;s famous festive hubs around Park Street, Allen Park, Bow Barracks, and Salt Lake Sector V operate with peak hospitality footfall.
+                No dry day is currently listed in our calendar for 25 Dec 2026. Check your state calendar for updates. Retail wine shops generally operate standard business hours (12:00 PM to 10:00 PM). Kolkata&apos;s festive hubs around Park Street, Allen Park, Bow Barracks, and Salt Lake Sector V operate with peak hospitality footfall.
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 space-y-2">
               <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>New Year&apos;s Eve (31 Dec): OPEN</span>
+                <span>New Year&apos;s Eve (31 Dec) &amp; 1 Jan</span>
               </h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                <strong className="text-white">31 December and 1 January are NOT dry days.</strong> Retail thekas and wine shops are fully operational. Licensed restaurants, pubs, lounges, and star hotels frequently obtain special night extension permits from the Excise Directorate allowing service until late night.
+                No dry day is currently listed in our calendar for 31 Dec 2026 or 1 Jan 2027. Check your state calendar for updates. Licensed restaurants, pubs, lounges, and star hotels often obtain special night extension permits from the Excise Directorate allowing service until late night.
               </p>
             </div>
           </div>
@@ -249,7 +253,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
             <span>4. Durga Puja, Kali Puja &amp; Festival Closure Rules</span>
           </h2>
           <p>
-            West Bengal&apos;s cultural calendar is centered around Durga Puja and Kali Puja. Many out-of-state visitors erroneously assume that alcohol is banned during the festive carnival. Here is the verified statutory position:
+            West Bengal&apos;s cultural calendar is centered around Durga Puja and Kali Puja. Many out-of-state visitors erroneously assume that alcohol is banned during the festive carnival. Here is the legal position:
           </p>
 
           <div className="space-y-3">
@@ -269,7 +273,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
                 <span>Bijoya Dashami (Dussehra Immersion): Partial Dry Restrictions</span>
               </h3>
               <p className="mt-1 text-xs text-neutral-400 leading-relaxed">
-                On Bijoya Dashami, to maintain public order during idol immersions (Bisarjan) along the Hooghly river ghats, district administrations and police commissionerates (including Kolkata Police and Bidhannagar Police) typically mandate a retail closure either from <strong className="text-neutral-200">4:00 PM onwards</strong> or for the full afternoon/evening period.
+                On Bijoya Dashami, to maintain public order during idol immersions (Bisarjan) along the Hooghly river ghats, district administrations and police commissionerates (including Kolkata Police and Bidhannagar Police) typically order a retail closure either from <strong className="text-neutral-200">4:00 PM onwards</strong> or for the full afternoon/evening period.
               </p>
             </div>
 
@@ -279,7 +283,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
                 <span>Kali Puja &amp; Diwali (Deepavali): OPEN</span>
               </h3>
               <p className="mt-1 text-xs text-neutral-400 leading-relaxed">
-                Unlike Delhi and UP where Diwali is a mandatory dry day, in West Bengal, retail wine shops operate during standard trading hours on Kali Puja and Diwali unless a localized curfew is notified by a District Magistrate for sensitive law-and-order concerns.
+                Unlike Delhi and UP where Diwali is traditionally a dry day, in West Bengal, retail wine shops operate during standard trading hours on Kali Puja and Diwali unless a localized curfew is notified by a District Magistrate for sensitive law-and-order concerns.
               </p>
             </div>
           </div>
@@ -338,7 +342,7 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
           <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-3">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-                Statutory Legal Drinking Age:
+                Legal Drinking Age:
               </h3>
               <p className="text-xs text-neutral-300">
                 Under <strong className="text-white">Section 51 of The Bengal Excise Act, 1909</strong>, the minimum legal drinking age in West Bengal is <strong className="text-amber-400 font-bold">21 Years</strong>. Serving, selling, or supplying alcoholic liquor to anyone below 21 is punishable with financial penalties and license cancellation.
@@ -406,10 +410,10 @@ export default function WestBengalGuideArticle({ guide }: WestBengalGuideArticle
           </div>
         </section>
 
-        {/* Section 9: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 9: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            9. Official Citations &amp; Regulatory References
+            9. Citations &amp; Regulatory References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

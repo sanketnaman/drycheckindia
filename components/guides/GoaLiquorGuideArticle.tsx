@@ -26,7 +26,7 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400 border border-amber-500/20">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Official Excise &amp; Transit Guide
+            Excise &amp; Transit Guide
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs text-neutral-300">
             <Building className="h-3.5 w-3.5" />
@@ -43,7 +43,7 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-          Goa is internationally famous for its relaxed lifestyle, beach culture, and significantly lower excise duty on beer, wine, and spirits. However, misconceptions regarding carrying alcohol out of Goa by flight, train, or personal vehicle lead thousands of travellers each year to heavy fines, bottle confiscation, and checkpost detentions. Here is the authoritative guide to Goa&apos;s standing dry days, the statutory 2-bottle tourist permit (Form 25), airline baggage limits, and border enforcement rules.
+          Goa is internationally famous for its relaxed lifestyle, beach culture, and significantly lower excise duty on beer, wine, and spirits. However, misconceptions regarding carrying alcohol out of Goa by flight, train, or personal vehicle lead thousands of travellers each year to heavy fines, bottle confiscation, and checkpost detentions. Here is the guide to Goa&apos;s standing dry days, the 2-bottle tourist permit (Form 25), airline baggage limits, and border enforcement rules.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-xs text-neutral-400">
@@ -52,11 +52,11 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
             <span className="font-semibold text-neutral-200">Office of the Commissioner of Excise, Government of Goa</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Last Fact-Checked</span>
+            <span className="text-neutral-500 block">Last Reviewed</span>
             <span className="font-semibold text-amber-400">{guide.lastReviewedDate}</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Statutory Basis</span>
+            <span className="text-neutral-500 block">Legal Basis</span>
             <span className="font-semibold text-neutral-200">Goa Excise Duty Act, 1964 &amp; BCAS Flying Regulations</span>
           </div>
         </div>
@@ -66,24 +66,28 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
       <section className="my-8 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 sm:p-6 backdrop-blur">
         <h2 className="text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
           <Calendar className="h-5 w-5 text-amber-400" />
-          <span>Standing Dry Days in Goa: Only 3 Days Annually</span>
+          <span>Standing Dry Days in Goa: Reference Overview</span>
         </h2>
         <div className="mt-3 space-y-3 text-sm text-neutral-200 leading-relaxed">
           <p>
-            Unlike northern and southern states that observe 10 to 20 religious dry days, the Government of Goa enforces only <strong>three mandatory statewide dry days</strong> each year under standard excise circulars:
+            Unlike northern and southern states that observe 10 to 20 religious dry days, Goa has historically observed national holidays under excise circulars; check the{' '}
+            <Link href="/india/goa" className="text-amber-300 underline hover:text-white">
+              Goa calendar for listed dates
+            </Link>
+            :
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
             <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
               <span className="text-amber-400 font-bold block mb-1">26 January</span>
-              <span className="text-neutral-300">Republic Day (Mandatory statewide closure of all retail thekas &amp; bars)</span>
+              <span className="text-neutral-300">Republic Day (National holiday observance)</span>
             </div>
             <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
               <span className="text-amber-400 font-bold block mb-1">15 August</span>
-              <span className="text-neutral-300">Independence Day (Pan-India statutory closure)</span>
+              <span className="text-neutral-300">Independence Day (Pan-India national holiday)</span>
             </div>
             <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
               <span className="text-amber-400 font-bold block mb-1">2 October</span>
-              <span className="text-neutral-300">Gandhi Jayanti (Mandatory national dry observance)</span>
+              <span className="text-neutral-300">Gandhi Jayanti (National dry observance)</span>
             </div>
           </div>
           <p className="text-xs text-neutral-400 mt-2">
@@ -99,7 +103,7 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
           <span>The Goa Liquor Transit Permit (Form 25) Explained</span>
         </h2>
         <p className="text-sm text-neutral-300 leading-relaxed">
-          Under the Goa Excise Duty Rules, 1964, any tourist or passenger desiring to transport legally purchased Indian Made Foreign Liquor (IMFL) or imported foreign liquor out of Goa must obtain a <strong>Transit Permit (officially known as Form 25 / Liquor Transport Permit)</strong>.
+          Under the Goa Excise Duty Rules, 1964, any tourist or passenger desiring to transport legally purchased Indian Made Foreign Liquor (IMFL) or imported foreign liquor out of Goa must obtain a <strong>Transit Permit (Form 25 / Liquor Transport Permit)</strong>.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
@@ -116,7 +120,7 @@ export default function GoaLiquorGuideArticle({ guide }: Props) {
                 <strong>How to Obtain:</strong> Any licensed Goa retail wine merchant can issue the permit at the cash billing counter upon presenting government photo ID (Aadhaar, Passport, Driving License).
               </li>
               <li>
-                <strong>Official Fee:</strong> The statutory permit fee is approximately ₹20 to ₹25 per permit. Ensure the shopkeeper prints the serial number and stamps the permit with their excise retail license.
+                <strong>Permit Fee:</strong> The permit fee is approximately ₹20 to ₹25 per permit. Ensure the shopkeeper prints the serial number and stamps the permit with their excise retail license.
               </li>
             </ul>
           </div>

@@ -25,15 +25,15 @@ interface MaharashtraGuideArticleProps {
 export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArticleProps) {
   const tocItems = [
     { id: 'introduction', label: '1. Introduction: Is Today or Tomorrow a Dry Day in Maharashtra?' },
-    { id: 'gazette-calendar', label: '2. Complete Maharashtra 2026 Gazette Dry Days Calendar' },
-    { id: 'kartiki-ekadashi', label: '3. Upcoming Focus: Kartiki Ekadashi (20 Nov 2026)' },
-    { id: 'prohibition-districts', label: '4. Total Prohibition Districts: Wardha & Gadchiroli' },
+    { id: 'dry-day-calendar', label: '2. Maharashtra 2026 Dry Days Reference Calendar' },
+    { id: 'kartiki-ekadashi', label: '3. Historical Note: Kartiki Ekadashi (20 Nov 2026)' },
+    { id: 'prohibition-districts', label: '4. Prohibition Districts: Wardha & Gadchiroli' },
     { id: 'operating-hours', label: '5. Standard Timings: Retail Wine Shops vs Permit Rooms & Bars' },
     { id: 'cities-covered', label: '6. Major Cities Covered: Mumbai, Pune, Nagpur, Nashik & Beyond' },
     { id: 'drinking-age-permits', label: '7. Legal Drinking Age (21/25) & Liquor Permit Rules' },
     { id: 'how-to-check', label: '8. How to Check Real-Time Maharashtra Status' },
     { id: 'faqs', label: '9. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '10. Official Citations & Regulatory References' },
+    { id: 'citations', label: '10. Citations & Regulatory References' },
   ];
 
   return (
@@ -43,13 +43,13 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: Maharashtra
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">
-            Active 2026 Gazette
+            2026 Reference
           </span>
         </div>
 
@@ -91,7 +91,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
               Checking Live Status for Mumbai, Pune or Across Maharashtra?
             </h2>
             <p className="leading-relaxed text-amber-200/90">
-              Need to check whether today or tomorrow is a dry day in Mumbai, Pune, or elsewhere in Maharashtra? Our real-time engine monitors official excise notifications across all 36 districts:{' '}
+              Need to check whether today or tomorrow is a dry day in Mumbai, Pune, or elsewhere in Maharashtra? Our real-time engine monitors listed excise notifications across all 36 districts:{' '}
               <Link href="/india/maharashtra" className="underline font-semibold text-white hover:text-amber-300">
                 Check Live Maharashtra Dry Day Tracker &rarr;
               </Link>
@@ -113,27 +113,31 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
             <span>1. Introduction: Is Today or Tomorrow a Dry Day in Maharashtra?</span>
           </h2>
           <p>
-            In Maharashtra, alcoholic beverage manufacturing, wholesale distribution, retail licensing, and statutory holiday closures are administered by the{' '}
+            In Maharashtra, alcoholic beverage manufacturing, wholesale distribution, retail licensing, and holiday closures are administered by the{' '}
             <strong className="text-white">State Excise Department, Government of Maharashtra</strong>.
-            These regulations are rooted in the statutory framework of the <strong className="text-neutral-100">Maharashtra Prohibition Act, 1949</strong> (formerly the Bombay Prohibition Act).
+            These regulations are rooted in the framework of the <strong className="text-neutral-100">Maharashtra Prohibition Act, 1949</strong> (formerly the Bombay Prohibition Act).
           </p>
           <p>
             Whether you reside in Mumbai City, Mumbai Suburban, Pune, Nagpur, Nashik, Thane, Kalyan-Dombivli, Chhatrapati Sambhajinagar, or Amravati,
-            statewide gazetted dry-day orders apply uniformly across all licensed retail wine shops (FL-BR-II) and permit rooms/bars (FL-III).
+            statewide dry-day orders apply uniformly across all licensed retail wine shops (FL-BR-II) and permit rooms/bars (FL-III).
           </p>
           <p>
-            Below is the complete 2026 Maharashtra gazetted dry-day calendar, covering key religious observances such as Kartiki Ekadashi and Ganesh Visarjan, alongside the permanent statutory prohibition enforced in Wardha and Gadchiroli districts.
+            Below is the 2026 Maharashtra dry-day reference, covering traditional observances such as Kartiki Ekadashi and Ganesh Visarjan, alongside the district-level prohibition enforced in Wardha and Gadchiroli districts.
           </p>
         </section>
 
-        {/* Section 2: Gazette Calendar */}
-        <section id="gazette-calendar" className="space-y-4">
+        {/* Section 2: Reference Calendar */}
+        <section id="dry-day-calendar" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>2. Complete Maharashtra 2026 Gazette Dry Days Calendar</span>
+            <span>2. Maharashtra 2026 Dry Days Reference Calendar</span>
           </h2>
           <p>
-            Under the statutory notifications of the Maharashtra Excise Department, alcohol sales are strictly prohibited statewide on the following dates:
+            Under notifications of the Maharashtra Excise Department, traditionally observed dates in 2026 are listed below for reference;{' '}
+            <Link href="/india/maharashtra" className="text-amber-400 underline hover:text-white">
+              check the Maharashtra calendar for listed dates
+            </Link>
+            :
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -155,7 +159,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide (All 36 Districts)</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -166,7 +170,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide Maharashtra</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      State Gazette Dry Day
+                      State Observance
                     </span>
                   </td>
                 </tr>
@@ -210,7 +214,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide (All 36 Districts)</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -221,7 +225,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Mumbai, Pune, Thane &amp; Statewide</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory Immersion Closure
+                      Immersion Observance
                     </span>
                   </td>
                 </tr>
@@ -232,7 +236,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide (All 36 Districts)</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -254,7 +258,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide Maharashtra</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory 24-Hour Dry Day
+                      Festival Observance
                     </span>
                   </td>
                 </tr>
@@ -265,7 +269,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                   <td className="p-3 text-neutral-300">Statewide Maharashtra</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Religious Gazette Dry Day
+                      Festival Observance
                     </span>
                   </td>
                 </tr>
@@ -274,17 +278,21 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
           </div>
         </section>
 
-        {/* Section 3: Upcoming Focus: Kartiki Ekadashi */}
+        {/* Section 3: Historical Note: Kartiki Ekadashi */}
         <section id="kartiki-ekadashi" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>3. Upcoming Focus: Kartiki Ekadashi (20 November 2026)</span>
+            <span>3. Historical Note: Kartiki Ekadashi (20 November 2026)</span>
           </h2>
           <p>
-            In Maharashtra, <strong className="text-white">20 November 2026</strong> marks a gazetted statewide dry day on the sacred observance of Kartiki Ekadashi. Hundreds of thousands of Warkari pilgrims assemble at the revered Vitthal-Rukmini Temple in Pandharpur.
+            In Maharashtra, <strong className="text-white">20 November 2026</strong> is traditionally observed on the sacred occasion of Kartiki Ekadashi. Hundreds of thousands of Warkari pilgrims assemble at the revered Vitthal-Rukmini Temple in Pandharpur.
           </p>
           <p>
-            On this date, retail liquor shops and commercial bars across Mumbai, Pune, Thane, Solapur, and all regional revenue divisions remain completely closed for 24 hours. Travelers and event planners around late November should note that alcohol vending and commercial bar service are prohibited throughout 20 November.
+            Check the{' '}
+            <Link href="/india/maharashtra" className="text-amber-400 underline hover:text-white">
+              Maharashtra calendar for listed dates
+            </Link>{' '}
+            covering retail liquor shops and commercial bars across Mumbai, Pune, Thane, Solapur, and all regional revenue divisions.
           </p>
         </section>
 
@@ -292,10 +300,10 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
         <section id="prohibition-districts" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <ShieldAlert className="h-5 w-5 text-amber-400" />
-            <span>4. Total Prohibition Districts: Wardha &amp; Gadchiroli Explained</span>
+            <span>4. Prohibition Districts: Wardha &amp; Gadchiroli Explained</span>
           </h2>
           <p>
-            Out of Maharashtra&apos;s 36 administrative districts, 2 districts enforce <strong className="text-white">complete statutory prohibition</strong> 365 days a year:
+            Out of Maharashtra&apos;s 36 administrative districts, 2 districts enforce <strong className="text-white">district-level prohibition</strong> 365 days a year:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -315,7 +323,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
                 <span>Gadchiroli District (Tribal Welfare Ban)</span>
               </h3>
               <p className="text-xs text-neutral-300">
-                Total statutory prohibition has been enforced in Gadchiroli since 1992 to support tribal community welfare, protect local socioeconomic health, and maintain public order. Stringent penal consequences apply to illicit liquor trafficking.
+                District-level prohibition has been enforced in Gadchiroli since 1992 to support tribal community welfare, protect local socioeconomic health, and maintain public order. Stringent penal consequences apply to illicit liquor trafficking.
               </p>
             </div>
           </div>
@@ -365,7 +373,7 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
             <span>6. Major Cities Covered: Mumbai, Pune, Nagpur, Nashik &amp; Beyond</span>
           </h2>
           <p>
-            Maharashtra&apos;s official gazette orders and excise regulations apply across all municipal corporations and administrative districts:
+            Maharashtra&apos;s excise orders and regulations apply across all municipal corporations and administrative districts:
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
@@ -448,10 +456,10 @@ export default function MaharashtraGuideArticle({ guide }: MaharashtraGuideArtic
           </div>
         </section>
 
-        {/* Section 10: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 10: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            10. Official Citations &amp; Regulatory References
+            10. Citations &amp; Regulatory References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

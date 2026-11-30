@@ -25,14 +25,14 @@ interface DelhiGuideArticleProps {
 export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
   const tocItems = [
     { id: 'introduction', label: '1. Introduction: Is Today a Dry Day in Delhi?' },
-    { id: 'gazette-calendar', label: '2. Official Delhi 2026 Gazette Dry Days Calendar' },
+    { id: 'dry-day-calendar', label: '2. Delhi 2026 Dry Days Reference Calendar' },
     { id: 'operating-hours', label: '3. Normal Theka & Bar Timings in Delhi' },
     { id: 'ncr-border-rules', label: '4. The NCR Border Dilemma: Gurugram & Noida Transit Ban' },
     { id: 'cities-localities', label: '5. Delhi NCR Micro-Markets & Localities Covered' },
     { id: 'possession-age-limits', label: '6. Legal Drinking Age (21) & Personal Possession Limits' },
     { id: 'how-to-check', label: '7. How to Check If Tomorrow is Dry Day in Delhi' },
     { id: 'faqs', label: '8. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '9. Official Citations & Regulatory References' },
+    { id: 'citations', label: '9. Citations & Regulatory References' },
   ];
 
   return (
@@ -42,13 +42,13 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             Region: National Capital Territory of Delhi
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">
-            Active 2026 Gazette
+            2026 Reference
           </span>
         </div>
 
@@ -112,28 +112,32 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>1. Introduction: Is Today a Dry Day in Delhi?</span>
           </h2>
           <p>
-            Checking whether today is a dry day or confirming standard <strong className="text-white">Delhi theka timings</strong> requires tracking official government notifications rather than relying on informal holiday lists. In the National Capital Territory of Delhi (NCT), alcoholic beverage sales, excise duties, and vend licensing are administered by the{' '}
-            <strong className="text-white">Department of Excise, Entertainment &amp; Luxury Tax, Government of NCT of Delhi</strong> under the statutory provisions of the{' '}
+            Checking whether today is a dry day or confirming standard <strong className="text-white">Delhi theka timings</strong> requires tracking government notifications rather than relying on informal holiday lists. In the National Capital Territory of Delhi (NCT), alcoholic beverage sales, excise duties, and vend licensing are administered by the{' '}
+            <strong className="text-white">Department of Excise, Entertainment &amp; Luxury Tax, Government of NCT of Delhi</strong> under the provisions of the{' '}
             <strong className="text-neutral-100">Delhi Excise Act, 2009</strong>.
           </p>
           <p>
             In Delhi, retail liquor distribution is managed exclusively through four state government corporations:{' '}
             <strong className="text-neutral-100">DTTDC, DSIIDC, DCCWS, and DSCSC</strong>. Whether you are in New Delhi, South Delhi, Connaught Place,
-            Dwarka, Rohini, Saket, or Lajpat Nagar, statutory dry-day notifications apply uniformly across all government vends and commercial hospitality venues.
+            Dwarka, Rohini, Saket, or Lajpat Nagar, statewide dry-day notifications apply uniformly across all government vends and commercial hospitality venues.
           </p>
           <p>
-            This legal guide covers the complete 2026 gazetted dry-day calendar for Delhi, government retail vend operational hours, and the strict excise transit laws governing travel between Delhi, Gurugram (Haryana), and Noida (Uttar Pradesh).
+            This legal guide covers the 2026 dry-day reference for Delhi, government retail vend operational hours, and the strict excise transit laws governing travel between Delhi, Gurugram (Haryana), and Noida (Uttar Pradesh).
           </p>
         </section>
 
-        {/* Section 2: Gazette Calendar */}
-        <section id="gazette-calendar" className="space-y-4">
+        {/* Section 2: Reference Calendar */}
+        <section id="dry-day-calendar" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>2. Official Delhi 2026 Gazette Dry Days Calendar</span>
+            <span>2. Delhi 2026 Dry Days Reference Calendar</span>
           </h2>
           <p>
-            The Delhi Excise Department notifies mandatory dry days through standing gazette orders each year. On these dates, all government retail vends (thekas), departmental liquor stores, and commercial restaurant bars remain strictly closed:
+            The Delhi Excise Department notifies dry days through standing orders each year. The table below lists traditionally observed 2026 dates for reference;{' '}
+            <Link href="/india/delhi" className="text-amber-400 underline hover:text-white">
+              check the Delhi calendar for listed dates
+            </Link>
+            :
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -155,7 +159,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
                   <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory Pan-India
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -166,7 +170,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
                   <td className="p-3 text-neutral-300">Statewide NCT Delhi</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Gazetted Dry Day
+                      State Observance
                     </span>
                   </td>
                 </tr>
@@ -177,7 +181,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
                   <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory Pan-India
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -188,7 +192,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
                   <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory Pan-India
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -221,7 +225,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
                   <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory 24-Hour Dry Day
+                      Festival Observance
                     </span>
                   </td>
                 </tr>
@@ -308,7 +312,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>5. Delhi NCR Micro-Markets &amp; Localities Covered</span>
           </h2>
           <p>
-            Delhi&apos;s official dry day notifications and excise regulations apply uniformly across all 11 revenue districts and commercial centres:
+            Delhi&apos;s dry day notifications and excise regulations apply uniformly across all 11 revenue districts and commercial centres:
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
@@ -335,7 +339,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             ))}
           </div>
           <p className="text-xs text-neutral-400 pt-1">
-            Retail vends and hospitality establishments across all these zones adhere strictly to gazetted dry-day closures and the 10:00 PM operational cutoff.
+            Retail vends and hospitality establishments across all these zones adhere to declared dry-day closures and the 10:00 PM operational cutoff.
           </p>
         </section>
 
@@ -346,7 +350,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>6. Legal Drinking Age (21) &amp; Personal Possession Limits</span>
           </h2>
           <p>
-            The statutory legal drinking age in Delhi is <strong className="text-white">21 years</strong>. Selling or serving alcohol to any individual under 21 is a punishable offence under Delhi excise law.
+            The legal drinking age in Delhi is <strong className="text-white">21 years</strong>. Selling or serving alcohol to any individual under 21 is a punishable offence under Delhi excise law.
           </p>
           <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/70 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
@@ -396,10 +400,10 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
           </div>
         </section>
 
-        {/* Section 9: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 9: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            9. Official Citations &amp; Regulatory References
+            9. Citations &amp; Regulatory References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

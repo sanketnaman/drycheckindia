@@ -42,7 +42,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-          Alcohol retail and distribution in the state of Punjab is governed by the statutory framework of the venerable <strong>Punjab Excise Act, 1914</strong> and annual state excise policy circulars. Whether you are checking retail wine shop (theka) operating hours in Ludhiana, Amritsar, Jalandhar, or Mohali, verifying gazetted religious dry days like Guru Nanak Jayanti and Guru Gobind Singh Jayanti, or understanding the strict prohibition on bringing cheaper liquor across the Chandigarh border, this guide provides the authoritative legal breakdown.
+          Alcohol retail and distribution in the state of Punjab is governed by the framework of the <strong>Punjab Excise Act, 1914</strong> and annual state excise policy circulars. Whether you are checking retail wine shop (theka) operating hours in Ludhiana, Amritsar, Jalandhar, or Mohali, checking religious dry days like Guru Nanak Jayanti and Guru Gobind Singh Jayanti, or understanding the prohibition on bringing cheaper liquor across the Chandigarh border, this guide provides the legal breakdown.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-xs text-neutral-400">
@@ -51,11 +51,11 @@ export default function PunjabGuideArticle({ guide }: Props) {
             <span className="font-semibold text-neutral-200">Department of Excise &amp; Taxation, Government of Punjab</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Last Fact-Checked</span>
+            <span className="text-neutral-500 block">Last Reviewed</span>
             <span className="font-semibold text-amber-400">{guide.lastReviewedDate}</span>
           </div>
           <div>
-            <span className="text-neutral-500 block">Statutory Basis</span>
+            <span className="text-neutral-500 block">Legal Basis</span>
             <span className="font-semibold text-neutral-200">Punjab Excise Act, 1914 &amp; Punjab Liquor License Rules, 1956</span>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
 
           <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800">
             <span className="text-neutral-400 block mb-1 text-[11px] font-mono uppercase">
-              Statutory Legal Drinking Age
+              Legal Drinking Age
             </span>
             <span className="text-base font-bold text-rose-400 block">25 Years Minimum</span>
             <p className="mt-2 text-neutral-400 leading-relaxed text-[11px]">
@@ -101,13 +101,17 @@ export default function PunjabGuideArticle({ guide }: Props) {
         </div>
       </section>
 
-      {/* Official 2026 Standing Dry Days List in Punjab */}
+      {/* 2026 Standing Dry Days Reference in Punjab */}
       <section className="my-10">
         <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
-          Gazetted Dry Days Calendar 2026 in Punjab
+          Dry Days Reference Calendar 2026 in Punjab
         </h2>
         <p className="text-sm text-neutral-300 mb-6">
-          On gazetted dry days, all licensed retail liquor vends (L-2, L-14A), hotel bars (L-3/L-4/L-5), microbreweries (L-10C), and clubs in Punjab remain completely closed under Section 54 of the Punjab Excise Act:
+          On declared dry days, licensed retail liquor vends (L-2, L-14A), hotel bars (L-3/L-4/L-5), microbreweries (L-10C), and clubs in Punjab remain closed under Section 54 of the Punjab Excise Act. Check the{' '}
+          <Link href="/india/punjab" className="text-amber-400 underline hover:text-white">
+            Punjab calendar for listed dates
+          </Link>
+          :
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900/60">
@@ -130,7 +134,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
               <tr className="hover:bg-neutral-800/30">
                 <td className="p-3.5 sm:p-4 font-semibold text-white">23 March 2026</td>
                 <td className="p-3.5 sm:p-4">Shaheed Bhagat Singh Martyrdom Day</td>
-                <td className="p-3.5 sm:p-4">State Gazette Notice</td>
+                <td className="p-3.5 sm:p-4">State Notice</td>
                 <td className="p-3.5 sm:p-4 text-rose-400 font-semibold">CLOSED (Designated Districts)</td>
               </tr>
               <tr className="hover:bg-neutral-800/30">
@@ -154,7 +158,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
               <tr className="hover:bg-neutral-800/30">
                 <td className="p-3.5 sm:p-4 font-semibold text-white">24 November 2026</td>
                 <td className="p-3.5 sm:p-4">Guru Nanak Jayanti (Prakash Parv)</td>
-                <td className="p-3.5 sm:p-4">Statewide Mandatory</td>
+                <td className="p-3.5 sm:p-4">Statewide</td>
                 <td className="p-3.5 sm:p-4 text-rose-400 font-semibold">CLOSED (Full 24 Hours)</td>
               </tr>
               <tr className="hover:bg-neutral-800/30">
@@ -179,7 +183,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
             A unique democratic safeguard in Punjab’s excise administration is embedded in <strong>Section 26 of the Punjab Panchayati Raj Act, 1994</strong>.
           </p>
           <p>
-            Under this provision, if a rural Gram Sabha passes a formal resolution supported by a two-thirds majority of residents before the 30th of September of an excise year, no licensed retail liquor vend (L-2 or L-14A) can be allocated or opened within the boundaries of that village for the subsequent financial year. Hundreds of villages across Sangrur, Moga, and Hoshiarpur actively utilize this statutory right to enforce local village-level prohibition.
+            Under this provision, if a rural Gram Sabha passes a formal resolution supported by a two-thirds majority of residents before the 30th of September of an excise year, no licensed retail liquor vend (L-2 or L-14A) can be allocated or opened within the boundaries of that village for the subsequent financial year. Hundreds of villages across Sangrur, Moga, and Hoshiarpur actively utilize this legal right to enforce local village-level prohibition.
           </p>
         </div>
       </section>
@@ -202,7 +206,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
               <strong>Highway Excise Naka Checking:</strong> Joint flying squads of the Punjab Excise Department and Punjab Police maintain static checkpoints along the Chandigarh-Mohali border (Housing Board Chowk, Zirakpur barrier, and Kharar flyover).
             </li>
             <li>
-              <strong>Statutory Penalties:</strong> Under Section 61(1) of the Punjab Excise Act, 1914, possession of non-duty paid or smuggled liquor is a cognizable offense punishable with rigorous imprisonment of up to 3 years, heavy pecuniary fines, and immediate confiscation of the transport vehicle.
+              <strong>Legal Penalties:</strong> Under Section 61(1) of the Punjab Excise Act, 1914, possession of non-duty paid or smuggled liquor is a cognizable offense punishable with rigorous imprisonment of up to 3 years, heavy pecuniary fines, and immediate confiscation of the transport vehicle.
             </li>
           </ul>
         </div>
@@ -220,7 +224,7 @@ export default function PunjabGuideArticle({ guide }: Props) {
           >
             <div>
               <span className="font-semibold text-white block">Guru Nanak Jayanti 2026 (24 Nov)</span>
-              <span className="text-neutral-400 text-[11px]">Punjab, Delhi NCR &amp; Haryana mandatory closure rules</span>
+              <span className="text-neutral-400 text-[11px]">Punjab, Delhi NCR &amp; Haryana closure rules</span>
             </div>
             <span className="text-amber-400 font-bold ml-2">&rarr;</span>
           </Link>

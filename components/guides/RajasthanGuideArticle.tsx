@@ -23,17 +23,17 @@ interface RajasthanGuideArticleProps {
 
 export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticleProps) {
   const tocItems = [
-    { id: 'introduction', label: '1. Introduction & Statutory Framework' },
-    { id: 'eight-pm-rule', label: '2. The Strict 8:00 PM Theka Closing Rule' },
-    { id: 'gazette-calendar', label: '3. Official Rajasthan 2026 Gazette Dry Days Calendar' },
+    { id: 'introduction', label: '1. Introduction & Legal Framework' },
+    { id: 'eight-pm-rule', label: '2. The 8:00 PM Theka Closing Rule' },
+    { id: 'dry-day-calendar', label: '3. Rajasthan 2026 Dry Days Reference Calendar' },
     { id: 'election-border-rules', label: '4. Elections (Section 135C) & Interstate Border Enforcement' },
     { id: 'cities-covered', label: '5. Cities Covered: Jaipur, Jodhpur, Udaipur, Kota & Beyond' },
     { id: 'mount-abu-pushkar', label: '6. Tourist & Sacred Towns: Mount Abu & Pushkar Rules' },
     { id: 'hotel-bar-timings', label: '7. Heritage Hotel Bar Timings vs Retail Theka Timings' },
     { id: 'drinking-age', label: '8. Minimum Legal Drinking Age (21) & Possession Limits' },
-    { id: 'how-to-check', label: '9. How to Verify Real-Time Rajasthan Dry-Day Status' },
+    { id: 'how-to-check', label: '9. How to Check Real-Time Rajasthan Dry-Day Status' },
     { id: 'faqs', label: '10. Frequently Asked Questions (FAQs)' },
-    { id: 'official-sources', label: '11. Official Citations & Regulatory References' },
+    { id: 'citations', label: '11. Citations & Regulatory References' },
   ];
 
   return (
@@ -43,13 +43,13 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Scale className="h-3.5 w-3.5" />
-            Official State Excise Guide
+            State Excise Guide
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
             State: Rajasthan
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">
-            Active 2026 Gazette
+            2026 Reference
           </span>
         </div>
 
@@ -110,16 +110,16 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
         <section id="introduction" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Scale className="h-5 w-5 text-amber-400" />
-            <span>1. Introduction &amp; Statutory Framework</span>
+            <span>1. Introduction &amp; Legal Framework</span>
           </h2>
           <p>
             In Rajasthan, alcohol manufacture, distribution, and retail theka licensing are administered by the{' '}
-            <strong className="text-white">Rajasthan Excise Department</strong> under the statutory authority of the{' '}
+            <strong className="text-white">Rajasthan Excise Department</strong> under the authority of the{' '}
             <strong className="text-neutral-100">Rajasthan Excise Act, 1950</strong>.
           </p>
           <p>
             Whether you are visiting Jaipur (the Pink City), Jodhpur (the Blue City), Udaipur (the City of Lakes), Kota, Bikaner, or Mount Abu,
-            statewide gazetted dry-day circulars and retail operational mandates apply uniformly across all commercial licenses.
+            statewide dry-day circulars and retail operational rules apply uniformly across all commercial licenses.
           </p>
         </section>
 
@@ -143,11 +143,11 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
           </div>
         </section>
 
-        {/* Section 3: Gazette Calendar */}
-        <section id="gazette-calendar" className="space-y-4">
+        {/* Section 3: Reference Calendar */}
+        <section id="dry-day-calendar" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <Calendar className="h-5 w-5 text-amber-400" />
-            <span>3. Official Rajasthan 2026 Gazette Dry Days Calendar</span>
+            <span>3. Rajasthan 2026 Dry Days Reference Calendar</span>
           </h2>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -169,7 +169,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide (All Districts)</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -180,7 +180,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Rajasthan</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Gazetted Dry Day
+                      State Observance
                     </span>
                   </td>
                 </tr>
@@ -202,7 +202,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Rajasthan</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -213,7 +213,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Rajasthan</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Mandatory
+                      National Observance
                     </span>
                   </td>
                 </tr>
@@ -235,7 +235,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
                   <td className="p-3 text-neutral-300">Statewide Rajasthan</td>
                   <td className="p-3">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Mandatory 24-Hour Dry Day
+                      Festival Observance
                     </span>
                   </td>
                 </tr>
@@ -254,7 +254,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
             Beyond standing national and religious holidays, <strong className="text-white">Section 135C of the Representation of the People Act, 1951</strong> mandates a 48-hour dry window prior to the close of polling (and a full counting-day closure) during Lok Sabha, Rajasthan Vidhan Sabha, Municipal, and Panchayati Raj elections. Under the <strong className="text-white">Rajasthan Excise Act, 1950</strong>, District Collectors frequently extend this restriction up to an 8-kilometre or 3-kilometre belt along adjoining districts when neighbouring states (such as Haryana, Uttar Pradesh, or Madhya Pradesh) go to polls.
           </p>
           <p className="text-xs text-neutral-300">
-            <strong className="text-white">Important Gujarat &amp; Haryana Border Caution:</strong> Because Gujarat enforces total statutory prohibition, Rajasthan excise and Gujarat police run strict highway nakabandi along Abu Road, Udaipur–Shamlaji, and Banswara borders. Conversely, bringing lower-priced Haryana or Chandigarh liquor into Jaipur, Alwar, or Bikaner without a Rajasthan excise permit is an offence punishable with vehicle seizure and prosecution under Section 19/54 of the Rajasthan Excise Act.
+            <strong className="text-white">Important Gujarat &amp; Haryana Border Caution:</strong> Because Gujarat enforces total prohibition under the Gujarat Prohibition Act, Rajasthan excise and Gujarat police run strict highway nakabandi along Abu Road, Udaipur–Shamlaji, and Banswara borders. Conversely, bringing lower-priced Haryana or Chandigarh liquor into Jaipur, Alwar, or Bikaner without a Rajasthan excise permit is an offence punishable with vehicle seizure and prosecution under Section 19/54 of the Rajasthan Excise Act.
           </p>
         </section>
 
@@ -292,7 +292,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
             ))}
           </div>
           <p className="text-xs text-neutral-400 pt-1">
-            Whether you are in Jaipur, Jodhpur, Udaipur, or Kota, all municipal regions follow identical statewide gazette notifications and the uniform 8:00 PM retail vend closing curfew.
+            Whether you are in Jaipur, Jodhpur, Udaipur, or Kota, all municipal regions follow identical statewide notifications and the uniform 8:00 PM retail vend closing curfew.
           </p>
         </section>
 
@@ -318,7 +318,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
             <span>7. Heritage Hotel Bar Timings vs Retail Theka Timings</span>
           </h2>
           <p>
-            While retail liquor stores shutter at 8:00 PM, licensed heritage hotels, 4-star/5-star luxury resorts, and approved hotel dining lounges are authorized to serve resident guests and dining patrons until <strong className="text-white font-mono">11:00 PM or 12:00 Midnight</strong>. However, on official gazetted dry days, hotel bars must also suspend alcohol service completely.
+            While retail liquor stores shutter at 8:00 PM, licensed heritage hotels, 4-star/5-star luxury resorts, and approved hotel dining lounges are authorized to serve resident guests and dining patrons until <strong className="text-white font-mono">11:00 PM or 12:00 Midnight</strong>. However, on declared dry days, hotel bars must also suspend alcohol service completely.
           </p>
         </section>
 
@@ -329,7 +329,7 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
             <span>8. Minimum Legal Drinking Age (21) &amp; Possession Limits</span>
           </h2>
           <p>
-            The statutory minimum legal drinking age in Rajasthan is <strong className="text-white font-mono">21 years</strong>.
+            The minimum legal drinking age in Rajasthan is <strong className="text-white font-mono">21 years</strong>.
             For personal consumption, an individual without a specialized commercial excise permit may possess up to 12 standard bottles (750ml IMFL or beer) of Rajasthan-duty-paid liquor—always keep the printed excise retail bill handy when traveling between districts.
           </p>
         </section>
@@ -382,10 +382,10 @@ export default function RajasthanGuideArticle({ guide }: RajasthanGuideArticlePr
           </div>
         </section>
 
-        {/* Section 11: Official Sources */}
-        <section id="official-sources" className="space-y-4 border-t border-neutral-800 pt-6">
+        {/* Section 11: Citations */}
+        <section id="citations" className="space-y-4 border-t border-neutral-800 pt-6">
           <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-wider">
-            11. Official Citations &amp; Regulatory References
+            11. Citations &amp; Regulatory References
           </h2>
           <ul className="space-y-2">
             {guide.sources.map((src, idx) => (

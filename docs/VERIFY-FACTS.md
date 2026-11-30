@@ -415,3 +415,19 @@ Total rows: **406**
 | `data/states/lakshadweep.ts` | 6 | Regime | regime: "partial-prohibition" (regime to verify) |  |
 | `data/states/manipur.ts` | 6 | Regime | regime: "partial-prohibition" (regime to verify) |  |
 | `data/states/mizoram.ts` | 6 | Regime | regime: "prohibition" (regime to verify) |  |
+| `components/guides/DelhiGuideArticle.tsx` | 261 | Timing | 10:00 AM to 10:00 PM (Delhi retail vends; 600+ government vends) |  |
+| `components/guides/DelhiGuideArticle.tsx` | 271 | Timing | 11:00 AM to 1:00 AM (L-17/L-18 bars; 5-star hotels up to 3:00 AM) |  |
+| `components/guides/DelhiGuideArticle.tsx` | 297 | Penalty / Jail, Rupee Amount | up to 3 years imprisonment or fines up to ₹1,00,000 (Section 33 Delhi Excise Act, 2009) |  |
+| `components/guides/DelhiGuideArticle.tsx` | 356 | Possession / Limit | 9 Litres IMFL, 18 Litres beer/alcopop, 18 Litres wine per individual |  |
+| `components/guides/MaharashtraGuideArticle.tsx` | 345 | Timing | 10:00 AM to 10:30 PM (FL-BR-II wine shops); 10:00 PM country liquor; 11:00 AM to 1:30 AM (FL-III bars) |  |
+| `components/guides/MaharashtraGuideArticle.tsx` | 409 | Legal Age | 21 years (mild beer & wine), 25 years (hard liquor/spirits) |  |
+| `components/guides/KarnatakaGuideArticle.tsx` | 257 | Timing | 10:00 AM to 10:30 PM (CL-2 retail); 10:00 AM to 11:30 PM weekdays / 1:00 AM weekends (CL-9 Bengaluru) |  |
+| `components/guides/KarnatakaGuideArticle.tsx` | 339 | Possession / Limit | 18.2 litres beer or 4.6 litres IMFL (Rule 21) |  |
+| `components/guides/RajasthanGuideArticle.tsx` | 138 | Timing | 8:00 PM retail liquor shop closing rule (since 2008); hotel bars 11:00 PM / 12:00 Midnight |  |
+| `components/guides/RajasthanGuideArticle.tsx` | 333 | Possession / Limit | 12 standard bottles (750ml IMFL or beer) |  |
+| `components/guides/WestBengalGuideArticle.tsx` | 305 | Timing | 12:00 PM – 10:00 PM (FL Off, 10:30 PM select KMC); 12:00 PM – 12:00 Midnight (FL On, up to 2/4 AM) |  |
+| `components/guides/WestBengalGuideArticle.tsx` | 353 | Possession / Limit | 12 quart bottles (9 Litres) Foreign Liquor, 12 bottles (7.8 Litres) Beer, 4 bottles Country Spirit |  |
+| `components/guides/GoaLiquorGuideArticle.tsx` | 113 | Possession / Limit, Rupee Amount | Form 25 permit: max 2 bottles (750ml each), fee ₹20 to ₹25 |  |
+| `components/guides/GoaLiquorGuideArticle.tsx` | 245 | Penalty / Jail, Rupee Amount | Section 65 Maharashtra Prohibition Act, 1949: up to 5 years imprisonment and fines starting at ₹25,000 |  |
+| `components/guides/PunjabGuideArticle.tsx` | 76 | Timing, Legal Age | 9:00 AM – 11:00 PM (municipal corporations; 10:00 PM rural); 25 years minimum age (Section 29 Punjab Excise Act, 1914) |  |
+| `components/guides/PunjabGuideArticle.tsx` | 205 | Penalty / Jail | Section 61(1) Punjab Excise Act, 1914: up to 3 years imprisonment and fines |  |
