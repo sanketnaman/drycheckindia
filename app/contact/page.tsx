@@ -56,7 +56,7 @@ export default function ContactPage() {
     name: 'DryCheck India Contact & Editorial Desk',
     url: `${SITE_URL}/contact`,
     description:
-      'Editorial, verification, and statutory grievance desk for alcohol excise policy updates and gazette notifications across India.',
+      'Editorial, verification, and grievance desk for alcohol excise policy updates and gazette notifications across India.',
     mainEntity: {
       '@type': 'Organization',
       name: 'DryCheck India',

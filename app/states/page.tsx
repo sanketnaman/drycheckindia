@@ -108,7 +108,7 @@ export default function StatesIndexPage() {
     '@type': 'CollectionPage',
     name: 'DryCheck India All States and Union Territories Directory',
     description:
-      'Official directory covering alcohol laws, retail shop timings, scheduled dry days, legal drinking age, and excise notifications across all 36 Indian States and Union Territories.',
+      'Directory covering alcohol laws, retail shop timings, scheduled dry days, legal drinking age, and excise notifications across all 36 Indian States and Union Territories.',
     url: `${SITE_URL}/states`,
     publisher: {
       '@type': 'Organization',

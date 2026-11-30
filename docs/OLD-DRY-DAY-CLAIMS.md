@@ -210,4 +210,15 @@ States archived: **36** | Total saved claims: **47**
 ### dry-states-in-india-2026
 - **metaDescription**: Complete legal list of dry states in India 2026. Total prohibition in Bihar, Gujarat & Nagaland, restricted regimes in Mizoram & Lakshadweep, and open states.
 
+## Step 8C Part 4: Removed approved metadata/JSON-LD claims (2026-11-30)
+
+### app/guides/page.tsx
+- **metadata.description / openGraph.description / twitter.description**: Authoritative, verified legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.
+
+### app/states/page.tsx
+- **JSON-LD description**: Official directory covering alcohol laws, retail shop timings, scheduled dry days, legal drinking age, and excise notifications across all 36 Indian States and Union Territories.
+
+### app/contact/page.tsx
+- **JSON-LD description**: Editorial, verification, and statutory grievance desk for alcohol excise policy updates and gazette notifications across India.
+
 

@@ -11,14 +11,14 @@ const SITE_URL = 'https://drycheck.in';
 export const metadata: Metadata = {
   title: 'State Dry Day Guides & Legal Reference',
   description:
-    'Authoritative, verified legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
+    'Legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
   alternates: {
     canonical: `${SITE_URL}/guides`,
   },
   openGraph: {
     title: 'State Dry Day Guides & Legal Reference | DryCheck India',
     description:
-      'Authoritative, verified legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
+      'Legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
     url: `${SITE_URL}/guides`,
     siteName: 'DryCheck India',
     type: 'website',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'State Dry Day Guides & Legal Reference | DryCheck India',
     description:
-      'Authoritative, verified legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
+      'Legal and regulatory guides on dry days, election alcohol restrictions, and state excise policies across India.',
   },
 };
 

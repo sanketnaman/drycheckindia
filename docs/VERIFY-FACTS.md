@@ -432,4 +432,3 @@ Total rows: **406**
 | `components/guides/PunjabGuideArticle.tsx` | 76 | Timing, Legal Age | 9:00 AM – 11:00 PM (municipal corporations; 10:00 PM rural); 25 years minimum age (Section 29 Punjab Excise Act, 1914) |  |
 | `components/guides/PunjabGuideArticle.tsx` | 205 | Penalty / Jail | Section 61(1) Punjab Excise Act, 1914: up to 3 years imprisonment and fines |  |
 | `app/about/page.tsx` | 157 | Act / Rule | and on counting days (Section 135C covers the 48-hour period; counting-day bans come from separate orders) |  |
-| `app/states/page.tsx` | 111 | Copy / JSON-LD | "Official directory" in /states JSON-LD description (needs approval to change) |  |
