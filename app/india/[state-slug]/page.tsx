@@ -37,14 +37,11 @@ const VERIFIED_EXCISE_PORTALS: Record<string, { url: string; domain: string }> =
   kerala: { url: 'https://keralaexcise.gov.in/', domain: 'keralaexcise.gov.in' },
   nagaland: { url: 'https://excise.nagaland.gov.in/', domain: 'excise.nagaland.gov.in' },
   mizoram: { url: 'https://excise.mizoram.gov.in/', domain: 'excise.mizoram.gov.in' },
-  lakshadweep: { url: 'https://lakshadweep.gov.in/', domain: 'lakshadweep.gov.in' },
   'madhya-pradesh': { url: 'https://excise.mp.gov.in/', domain: 'excise.mp.gov.in' },
   odisha: { url: 'https://excise.odisha.gov.in/', domain: 'excise.odisha.gov.in' },
   chhattisgarh: { url: 'https://excise.cg.nic.in/', domain: 'excise.cg.nic.in' },
   assam: { url: 'https://excise.assam.gov.in/', domain: 'excise.assam.gov.in' },
   uttarakhand: { url: 'https://excise.uk.gov.in/', domain: 'excise.uk.gov.in' },
-  sikkim: { url: 'https://www.sikkim.gov.in/', domain: 'www.sikkim.gov.in' },
-  manipur: { url: 'https://manipur.gov.in/', domain: 'manipur.gov.in' },
 };
 import {
   Calendar,

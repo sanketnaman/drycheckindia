@@ -460,3 +460,6 @@ Total rows: **406**
 | `lib/state-excise-profiles.ts` | - | Excise Portal (meghalaya) | https://megexcise.gov.in (status: ENOTFOUND) |  |
 | `lib/state-excise-profiles.ts` | - | Excise Portal (arunachal-pradesh) | https://arunachalexcise.gov.in (status: ENOTFOUND) |  |
 | `lib/state-excise-profiles.ts` | - | Excise Portal (andaman-and-nicobar-islands) | https://andaman.gov.in (status: UND_ERR_CONNECT_TIMEOUT) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (lakshadweep) | https://lakshadweep.gov.in (general govt portal, not excise-specific) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (sikkim) | https://sikkim.gov.in (general govt portal, not excise-specific) |  |
+| `lib/state-excise-profiles.ts` | - | Excise Portal (manipur) | https://manipur.gov.in (general govt portal, not excise-specific) |  |
