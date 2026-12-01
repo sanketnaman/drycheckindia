@@ -251,4 +251,17 @@ States archived: **36** | Total saved claims: **47**
 ### components/guides/RajasthanGuideArticle.tsx
 - **Section 5 (L268)**: Rajasthan state excise regulations and dry-day mandates apply uniformly across all major cities and 50 administrative districts:
 
+## Step 10A Part 3: Removed hardcoded 2026 table rows (2026-12-01)
+
+### delhi-dry-days-2026
+- **Intro**: The Delhi Excise Department notifies dry days through standing orders each year. The table below lists traditionally observed 2026 dates for reference;
+- **26 January 2026 (Monday)**: Republic Day | All 11 Districts of Delhi | National Observance
+- **30 January 2026 (Friday)**: Martyrs' Day (Mahatma Gandhi Death Anniversary) | Statewide NCT Delhi | State Observance
+- **15 August 2026 (Saturday)**: Independence Day | All 11 Districts of Delhi | National Observance
+- **02 October 2026 (Friday)**: Mahatma Gandhi Jayanti | All 11 Districts of Delhi | National Observance
+- **20 October 2026 (Tuesday)**: Dussehra (Vijayadashami) | NCT Delhi | Religious Dry Day
+- **26 October 2026 (Monday)**: Maharishi Valmiki Jayanti | NCT Delhi | Religious Dry Day
+- **08 November 2026 (Sunday)**: Diwali (Deepawali) | All 11 Districts of Delhi | Festival Observance
+- **24 November 2026 (Tuesday)**: Guru Nanak Jayanti | NCT Delhi | Religious Dry Day
+
 

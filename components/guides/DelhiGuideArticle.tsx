@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Guide } from '@/lib/guides';
+import delhiData from '@/data/states/delhi';
+import { formatDateDisplay, formatSourceLine, getEntryStatusLabel } from '@/lib/dryday';
 import TableOfContents from '@/components/guides/TableOfContents';
 import {
   Calendar,
@@ -133,11 +135,11 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>2. Delhi 2026 Dry Days Reference Calendar</span>
           </h2>
           <p>
-            The Delhi Excise Department notifies dry days through standing orders each year. The table below lists traditionally observed 2026 dates for reference;{' '}
+            Dates below are taken from Delhi Excise Department orders linked in each row. Retail liquor vends close on these dates; some hotel and club licences follow different rules.{' '}
             <Link href="/india/delhi" className="text-amber-400 underline hover:text-white">
-              check the Delhi calendar for listed dates
+              Check the Delhi calendar for listed dates
             </Link>
-            :
+            .
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
@@ -145,101 +147,47 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
               <thead>
                 <tr className="border-b border-neutral-800 bg-neutral-900/80 text-neutral-300">
                   <th className="p-3 font-semibold">Date</th>
-                  <th className="p-3 font-semibold">Day</th>
-                  <th className="p-3 font-semibold">Occasion / Festival</th>
-                  <th className="p-3 font-semibold">Scope in Delhi</th>
-                  <th className="p-3 font-semibold">Closure Status</th>
+                  <th className="p-3 font-semibold">Occasion</th>
+                  <th className="p-3 font-semibold">Status</th>
+                  <th className="p-3 font-semibold">Source</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-800/60">
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">26 January 2026</td>
-                  <td className="p-3 text-neutral-300">Monday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Republic Day</strong></td>
-                  <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Observance
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">30 January 2026</td>
-                  <td className="p-3 text-neutral-300">Friday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Martyrs&apos; Day (Mahatma Gandhi Death Anniversary)</strong></td>
-                  <td className="p-3 text-neutral-300">Statewide NCT Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      State Observance
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">15 August 2026</td>
-                  <td className="p-3 text-neutral-300">Saturday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Independence Day</strong></td>
-                  <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Observance
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">02 October 2026</td>
-                  <td className="p-3 text-neutral-300">Friday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Mahatma Gandhi Jayanti</strong></td>
-                  <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      National Observance
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">20 October 2026</td>
-                  <td className="p-3 text-neutral-300">Tuesday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Dussehra (Vijayadashami)</strong></td>
-                  <td className="p-3 text-neutral-300">NCT Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Religious Dry Day
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">26 October 2026</td>
-                  <td className="p-3 text-neutral-300">Monday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Maharishi Valmiki Jayanti</strong></td>
-                  <td className="p-3 text-neutral-300">NCT Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Religious Dry Day
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">08 November 2026</td>
-                  <td className="p-3 text-neutral-300">Sunday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Diwali (Deepawali)</strong></td>
-                  <td className="p-3 text-neutral-300">All 11 Districts of Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Festival Observance
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">24 November 2026</td>
-                  <td className="p-3 text-neutral-300">Tuesday</td>
-                  <td className="p-3 text-neutral-200"><strong className="text-white">Guru Nanak Jayanti</strong></td>
-                  <td className="p-3 text-neutral-300">NCT Delhi</td>
-                  <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60">
-                      Religious Dry Day
-                    </span>
-                  </td>
-                </tr>
+                {delhiData.dryDays
+                  .filter((d) => d.date.startsWith('2026-'))
+                  .slice()
+                  .sort((a, b) => a.date.localeCompare(b.date))
+                  .map((entry) => {
+                    const sourceText = formatSourceLine(entry.source);
+                    return (
+                      <tr key={entry.date}>
+                        <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">
+                          {formatDateDisplay(entry.date, { showDayOfWeek: true })}
+                        </td>
+                        <td className="p-3 text-neutral-200">
+                          <strong className="text-white">{entry.occasion}</strong>
+                        </td>
+                        <td className="p-3">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800/60 whitespace-nowrap">
+                            {getEntryStatusLabel(entry.status)}
+                          </span>
+                        </td>
+                        <td className="p-3 text-neutral-300">
+                          {entry.source?.url && sourceText ? (
+                            <a
+                              href={entry.source.url}
+                              target="_blank"
+                              rel="noopener"
+                              className="inline-flex items-center gap-1 text-amber-400 hover:underline"
+                            >
+                              <span>{sourceText}</span>
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                            </a>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
               </tbody>
             </table>
           </div>
