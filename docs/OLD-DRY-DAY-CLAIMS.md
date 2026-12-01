@@ -273,4 +273,12 @@ States archived: **36** | Total saved claims: **47**
 - **Delhi NCR: Party Licenses & Curfews (L228)**: Private party organizers and banquet venues serving liquor must apply for an online L-49A (1-day personal party permit) via the Delhi Excise Portal.
 - **Excise Laws for Christmas Parties & Farmhouse Gatherings (L266)**: In states like Delhi (L-49A), Uttar Pradesh (FL-11 occasional permit), and Maharashtra (FL-4 one-day party license), serving alcohol at a hired commercial premises legally requires an online one-day license costing between ₹2,000 and ₹10,000 depending on guest count.
 
+## Step 10B Part 2: Deduplicated Delhi guide sections (2026-12-01)
+
+### delhi-dry-days-2026
+- **Section 3 (#operating-hours)**: Private retail liquor stores are not permitted in Delhi; all vends are run by government corporations. Regular operating schedules are as follows: Retail Liquor Vends (Thekas) 10:00 AM to 10:00 PM. Delhi's 600+ government vends shut down operations strictly at 10:00 PM. Vending or distributing alcohol past 10:00 PM is strictly prohibited under Delhi excise law. Licensed Bars, Pubs & Hotel Lounges 11:00 AM to 1:00 AM (L-17/L-18 licenses). Five-star and luxury hotel establishments with specialized excise endorsements may operate until 3:00 AM.
+- **Section 6 (#possession-age-limits)**: The legal drinking age in Delhi is 21 years. Selling or serving alcohol to any individual under 21 is a punishable offence under Delhi excise law. Personal Individual Possession Limits in Delhi: IMFL / Spirits: Maximum 9 Litres per individual; Beer, Cider & Mild Alcopop: Maximum 18 Litres per individual; Wine: Maximum 18 Litres per individual.
+- **FAQ (Q2)**: Licensed retail liquor vends operated by Delhi government corporations (DTTDC, DSIIDC, DCCWS, and DSCSC) operate strictly from 10:00 AM to 10:00 PM throughout the week, except on declared dry days.
+- **FAQ (Q5)**: The legal drinking age in the National Capital Territory of Delhi is 21 years. Retail vends and licensed bars are legally prohibited from selling or serving alcohol to any individual below 21 years of age.
+
 

@@ -200,30 +200,12 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>3. Normal Theka &amp; Bar Timings in Delhi</span>
           </h2>
           <p>
-            Private retail liquor stores are not permitted in Delhi; all vends are run by government corporations. Regular operating schedules are as follows:
+            Regular retail vend and bar operating schedules in Delhi are maintained on our state page. See{' '}
+            <Link href="/india/delhi" className="text-amber-400 font-semibold underline hover:text-white">
+              Delhi liquor rules and today&apos;s dry day status
+            </Link>
+            .
           </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Store className="h-4 w-4 text-amber-400" />
-                <span>Retail Liquor Vends (Thekas)</span>
-              </h3>
-              <p className="text-xs text-neutral-300">
-                <strong className="text-white font-mono">10:00 AM to 10:00 PM</strong>. Delhi&apos;s 600+ government vends shut down operations strictly at 10:00 PM. Vending or distributing alcohol past 10:00 PM is strictly prohibited under Delhi excise law.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Beer className="h-4 w-4 text-amber-400" />
-                <span>Licensed Bars, Pubs &amp; Hotel Lounges</span>
-              </h3>
-              <p className="text-xs text-neutral-300">
-                <strong className="text-white font-mono">11:00 AM to 1:00 AM</strong> (L-17/L-18 licenses). Five-star and luxury hotel establishments with specialized excise endorsements may operate until 3:00 AM.
-              </p>
-            </div>
-          </div>
         </section>
 
         {/* Section 4: The NCR Border Dilemma */}
@@ -298,18 +280,12 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>6. Legal Drinking Age (21) &amp; Personal Possession Limits</span>
           </h2>
           <p>
-            The legal drinking age in Delhi is <strong className="text-white">21 years</strong>. Selling or serving alcohol to any individual under 21 is a punishable offence under Delhi excise law.
+            Delhi&apos;s legal drinking age and personal possession allowances are detailed on our state page. See{' '}
+            <Link href="/india/delhi" className="text-amber-400 font-semibold underline hover:text-white">
+              Delhi liquor rules and today&apos;s dry day status
+            </Link>
+            .
           </p>
-          <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/70 space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Personal Individual Possession Limits in Delhi:
-            </h3>
-            <ul className="list-disc pl-5 space-y-1 text-xs text-neutral-300">
-              <li><strong className="text-white">Indian Made Foreign Liquor (IMFL) / Spirits:</strong> Maximum 9 Litres per individual</li>
-              <li><strong className="text-white">Beer, Cider &amp; Mild Alcopop:</strong> Maximum 18 Litres per individual</li>
-              <li><strong className="text-white">Wine:</strong> Maximum 18 Litres per individual</li>
-            </ul>
-          </div>
         </section>
 
         {/* Section 7: How to Check */}

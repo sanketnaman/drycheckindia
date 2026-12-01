@@ -384,12 +384,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'What are the normal theka and wine shop timings in Delhi?',
         answer:
-          'Licensed retail liquor vends operated by Delhi government corporations (DTTDC, DSIIDC, DCCWS, and DSCSC) operate strictly from 10:00 AM to 10:00 PM throughout the week, except on declared dry days.',
+          'Check Delhi liquor rules and today\'s dry day status at https://drycheck.in/india/delhi for current retail vend and bar operating hours.',
       },
       {
         question: 'Are bars and restaurants open in Delhi on dry days?',
         answer:
-          'On declared dry days, sale and service of alcohol is prohibited in standalone bars, clubs, and dining restaurants (L-17/L-18 licenses). However, licensed bars located within luxury star-rated hotels (such as 4-star and 5-star properties holding valid excise permits) are occasionally permitted to serve in-house resident guests depending on specific excise orders.',
+          'On declared dry days, sale and service of alcohol is prohibited in standalone bars, clubs, and dining restaurants. Licensed bars within luxury star-rated hotels may follow specific excise order conditions.',
       },
       {
         question: 'Can I legally bring alcohol from Gurugram (Haryana) into Delhi on a dry day?',
@@ -399,7 +399,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'What is the legal drinking age in Delhi?',
         answer:
-          'The legal drinking age in the National Capital Territory of Delhi is 21 years. Retail vends and licensed bars are legally prohibited from selling or serving alcohol to any individual below 21 years of age.',
+          'See Delhi liquor rules and today\'s dry day status at https://drycheck.in/india/delhi for the legal drinking age and personal possession rules.',
       },
       {
         question: 'Which areas and localities of Delhi NCR are covered under these rules?',
