@@ -202,7 +202,7 @@ export default function NewYearGuideArticle({ guide }: Props) {
               <span>One-Day Occasional Party Licenses</span>
             </h3>
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Organizing a ticketed or private party at a rented farmhouse, terrace, community hall, or commercial lounge without a temporary liquor permit is illegal. In Delhi, apply for the <strong>L-49A permit</strong>; in Maharashtra, obtain the <strong>FL-4 license</strong>; and in Uttar Pradesh, procure an <strong>FL-11 temporary occasion license</strong> online.
+              Organizing a ticketed or private party at a rented farmhouse, terrace, community hall, or commercial lounge without a temporary liquor permit is illegal. In Delhi, banquet halls and farmhouses require a <strong>P-10 permit</strong>; in Maharashtra, obtain the <strong>FL-4 license</strong>; and in Uttar Pradesh, procure an <strong>FL-11 temporary occasion license</strong> online.
             </p>
           </div>
 
@@ -215,6 +215,22 @@ export default function NewYearGuideArticle({ guide }: Props) {
               Every city police department (Delhi Police, Mumbai Police, Bengaluru Traffic Police) sets up hundreds of checkpoint barricades on 31 December night equipped with Alcometer breathalyzers. Under Section 185 of the Motor Vehicles Act, driving with blood alcohol content (BAC) exceeding 30mg per 100ml attracts an immediate ₹10,000 fine, vehicle impoundment, and suspension of driving licenses.
             </p>
           </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-1.5">
+          <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            <strong className="text-white">Delhi Banquet Halls &amp; Farmhouses (P-10 Permit):</strong> Banquet halls and farmhouses in Delhi that host weddings, parties, events, or social functions where liquor is served require a separate P-10 permit for each event, and where a venue has more than one hall or space, each needs its own permit. The fee is ₹15,000 per event per banquet hall or farmhouse. A valid permit must be held (applying alone is not enough), liquor must be bought from licensed Delhi vends, purchase bills must be kept, and violations attract action under the Delhi Excise Act and Rules.
+          </p>
+          <p className="text-[11px] text-amber-400">
+            <a
+              href="https://excise.delhi.gov.in/sites/default/files/Excise/circulars-orders/special_camp_p-10.pdf"
+              target="_blank"
+              rel="noopener"
+              className="underline hover:text-white"
+            >
+              Source: Delhi Excise Department public notice, Ref. F.(329)/Ex./Permit/2026-27/281, dated 22.10.2026
+            </a>
+          </p>
         </div>
       </section>
 

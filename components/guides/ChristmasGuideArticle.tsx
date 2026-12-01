@@ -225,7 +225,17 @@ export default function ChristmasGuideArticle({ guide }: Props) {
               <span>Delhi NCR: Party Licenses &amp; Curfews</span>
             </h3>
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              In Delhi, retail vends operate from 10:00 AM to 10:00 PM. Private party organizers and banquet venues serving liquor must apply for an online <strong>L-49A (1-day personal party permit)</strong> via the Delhi Excise Portal. In neighbouring Gurugram and Noida, modern retail outlets operate without dry-day impediments.
+              In Delhi, retail vends operate from 10:00 AM to 10:00 PM. Banquet halls and farmhouses in Delhi that host parties, events, or social functions where liquor is served require a separate <strong>P-10 permit</strong> for each event (₹15,000 per event per banquet hall or farmhouse; each hall or space needs its own permit, a valid permit must be held, liquor must be bought from licensed Delhi vends, and purchase bills must be kept). In neighbouring Gurugram and Noida, modern retail outlets operate without dry-day impediments.
+            </p>
+            <p className="mt-2 text-[11px] text-amber-400">
+              <a
+                href="https://excise.delhi.gov.in/sites/default/files/Excise/circulars-orders/special_camp_p-10.pdf"
+                target="_blank"
+                rel="noopener"
+                className="underline hover:text-white"
+              >
+                Source: Delhi Excise Department public notice, Ref. F.(329)/Ex./Permit/2026-27/281, dated 22.10.2026
+              </a>
             </p>
           </div>
 
@@ -263,7 +273,7 @@ export default function ChristmasGuideArticle({ guide }: Props) {
           </p>
           <ul className="list-disc pl-5 space-y-2 text-neutral-300">
             <li>
-              <strong>Temporary Occasional License:</strong> In states like Delhi (L-49A), Uttar Pradesh (FL-11 occasional permit), and Maharashtra (FL-4 one-day party license), serving alcohol at a hired commercial premises legally requires an online one-day license costing between ₹2,000 and ₹10,000 depending on guest count.
+              <strong>Temporary Occasional License:</strong> In Delhi, banquet halls and farmhouses require a separate P-10 permit per event (₹15,000 per event per hall or space). In Uttar Pradesh (FL-11 occasional permit) and Maharashtra (FL-4 one-day party license), serving alcohol at a hired commercial premises also requires a temporary licence.
             </li>
             <li>
               <strong>Duty-Paid Barcode Requirement:</strong> All bottles served at commercial gatherings must bear the legitimate excise hologram and barcode of the host state. Serving non-duty paid liquor (e.g. Haryana bottles at a Noida farmhouse) is a non-bailable offense resulting in immediate raid and property seizure.

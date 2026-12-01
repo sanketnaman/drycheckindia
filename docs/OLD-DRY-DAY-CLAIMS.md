@@ -264,4 +264,13 @@ States archived: **36** | Total saved claims: **47**
 - **08 November 2026 (Sunday)**: Diwali (Deepawali) | All 11 Districts of Delhi | Festival Observance
 - **24 November 2026 (Tuesday)**: Guru Nanak Jayanti | NCT Delhi | Religious Dry Day
 
+## Step 10B Part 1: Replaced Delhi L-49A / temporary licence claims (2026-12-01)
+
+### new-year-2027-dry-day
+- **New Year Party Laws (L205)**: In Delhi, apply for the L-49A permit;
+
+### christmas-2026-dry-day
+- **Delhi NCR: Party Licenses & Curfews (L228)**: Private party organizers and banquet venues serving liquor must apply for an online L-49A (1-day personal party permit) via the Delhi Excise Portal.
+- **Excise Laws for Christmas Parties & Farmhouse Gatherings (L266)**: In states like Delhi (L-49A), Uttar Pradesh (FL-11 occasional permit), and Maharashtra (FL-4 one-day party license), serving alcohol at a hired commercial premises legally requires an online one-day license costing between ₹2,000 and ₹10,000 depending on guest count.
+
 
