@@ -123,7 +123,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     possessionLimit: '9 Litres IMFL / Wine, 18 Litres Beer',
     retailModel: '100% Government Undertakings (DTTDC, DSIIDC, DCCWS, DSCSC)',
     primaryAgency: 'Department of Excise, Entertainment & Luxury Tax, GNCTD',
-    specialNotice: 'Bringing liquor across NCR borders from UP or Haryana without paying Delhi excise duty is capped at at most 1 sealed 750ml bottle per commuter under Rule 20.',
+    specialNotice: 'Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are restricted; confirm with the state excise department.',
   },
   {
     slug: 'goa',
@@ -466,7 +466,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'How much alcohol can I legally carry from one state to another in India by road?',
     answer:
-      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), Delhi Excise Rule 20 allows an individual to bring at most one sealed 750ml bottle from Haryana or Uttar Pradesh for personal consumption. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
+      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), carrying liquor into Delhi from Haryana or Uttar Pradesh is restricted; confirm with the state excise department. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
   },
   {
     question: 'Can we take alcohol from Goa to Karnataka or Maharashtra?',

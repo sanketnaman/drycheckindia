@@ -41,7 +41,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "officialPortal": "https://excise.delhi.gov.in",
     "retailModel": "100% State Corporation Retail (DTTDC, DSIIDC, DCCWS, DSCSC)",
     "statutorySummary": "In the National Capital Territory of Delhi, retail liquor distribution is exclusively managed by four state government undertakings: DTTDC, DSIIDC, DCCWS, and DSCSC. The legal drinking age in Delhi is statutorily set at 21 years under the Delhi Excise Act, 2009. Retail vends operate strictly between 10:00 AM and 10:00 PM, while standalone hotel and restaurant bars holding L-16/L-17 licenses serve liquor until 1:00 AM (extended to 3:00 AM in designated hospitality hubs like Aerocity).",
-    "transitAndPossessionRule": "Under Rule 20 of the Delhi Excise Rules, 2010, an individual may possess up to 9 litres of foreign liquor/wine and 18 litres of beer or alcopop for domestic consumption. However, importing liquor across NCR borders (from Haryana or Uttar Pradesh) without paying Delhi excise duty is strictly capped at one sealed 750ml bottle per individual.",
+    "transitAndPossessionRule": "Under Rule 20 of the Delhi Excise Rules, 2010, an individual may possess up to 9 litres of foreign liquor/wine and 18 litres of beer or alcopop for domestic consumption. Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling.",
     "penaltiesNotice": "Possession beyond authorized quotas or unauthorized interstate bootlegging invites prosecution under Section 33 of the Delhi Excise Act, 2009, punishable with rigorous imprisonment of up to 3 years and heavy pecuniary fines.",
     "historyAndPolicy": "Delhi transitioned back to its legacy government-corporation retail regime in September 2022 following the rollback of the 2021-22 privatization policy. The current regulatory environment prioritizes strict revenue protection, regulated brand registration, standardized wholesale pricing, and state-controlled inventory dispatch via electronic excise portals.",
     "retailAndLicensingDetails": "Over 600 government vends are strategically distributed across municipal zones. Each vend operates computerized POS billing with real-time barcode authentication to prevent counterfeit products. Retail margins are statutorily fixed, and all bottles must carry the high-security hologram issued by the Delhi Excise Commissionerate.",
@@ -421,7 +421,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "Can I bring liquor from Gurgaon or Faridabad into Delhi?",
-        "answer": "Delhi law strictly caps personal import from neighboring states at maximum one sealed 750ml bottle per person. Carrying cartons or multiple bottles across the Sirhaul toll plaza into Delhi results in vehicle seizure and prosecution by Delhi Excise squads."
+        "answer": "Carrying liquor across the Delhi border is restricted. Confirm the current limit with the excise department before travelling. Carrying cartons or multiple bottles across the Sirhaul toll plaza into Delhi results in vehicle seizure and prosecution by Delhi Excise squads."
       },
       {
         "question": "Is alcohol banned in Kurukshetra holy city?",

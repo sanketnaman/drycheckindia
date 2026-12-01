@@ -1282,7 +1282,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Do I need a special license for a private Christmas farmhouse party?',
         answer:
-          'Yes, serving liquor at a hired banquet venue, farmhouse, or commercial terrace requires a one-day occasional license (such as L-49A in Delhi, FL-11 in UP, or FL-4 in Maharashtra).',
+          'Yes, serving liquor at a hired banquet venue, farmhouse, or commercial terrace requires a one-day occasional license.',
       },
       {
         question: 'Are alcohol shops closed in Bangalore and Mumbai on Christmas?',

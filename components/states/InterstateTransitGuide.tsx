@@ -46,7 +46,7 @@ export default function InterstateTransitGuide() {
                 <strong className="text-white">Goa to Karnataka / Maharashtra:</strong> Goa excise offers transit permits (~₹20) for up to 2 sealed bottles (750ml). However, Karnataka Excise Act (Sections 32 &amp; 34) and Maharashtra checkposts (Majali, Banda) do <em className="text-rose-300">not recognize Goa permits</em> and routinely seize bottles and impose heavy fines.
               </p>
               <p>
-                <strong className="text-white">Delhi to UP / Haryana:</strong> Delhi Excise Rule 20 permits maximum <strong className="text-amber-300">1 sealed 750ml bottle</strong> per passenger from Haryana/UP. Crossing into UP with Haryana or Delhi liquor without UP state hologram barcode violates UP Excise Act Section 63 (vehicle seizure &amp; non-bailable arrest).
+                <strong className="text-white">Delhi to UP / Haryana:</strong> Carrying liquor into Delhi from Haryana or Uttar Pradesh is restricted; confirm with the state excise department. Crossing into UP with Haryana or Delhi liquor without UP state hologram barcode violates UP Excise Act Section 63 (vehicle seizure &amp; non-bailable arrest).
               </p>
               <p>
                 <strong className="text-white">Entering Dry States:</strong> Entering Bihar or Gujarat by road with even a single drop of alcohol is a serious criminal offence resulting in vehicle impoundment and jail.

@@ -291,4 +291,17 @@ States archived: **36** | Total saved claims: **47**
 - **interstateTransitGuidance (L70)**: Commuters entering Delhi from Haryana or UP are restricted to at most one sealed bottle (750ml) for personal consumption. Bulk carriage or commercial transit of Haryana-labeled bottles into Delhi constitutes an unbailable revenue offence.
 - **bespokeFaqs[0] (L76)**: Yes, but under Rule 20 of the Delhi Excise Rules, 2010, an individual is legally permitted to bring at most one sealed 750ml bottle of liquor across NCR borders for personal consumption without paying Delhi state excise duty. Carrying commercial quantities, unmanifested cartons, or multiple bottles from Haryana or UP into Delhi constitutes illegal bootlegging and is prosecuted under Section 33 with non-bailable arrest.
 
+## Step 10B Part 5: Removed L-49A in Christmas FAQ and unverified 750ml NCR border limit (2026-12-01)
+
+### christmas-2026-dry-day (`lib/guides.ts:1285`)
+- **FAQ**: (such as L-49A in Delhi, FL-11 in UP, or FL-4 in Maharashtra)
+
+### lib/state-excise-profiles.ts (L44, L424)
+- **delhi.transitAndPossessionRule (L44)**: However, importing liquor across NCR borders (from Haryana or Uttar Pradesh) without paying Delhi excise duty is strictly capped at one sealed 750ml bottle per individual.
+- **haryana.bespokeFaqs (L424)**: Delhi law strictly caps personal import from neighboring states at maximum one sealed 750ml bottle per person.
+
+### lib/state-matrix-data.ts (L126, L469) & InterstateTransitGuide.tsx (L49)
+- **delhi.specialNotice (L126)**: Bringing liquor across NCR borders from UP or Haryana without paying Delhi excise duty is capped at at most 1 sealed 750ml bottle per commuter under Rule 20.
+- **STATE_DIRECTORY_FAQS (L469) & InterstateTransitGuide (L49)**: In the National Capital Region (NCR), Delhi Excise Rule 20 allows an individual to bring at most one sealed 750ml bottle from Haryana or Uttar Pradesh for personal consumption.
+
 

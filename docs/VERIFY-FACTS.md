@@ -465,3 +465,4 @@ Total rows: **406**
 | `lib/state-excise-profiles.ts` | - | Excise Portal (manipur) | https://manipur.gov.in (general govt portal, not excise-specific) |  |
 | `lib/state-excise-profiles.ts` | 70, 76 | Border / Transit | Delhi interstate transit: Rule 20 / one sealed 750ml bottle allowance vs strict ban |  |
 | `lib/state-excise-profiles.ts` | 55 | Licence Codes | Delhi bar/hotel licence codes: L-16/L-17 vs L-17/L-18 |  |
+| `lib/state-excise-profiles.ts` / `lib/state-matrix-data.ts` / `InterstateTransitGuide.tsx` | 44, 424 / 126, 469 / 49 | Border / Transit | One sealed 750ml bottle NCR border limit (Delhi/Haryana) |  |
