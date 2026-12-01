@@ -15,6 +15,7 @@ import {
   getStatusHeadline,
   getEntriesForStateOnDate,
   getEntryStatusLabel,
+  formatEntrySourceLine,
   getNextDryDays,
   formatDateDisplay,
   dateToSlug,
@@ -261,7 +262,7 @@ export default async function StatePage({ params }: Props) {
             : todayStatus === 'dry'
             ? `Yes, today (${formattedToday}) is a dry day in ${state.name}${todayEntry ? ` (${getEntryStatusLabel(todayEntry.status)}: ${todayEntry.reason})` : ''}.`
             : todayStatus === 'maybe'
-            ? `Likely dry day (not yet announced) in ${state.name}. ${todayEntry?.sourceNote || 'Order not yet published.'}`
+            ? `Likely dry day (not yet announced) in ${state.name}.`
             : `No, today is not a scheduled dry day in ${state.name}. Licensed retail vendors operate during normal trading hours.`,
         },
       },
@@ -399,22 +400,23 @@ export default async function StatePage({ params }: Props) {
                 : todayStatus === 'dry'
                 ? 'Liquor retail shops and bars are closed under state excise rules.'
                 : todayStatus === 'maybe'
-                ? `Likely dry day (not yet announced)${todayEntry?.reason ? ` — ${todayEntry.reason}` : ''}.${todayEntry?.sourceNote ? ` ${todayEntry.sourceNote}` : ''}`
+                ? `Likely dry day (not yet announced)${todayEntry?.reason ? ` — ${todayEntry.reason}` : ''}.`
                 : 'No scheduled dry day for this date.'}
             </p>
             {!isProhibition && todayStatus === 'dry' && todayEntry?.sourceUrl && (
               <a
                 href={todayEntry.sourceUrl}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs text-amber-400 hover:underline"
+                rel="noopener"
+                className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline"
               >
                 <span>
-                  {todayEntry.status === 'reported' && todayEntry.sourcePublisher
-                    ? todayEntry.sourcePublisher
-                    : 'View source'}
+                  {formatEntrySourceLine(todayEntry) ||
+                    (todayEntry.status === 'reported' && todayEntry.sourcePublisher
+                      ? todayEntry.sourcePublisher
+                      : 'View source')}
                 </span>
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
             )}
           </div>
@@ -444,22 +446,23 @@ export default async function StatePage({ params }: Props) {
                 : tomorrowStatus === 'dry'
                 ? 'Dry day closure scheduled for tomorrow.'
                 : tomorrowStatus === 'maybe'
-                ? `Likely dry day (not yet announced)${tomorrowEntry?.reason ? ` — ${tomorrowEntry.reason}` : ''}.${tomorrowEntry?.sourceNote ? ` ${tomorrowEntry.sourceNote}` : ''}`
+                ? `Likely dry day (not yet announced)${tomorrowEntry?.reason ? ` — ${tomorrowEntry.reason}` : ''}.`
                 : 'No dry day order scheduled for tomorrow.'}
             </p>
             {!isProhibition && tomorrowStatus === 'dry' && tomorrowEntry?.sourceUrl && (
               <a
                 href={tomorrowEntry.sourceUrl}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs text-amber-400 hover:underline"
+                rel="noopener"
+                className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline"
               >
                 <span>
-                  {tomorrowEntry.status === 'reported' && tomorrowEntry.sourcePublisher
-                    ? tomorrowEntry.sourcePublisher
-                    : 'View source'}
+                  {formatEntrySourceLine(tomorrowEntry) ||
+                    (tomorrowEntry.status === 'reported' && tomorrowEntry.sourcePublisher
+                      ? tomorrowEntry.sourcePublisher
+                      : 'View source')}
                 </span>
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
             )}
           </div>
@@ -589,28 +592,23 @@ export default async function StatePage({ params }: Props) {
                               <span className="text-rose-400 font-medium">{statusLabel}</span>
                             )}
                           </div>
-                          {isExpected && entry.sourceNote && (
-                            <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
-                          )}
+                          {!isExpected && entry.sourceUrl ? (
+                            <a
+                              href={entry.sourceUrl}
+                              target="_blank"
+                              rel="noopener"
+                              className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline mt-1"
+                            >
+                              <span>
+                                {formatEntrySourceLine(entry) ||
+                                  (isReported && entry.sourcePublisher
+                                    ? entry.sourcePublisher
+                                    : 'Source')}
+                              </span>
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                            </a>
+                          ) : null}
                         </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 justify-end text-xs">
-                        {!isExpected && entry.sourceUrl ? (
-                          <a
-                            href={entry.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline min-h-[36px] px-2"
-                          >
-                            <span>
-                              {isReported && entry.sourcePublisher
-                                ? entry.sourcePublisher
-                                : 'Source'}
-                            </span>
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        ) : null}
                       </div>
                     </div>
                   );

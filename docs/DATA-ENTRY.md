@@ -18,12 +18,12 @@ YYYY-MM-DD | occasion | statewide or partial: Area1, Area2 | official/news/expec
    - `statewide` for state/UT-wide closures (`scope: 'statewide'`)
    - `partial: Area1, Area2` for local/district/city restrictions (`scope: 'partial'`, `areas: ['Area1', 'Area2']`)
 4. **Source Type / Status**:
-   - `official` → `status: 'confirmed'` (requires `source.kind: 'official'`, `source.title`, and `source.url`)
-   - `news` → `status: 'reported'` (requires `source.kind: 'news'`, `source.title`, optional `source.publisher`, and `source.url`)
-   - `expected` → `status: 'expected'` (no `source` required; requires a non-empty `note`)
+   - `official` → `status: 'confirmed'` (requires `source.kind: 'official'`, `source.title`, optional `source.ref` / `source.issuedOn` (`YYYY-MM-DD`), and `source.url`)
+   - `news` → `status: 'reported'` (requires `source.kind: 'news'`, `source.title`, optional `source.ref` / `source.issuedOn` (`YYYY-MM-DD`) / `source.publisher`, and `source.url`)
+   - `expected` → `status: 'expected'` (no `source` required; requires a non-empty internal `note`)
 5. **URL or Note**:
-   - For `official` or `news`: the supporting `http(s)` URL (plus optional title/publisher/orderNo if known).
-   - For `expected`: an explanatory note (e.g., `Carried over from last year's excise schedule; official order pending`).
+   - For `official` or `news`: the supporting `http(s)` URL (plus `title`, optional `ref`, `issuedOn`, `publisher`).
+   - For `expected`: an internal-only explanatory `note` (not rendered publicly; e.g., `Carried over from last year's excise schedule; official order pending`).
 
 ## Conversion Workflow
 

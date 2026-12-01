@@ -155,6 +155,13 @@ async function main() {
         errors.push(`${ctx}: entry must have either a source or a note.`);
       }
 
+      if (hasSource && (typeof entry.source.title !== 'string' || !entry.source.title.trim())) {
+        errors.push(`${ctx}: source.title must be a non-empty string.`);
+      }
+      if (hasSource && entry.source.issuedOn !== undefined && !isValidDateString(entry.source.issuedOn)) {
+        errors.push(`${ctx}: invalid source.issuedOn date "${entry.source.issuedOn}" (expected YYYY-MM-DD).`);
+      }
+
       if (entry?.status === 'confirmed') {
         if (!hasSource || entry.source.kind !== 'official' || !hasValidUrl) {
           errors.push(

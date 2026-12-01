@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   DryDayEntry,
   dateToSlug,
+  formatEntrySourceLine,
   getEntryStatusLabel,
   getTodayIST,
 } from '@/lib/dryday';
@@ -184,28 +185,26 @@ export default function StateCalendar({
                                   <span className="text-amber-400 font-medium">{statusLabel}</span>
                                 )}
                               </div>
-                              {isExpected && entry.sourceNote && (
-                                <p className="text-[11px] text-neutral-400 mt-1">{entry.sourceNote}</p>
-                              )}
+                              {!isExpected && entry.sourceUrl ? (
+                                <a
+                                  href={entry.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline mt-1"
+                                >
+                                  <span>
+                                    {formatEntrySourceLine(entry) ||
+                                      (isReported && entry.sourcePublisher
+                                        ? entry.sourcePublisher
+                                        : 'Source')}
+                                  </span>
+                                  <ExternalLink className="h-3 w-3 shrink-0" />
+                                </a>
+                              ) : null}
                             </div>
                           </div>
 
                           <div className="flex items-center gap-3 justify-end pt-1 sm:pt-0 text-xs">
-                            {!isExpected && entry.sourceUrl ? (
-                              <a
-                                href={entry.sourceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-amber-400 hover:underline min-h-[36px]"
-                              >
-                                <span>
-                                  {isReported && entry.sourcePublisher
-                                    ? entry.sourcePublisher
-                                    : 'Source'}
-                                </span>
-                                <ExternalLink className="h-3 w-3" />
-                              </a>
-                            ) : null}
                             <Link
                               href={`/dry-days/${dateSlug}`}
                               className="text-neutral-400 hover:text-white transition-colors min-h-[36px] flex items-center"

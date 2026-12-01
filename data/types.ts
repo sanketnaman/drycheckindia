@@ -2,6 +2,8 @@ export type SourceKind = 'official' | 'news';
 export type Source = {
   kind: SourceKind;
   title: string;
+  ref?: string;
+  issuedOn?: string; // YYYY-MM-DD
   publisher?: string;
   url: string;
   published?: string;

@@ -12,6 +12,7 @@ import {
   getStatusHeadline,
   getStateBySlug,
   getEntryStatusLabel,
+  formatSourceLine,
   isDatePageIndexable,
 } from '@/lib/dryday';
 import { getPublicDataset, getPublicEntries } from '@/lib/public-drydays';
@@ -434,25 +435,21 @@ export default async function DatePage({ params }: Props) {
                             Areas: {entry.areas.join(', ')}
                           </span>
                         )}
-                        {isExpected && entry.note && (
-                          <span className="block text-[10px] text-neutral-400 mt-0.5">
-                            {entry.note}
-                          </span>
-                        )}
                       </div>
                       {!isExpected && entry.source?.url ? (
                         <a
                           href={entry.source.url}
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-amber-400 hover:underline shrink-0 min-h-[36px]"
+                          rel="noopener"
+                          className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:underline shrink-0 min-h-[36px]"
                         >
                           <span>
-                            {isReported && entry.source.publisher
-                              ? entry.source.publisher
-                              : 'Source'}
+                            {formatSourceLine(entry.source) ||
+                              (isReported && entry.source.publisher
+                                ? entry.source.publisher
+                                : 'Source')}
                           </span>
-                          <ExternalLink className="h-3 w-3" />
+                          <ExternalLink className="h-3 w-3 shrink-0" />
                         </a>
                       ) : null}
                     </div>

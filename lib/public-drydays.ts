@@ -73,6 +73,8 @@ export async function getPublicDataset(): Promise<PublicDataset> {
         sourceUrl: day.source?.url ?? '',
         sourceKind: day.source?.kind,
         sourceTitle: day.source?.title,
+        sourceRef: day.source?.ref ?? day.source?.orderNo,
+        sourceIssuedOn: day.source?.issuedOn ?? day.source?.published,
         sourcePublisher: day.source?.publisher,
         sourceOrderNo: day.source?.orderNo,
         sourcePublished: day.source?.published,

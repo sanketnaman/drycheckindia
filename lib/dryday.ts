@@ -41,6 +41,8 @@ export interface DryDayEntry {
   sourceUrl: string;
   sourceKind?: SourceKind;
   sourceTitle?: string;
+  sourceRef?: string;
+  sourceIssuedOn?: string;
   sourcePublisher?: string;
   sourceOrderNo?: string;
   sourcePublished?: string;
@@ -92,6 +94,8 @@ function mapDryDayToEntry(slug: string, day: DryDay): DryDayEntry {
     sourceUrl: day.source?.url ?? '',
     sourceKind: day.source?.kind,
     sourceTitle: day.source?.title,
+    sourceRef: day.source?.ref ?? day.source?.orderNo,
+    sourceIssuedOn: day.source?.issuedOn ?? day.source?.published,
     sourcePublisher: day.source?.publisher,
     sourceOrderNo: day.source?.orderNo,
     sourcePublished: day.source?.published,
@@ -99,6 +103,44 @@ function mapDryDayToEntry(slug: string, day: DryDay): DryDayEntry {
     locality: day.areas && day.areas.length > 0 ? day.areas.join(', ') : undefined,
     hours: day.hours,
   };
+}
+
+/** Formats "Source: {title}{, ref}{, dated DD.MM.YYYY}" from source metadata. */
+export function formatSourceLine(
+  source?: {
+    title?: string;
+    ref?: string;
+    orderNo?: string;
+    issuedOn?: string;
+    published?: string;
+  } | null
+): string | null {
+  if (!source?.title) return null;
+  const parts = [source.title];
+  const ref = source.ref ?? source.orderNo;
+  if (ref) parts.push(ref);
+  const issuedOn = source.issuedOn ?? source.published;
+  if (issuedOn && /^\d{4}-\d{2}-\d{2}$/.test(issuedOn)) {
+    const [y, m, d] = issuedOn.split('-');
+    parts.push(`dated ${d}.${m}.${y}`);
+  }
+  return `Source: ${parts.join(', ')}`;
+}
+
+/** Formats "Source: {title}{, ref}{, dated DD.MM.YYYY}" from a DryDayEntry. */
+export function formatEntrySourceLine(
+  entry: Pick<
+    DryDayEntry,
+    'sourceTitle' | 'sourceRef' | 'sourceOrderNo' | 'sourceIssuedOn' | 'sourcePublished'
+  >
+): string | null {
+  return formatSourceLine({
+    title: entry.sourceTitle,
+    ref: entry.sourceRef,
+    orderNo: entry.sourceOrderNo,
+    issuedOn: entry.sourceIssuedOn,
+    published: entry.sourcePublished,
+  });
 }
 
 /**
