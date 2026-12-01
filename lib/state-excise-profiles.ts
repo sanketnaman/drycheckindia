@@ -67,13 +67,13 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
         "description": "Temporary commercial liquor service license for weddings, farmhouses, and corporate parties."
       }
     ],
-    "interstateTransitGuidance": "Delhi Police and the Excise Flying Squad conduct random vehicle inspections along NCR border points (DND Flyway, Kalindi Kunj, Badarpur, Sirhaul border). Commuters entering Delhi from Haryana or UP are restricted to at most one sealed bottle (750ml) for personal consumption. Bulk carriage or commercial transit of Haryana-labeled bottles into Delhi constitutes an unbailable revenue offence.",
+    "interstateTransitGuidance": "Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Delhi Police and the Excise Flying Squad conduct vehicle inspections along NCR border points (DND Flyway, Kalindi Kunj, Badarpur, Sirhaul border).",
     "onlineDeliveryPolicy": "Home delivery of liquor is completely illegal in the NCT of Delhi. Although legal draft provisions for app-based delivery were proposed during policy revisions, no licenses have been operationalized. Food delivery aggregators (Zomato, Swiggy, Blinkit) are prohibited from delivering alcohol; online liquor vendors operating in Delhi are fraudulent.",
     "districtAndCityNuances": "New Delhi Municipal Council (NDMC) and South Delhi zones (Connaught Place, Khan Market, Mehrauli, Aerocity) feature the highest density of L-16 restobars and extended night-time hospitality hours. In contrast, residential vends in East and North East Delhi face strict 10:00 PM shuttering with intense local community policing.",
     "bespokeFaqs": [
       {
         "question": "Can I bring liquor from Gurgaon (Haryana) or Noida (UP) into Delhi?",
-        "answer": "Yes, but under Rule 20 of the Delhi Excise Rules, 2010, an individual is legally permitted to bring at most one sealed 750ml bottle of liquor across NCR borders for personal consumption without paying Delhi state excise duty. Carrying commercial quantities, unmanifested cartons, or multiple bottles from Haryana or UP into Delhi constitutes illegal bootlegging and is prosecuted under Section 33 with non-bailable arrest."
+        "answer": "Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009."
       },
       {
         "question": "Why do retail liquor thekas in Delhi close strictly at 10:00 PM?",

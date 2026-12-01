@@ -394,7 +394,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Can I legally bring alcohol from Gurugram (Haryana) into Delhi on a dry day?',
         answer:
-          'No. Under Section 33 of the Delhi Excise Act, 2009, transporting liquor purchased in another state (including Gurugram or Faridabad in Haryana) into Delhi without an excise transit permit is strictly illegal, regardless of whether it is a dry day. Violators face confiscation of liquor, vehicle seizure, and hefty fines or imprisonment.',
+          'Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009.',
       },
       {
         question: 'What is the legal drinking age in Delhi?',

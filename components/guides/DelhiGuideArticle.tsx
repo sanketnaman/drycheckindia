@@ -212,27 +212,15 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
         <section id="ncr-border-rules" className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-2">
             <ShieldAlert className="h-5 w-5 text-rose-400" />
-            <span>4. The NCR Border Dilemma: Gurugram &amp; Noida Transit Ban</span>
+            <span>4. The NCR Border Dilemma: Gurugram &amp; Noida Transit Rules</span>
           </h2>
-
-          <div className="rounded-2xl border border-rose-500/30 bg-rose-950/20 p-4 sm:p-5 text-rose-200">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
-              <div className="space-y-2 text-xs sm:text-sm">
-                <h3 className="text-sm sm:text-base font-bold text-rose-300">
-                  CRITICAL LEGAL WARNING: Bringing Alcohol from Haryana or UP into Delhi is Illegal
-                </h3>
-                <p className="leading-relaxed text-rose-200/90">
-                  During dry days in Delhi, residents frequently contemplate crossing into Gurugram (Haryana) or Noida (Uttar Pradesh) to procure liquor.
-                  However, under <strong className="text-white">Section 33 of the Delhi Excise Act, 2009</strong>, transporting alcohol across state lines into Delhi without a specific Delhi excise permit is a cognizable criminal offence.
-                </p>
-                <ul className="list-disc pl-5 space-y-1 text-xs text-rose-200">
-                  <li>Border checkpoints (Sirhaul border, Aya Nagar, DND Flyway, Kalindi Kunj) feature active excise surveillance and vehicle inspections.</li>
-                  <li>Offenders face immediate confiscation of liquor, vehicle impoundment, and <strong className="text-white">penalties of up to 3 years imprisonment or fines up to ₹1,00,000</strong>.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <p>
+            Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate bootlegging is prosecuted under Section 33 of the Delhi Excise Act, 2009, punishable with imprisonment of up to 3 years and fines. See{' '}
+            <Link href="/india/delhi" className="text-amber-400 font-semibold underline hover:text-white">
+              Delhi liquor rules and today&apos;s dry day status
+            </Link>
+            .
+          </p>
         </section>
 
         {/* Section 5: Localities Covered */}

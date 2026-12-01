@@ -281,4 +281,14 @@ States archived: **36** | Total saved claims: **47**
 - **FAQ (Q2)**: Licensed retail liquor vends operated by Delhi government corporations (DTTDC, DSIIDC, DCCWS, and DSCSC) operate strictly from 10:00 AM to 10:00 PM throughout the week, except on declared dry days.
 - **FAQ (Q5)**: The legal drinking age in the National Capital Territory of Delhi is 21 years. Retail vends and licensed bars are legally prohibited from selling or serving alcohol to any individual below 21 years of age.
 
+## Step 10B Part 3: Removed Delhi border and licence contradictions (2026-12-01)
+
+### delhi-dry-days-2026
+- **Section 4 (#ncr-border-rules)**: CRITICAL LEGAL WARNING: Bringing Alcohol from Haryana or UP into Delhi is Illegal. During dry days in Delhi, residents frequently contemplate crossing into Gurugram (Haryana) or Noida (Uttar Pradesh) to procure liquor. However, under Section 33 of the Delhi Excise Act, 2009, transporting alcohol across state lines into Delhi without a specific Delhi excise permit is a cognizable criminal offence. Border checkpoints (Sirhaul border, Aya Nagar, DND Flyway, Kalindi Kunj) feature active excise surveillance and vehicle inspections. Offenders face immediate confiscation of liquor, vehicle impoundment, and penalties of up to 3 years imprisonment or fines up to ₹1,00,000.
+- **FAQ (Q3, Q4)**: (L-17/L-18 licenses) | No. Under Section 33 of the Delhi Excise Act, 2009, transporting liquor purchased in another state (including Gurugram or Faridabad in Haryana) into Delhi without an excise transit permit is strictly illegal, regardless of whether it is a dry day. Violators face confiscation of liquor, vehicle seizure, and hefty fines or imprisonment.
+
+### app/india/delhi (`lib/state-excise-profiles.ts`)
+- **interstateTransitGuidance (L70)**: Commuters entering Delhi from Haryana or UP are restricted to at most one sealed bottle (750ml) for personal consumption. Bulk carriage or commercial transit of Haryana-labeled bottles into Delhi constitutes an unbailable revenue offence.
+- **bespokeFaqs[0] (L76)**: Yes, but under Rule 20 of the Delhi Excise Rules, 2010, an individual is legally permitted to bring at most one sealed 750ml bottle of liquor across NCR borders for personal consumption without paying Delhi state excise duty. Carrying commercial quantities, unmanifested cartons, or multiple bottles from Haryana or UP into Delhi constitutes illegal bootlegging and is prosecuted under Section 33 with non-bailable arrest.
+
 
