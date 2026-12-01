@@ -26,8 +26,8 @@ describe('getPublicDataset — static data/index.ts source', () => {
       type: 'state',
       status: 'expected',
       sourceUrl: '',
-      sourceNote: 'Carried over from old database, source pending',
     });
+    expect(keralaDec?.sourceNote).toBeUndefined();
   });
 
   test('getPublicEntries equals getPublicDataset().entries and getAllEntries()', async () => {

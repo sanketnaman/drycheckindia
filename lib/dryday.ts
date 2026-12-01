@@ -99,7 +99,6 @@ function mapDryDayToEntry(slug: string, day: DryDay): DryDayEntry {
     sourcePublisher: day.source?.publisher,
     sourceOrderNo: day.source?.orderNo,
     sourcePublished: day.source?.published,
-    sourceNote: day.note,
     locality: day.areas && day.areas.length > 0 ? day.areas.join(', ') : undefined,
     hours: day.hours,
   };
