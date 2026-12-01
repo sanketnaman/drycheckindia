@@ -63,7 +63,7 @@ describe('Page Title & Metadata Formatting', () => {
     expect(preBrand.length).toBeLessThanOrEqual(60);
     // Asserts no day of week
     expect(preBrand).not.toMatch(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/i);
-    expect(preBrand).toBe('Is 2 October 2026 a Dry Day in India? State List');
+    expect(preBrand).toBe('2 October 2026: Dry Day in India? Gandhi Jayanti');
   });
 
   test('date pages index only future dates with confirmed/reported non-prohibition entries and noindex past, expected-only, or empty dates', async () => {
