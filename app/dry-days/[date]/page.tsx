@@ -499,11 +499,6 @@ export default async function DatePage({ params }: Props) {
                         <span className="font-medium text-neutral-300 block truncate">
                           {entry.occasion}
                         </span>
-                        {entry.note && (
-                          <span className="block text-[10px] text-neutral-400 mt-0.5">
-                            {entry.note}
-                          </span>
-                        )}
                       </div>
                     </div>
                   );
