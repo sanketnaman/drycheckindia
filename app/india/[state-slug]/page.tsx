@@ -29,6 +29,7 @@ import {
 import { getPublicDataset } from '@/lib/public-drydays';
 import { getPublishedGuidesByState, isPastEventGuide } from '@/lib/guides';
 import { getStateExciseProfile } from '@/lib/state-excise-profiles';
+import { EDITOR_NAME, EDITOR_ROLE } from '@/lib/site-config';
 import { getState as getStaticState, getUpcoming } from '@/data/index';
 
 const VERIFIED_EXCISE_PORTALS: Record<string, { url: string; domain: string }> = {
@@ -203,6 +204,28 @@ export default async function StatePage({ params }: Props) {
   );
 
   const timingInfo = getStateExciseTimings(state.slug);
+
+  const pageSources = Array.from(
+    new Map(
+      allEntries
+        .filter((e) => Boolean(e.sourceUrl))
+        .map((e) => [
+          e.sourceUrl,
+          {
+            url: e.sourceUrl,
+            label: formatEntrySourceLine(e) || e.sourceTitle || 'Official source',
+          },
+        ] as const)
+    ).values()
+  );
+  const officialPortal = exciseProfile?.officialPortal
+    ? { url: exciseProfile.officialPortal, label: exciseProfile.regulatoryAuthority }
+    : VERIFIED_EXCISE_PORTALS[state.slug]
+    ? {
+        url: VERIFIED_EXCISE_PORTALS[state.slug].url,
+        label: VERIFIED_EXCISE_PORTALS[state.slug].domain,
+      }
+    : null;
 
   const formattedToday = formatDateDisplay(todayIST, { showDayOfWeek: true });
   const formattedTomorrow = formatDateDisplay(tomorrowIST, { showDayOfWeek: true });
@@ -495,7 +518,7 @@ export default async function StatePage({ params }: Props) {
               </span>
             </div>
 
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-neutral-950/80 border border-neutral-800/80">
                 <span className="text-neutral-400 block text-[11px]">Retail Wine Shop / Theka Hours</span>
                 <span className="font-semibold text-white mt-1 block text-xs sm:text-sm">
@@ -506,6 +529,12 @@ export default async function StatePage({ params }: Props) {
                 <span className="text-neutral-400 block text-[11px]">Bar &amp; Restaurant Timings</span>
                 <span className="font-semibold text-white mt-1 block text-xs sm:text-sm">
                   {timingInfo.barHours}
+                </span>
+              </div>
+              <div className="p-3 rounded-lg bg-neutral-950/80 border border-neutral-800/80">
+                <span className="text-neutral-400 block text-[11]">Legal Drinking Age</span>
+                <span className="font-semibold text-white mt-1 block text-xs sm:text-sm">
+                  {timingInfo.legalAge} years
                 </span>
               </div>
             </div>
@@ -1070,6 +1099,70 @@ export default async function StatePage({ params }: Props) {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Sources & editorial byline (E-E-A-T) */}
+        <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
+          <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-2">
+            <BookOpen className="h-4 w-4 text-amber-400" />
+            <span>Sources for this page</span>
+          </h2>
+          <p className="text-xs text-neutral-400 mb-3">
+            Dry-day dates for {state.name} are compiled from official excise orders, published
+            department calendars and news reports. Dates marked &ldquo;expected&rdquo; are not yet
+            officially announced. Always confirm with the state excise department before you travel
+            or plan an event.
+          </p>
+          <ul className="space-y-1.5 text-xs text-neutral-300">
+            {officialPortal && (
+              <li className="flex items-start gap-2">
+                <span className="text-amber-400 shrink-0">&bull;</span>
+                <a
+                  href={officialPortal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 underline hover:text-white inline-flex items-center gap-1"
+                >
+                  <span>{officialPortal.label}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              </li>
+            )}
+            {pageSources.map((source) => (
+              <li key={source.url} className="flex items-start gap-2">
+                <span className="text-amber-400 shrink-0">&bull;</span>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 underline hover:text-white inline-flex items-center gap-1"
+                >
+                  <span>{source.label}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              </li>
+            ))}
+            {!officialPortal && pageSources.length === 0 && (
+              <li className="text-neutral-400">
+                National dry days follow the Government of India gazetted holiday list. State-specific
+                dates will be linked here as official notifications are published.
+              </li>
+            )}
+          </ul>
+
+          <div className="mt-4 pt-3 border-t border-neutral-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-neutral-400">
+            <p>
+              Reviewed by{' '}
+              <Link href="/about" className="text-amber-400 underline hover:text-white">
+                {EDITOR_NAME}
+              </Link>
+              , {EDITOR_ROLE}. Last verified:{' '}
+              <strong className="text-neutral-200">{state.lastVerified}</strong>.
+            </p>
+            <Link href="/about" className="text-amber-400 underline hover:text-white">
+              How we compile and verify dry days &rarr;
+            </Link>
           </div>
         </section>
 
