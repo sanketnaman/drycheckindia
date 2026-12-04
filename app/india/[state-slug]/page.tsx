@@ -164,6 +164,12 @@ export default async function StatePage({ params }: Props) {
       ? `No upcoming dry days are listed for ${state.name} yet.`
       : `We currently list ${upcomingTotal} upcoming dry days for ${state.name}: ${countParts.join(', ')}. Dates are in the calendar above.`;
 
+  const nationalNote = state.regime === 'prohibition'
+    ? `National holidays (26 January, 15 August, 2 October) are dry in ${state.name} as everywhere else, though prohibition already closes every outlet year-round. Section 135C of the Representation of the People Act, 1951 adds a 48-hour pre-poll dry window in ${state.name} constituencies during elections.`
+    : upcomingTotal === 0
+    ? `For ${state.name}, the three national holidays (26 January, 15 August, 2 October) are the only standing dry days in this window — no additional statewide date has been notified yet. Section 135C of the Representation of the People Act, 1951 adds a 48-hour pre-poll dry window in ${state.name} constituencies during elections.`
+    : `For ${state.name}, the three national holidays (26 January, 15 August, 2 October) sit alongside the ${upcomingTotal} state dates listed above${expectedCount > 0 ? `, ${expectedCount} of which are still awaiting an official notification` : ''}. Section 135C of the Representation of the People Act, 1951 adds a 48-hour pre-poll dry window in ${state.name} constituencies during elections.`;
+
   const isProhibition = state.regime === 'prohibition';
   const isPartialProhibition = state.regime === 'partial-prohibition';
 
@@ -286,7 +292,7 @@ export default async function StatePage({ params }: Props) {
             ? `Yes, today (${formattedToday}) is a dry day in ${state.name}${todayEntry ? ` (${getEntryStatusLabel(todayEntry.status)}: ${todayEntry.reason})` : ''}.`
             : todayStatus === 'maybe'
             ? `Likely dry day (not yet announced) in ${state.name}.`
-            : `No, today is not a scheduled dry day in ${state.name}. Licensed retail vendors operate during normal trading hours.`,
+            : `No, ${formattedToday} is not a scheduled dry day in ${state.name}; licensed retail vendors operate on their normal ${state.name} schedule${timingInfo ? ` (${timingInfo.retailHours})` : ''}.`,
         },
       },
       {
@@ -315,7 +321,7 @@ export default async function StatePage({ params }: Props) {
             ? `Nahi, aaj (${formattedToday}) ${state.name} me dry day hone ke karan retail theke aur wine shops band hain.`
             : todayStatus === 'maybe'
             ? `Aaj (${formattedToday}) ${state.name} me likely dry day hai (order abhi announce nahi hua hai).`
-            : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai. Sabhi licensed theke aur wine shops${timingInfo ? ` (${timingInfo.retailHours})` : ''} khule hain.`,
+            : `Haan, aaj (${formattedToday}) ${state.name} me koi dry day nahi hai, isliye sabhi licensed theke aur wine shops${timingInfo ? ` (${timingInfo.retailHours})` : ''} khule hain.`,
         },
       },
       {
@@ -329,7 +335,7 @@ export default async function StatePage({ params }: Props) {
             ? `Haan, kal (${formattedTomorrow}) ${state.name} me dry day hai aur retail theke band rahenge.`
             : tomorrowStatus === 'maybe'
             ? `Kal (${formattedTomorrow}) ${state.name} me likely dry day hai (order abhi announce nahi hua hai).`
-            : `Nahi, kal (${formattedTomorrow}) ${state.name} me koi dry day schedule nahi hai. Sabhi retail wine shops regular timings par khule rahenge.`,
+            : `Nahi, kal (${formattedTomorrow}) ${state.name} me koi dry day schedule nahi hai, isliye sabhi retail wine shops regular timings par khule rahenge.`,
         },
       },
     ],
@@ -470,7 +476,7 @@ export default async function StatePage({ params }: Props) {
                 ? 'Dry day closure scheduled for tomorrow.'
                 : tomorrowStatus === 'maybe'
                 ? `Likely dry day (not yet announced)${tomorrowEntry?.reason ? ` — ${tomorrowEntry.reason}` : ''}.`
-                : 'No dry day order scheduled for tomorrow.'}
+                : `No dry day order is scheduled in ${state.name} for tomorrow.`}
             </p>
             {!isProhibition && tomorrowStatus === 'dry' && tomorrowEntry?.sourceUrl && (
               <a
@@ -655,7 +661,7 @@ export default async function StatePage({ params }: Props) {
           prohibition={isProhibition}
         />
 
-        <Disclaimer />
+        <Disclaimer contextName={state.name} />
 
         {/* Internal links to 5 nearby or popular states */}
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
@@ -723,7 +729,9 @@ export default async function StatePage({ params }: Props) {
             {exciseProfile ? (
               <>
                 <p className="text-xs text-neutral-400 bg-neutral-950/60 border border-neutral-800/80 rounded-lg px-3 py-2">
-                  General information compiled from state excise rules and public reports. Rules and limits change; confirm with the state excise department.
+                  Compiled from {state.name}&apos;s excise rules and published department reports
+                  {exciseProfile.retailModel ? `, currently under the ${exciseProfile.retailModel} model` : ''}
+                  . Licensing conditions can change at short notice, so confirm with the {state.name} excise department.
                 </p>
                 {/* 1. Statutory Summary & Governance */}
                 <div>
@@ -839,7 +847,7 @@ export default async function StatePage({ params }: Props) {
                   </h3>
                   {!isProhibition && <p>{dryDaysSummaryLine}</p>}
                   <p className={`${!isProhibition ? 'mt-1.5 text-neutral-400 text-xs' : ''}`}>
-                    National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, under Section 135C of the Representation of the People Act, 1951, a mandatory 48-hour dry curfew ending with the hour fixed for the conclusion of poll is enforced during legislative assembly and parliamentary elections across polling constituencies.
+                    {nationalNote}
                   </p>
                 </div>
 
@@ -857,16 +865,12 @@ export default async function StatePage({ params }: Props) {
                 <p>
                   {state.name} is under alcohol prohibition. The possession, sale, transport, and consumption of liquor is prohibited by law.
                 </p>
-                <p className="text-neutral-400 text-xs">
-                  National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, 48-hour dry curfews apply prior to election voting in designated constituencies.
-                </p>
+                <p className="text-neutral-400 text-xs">{nationalNote}</p>
               </>
             ) : (
               <>
                 <p>{dryDaysSummaryLine}</p>
-                <p className="text-neutral-400 text-xs">
-                  National holidays (26 January, 15 August, and 2 October) are customarily notified as dry days across India. In addition, 48-hour dry curfews apply prior to election voting in designated constituencies.
-                </p>
+                <p className="text-neutral-400 text-xs">{nationalNote}</p>
               </>
             )}
             {state.slug === 'kerala' && (
@@ -1003,7 +1007,7 @@ export default async function StatePage({ params }: Props) {
             )}
             {todayIST <= '2027-01-01' && (
               <p className="text-xs text-neutral-400 pt-2 border-t border-neutral-800/60 mt-3">
-                See also:{' '}
+                Also worth reading for {state.name} readers:{' '}
                 <Link
                   href="/guides/christmas-2026-dry-day"
                   className="text-amber-400 underline font-medium hover:text-white"
@@ -1109,10 +1113,11 @@ export default async function StatePage({ params }: Props) {
             <span>Sources for this page</span>
           </h2>
           <p className="text-xs text-neutral-400 mb-3">
-            Dry-day dates for {state.name} are compiled from official excise orders, published
-            department calendars and news reports. Dates marked &ldquo;expected&rdquo; are not yet
-            officially announced. Always confirm with the state excise department before you travel
-            or plan an event.
+            Dry-day dates for {state.name} come from official excise orders, published department
+            calendars and news reports, with {upcomingTotal} {upcomingTotal === 1 ? 'date' : 'dates'}{' '}
+            currently listed{expectedCount > 0 ? ` and ${expectedCount} still awaiting an official notification` : ''}
+            {' '}— always confirm with the {state.name} excise department before you travel or plan an
+            event.
           </p>
           <ul className="space-y-1.5 text-xs text-neutral-300">
             {officialPortal && (
@@ -1145,8 +1150,9 @@ export default async function StatePage({ params }: Props) {
             ))}
             {!officialPortal && pageSources.length === 0 && (
               <li className="text-neutral-400">
-                National dry days follow the Government of India gazetted holiday list. State-specific
-                dates will be linked here as official notifications are published.
+                National dry days for {state.name} follow the Government of India gazetted holiday
+                list; {state.name}-specific dates will be linked here as official notifications are
+                published.
               </li>
             )}
           </ul>
@@ -1161,7 +1167,7 @@ export default async function StatePage({ params }: Props) {
               <strong className="text-neutral-200">{state.lastVerified}</strong>.
             </p>
             <Link href="/about" className="text-amber-400 underline hover:text-white">
-              How we compile and verify dry days &rarr;
+              How we compile and verify {state.name}&apos;s dry days &rarr;
             </Link>
           </div>
         </section>

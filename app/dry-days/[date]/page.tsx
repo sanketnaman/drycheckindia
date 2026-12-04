@@ -14,8 +14,10 @@ import {
   getEntryStatusLabel,
   formatSourceLine,
   isDatePageIndexable,
+  getStateExciseTimings,
 } from '@/lib/dryday';
 import { getPublicDataset, getPublicEntries } from '@/lib/public-drydays';
+import { buildDateBrief, list, ordinal, prettyDate } from '@/lib/date-brief';
 import {
   Calendar,
   ChevronRight,
@@ -188,6 +190,73 @@ export default async function DatePage({ params }: Props) {
 
   const allUniqueDates = Array.from(new Set(entries.map((e) => e.date))).sort();
 
+  const closureRows = eventDryDays.map(({ state, entry }) => ({
+    slug: state.slug,
+    name: state.name,
+    statewide: entry.scope === 'statewide',
+    areas: entry.areas ?? [],
+    status: entry.status,
+    hours: getStateExciseTimings(state.slug)?.retailHours,
+  }));
+  const statewideCount = closureRows.filter((row) => row.statewide).length;
+  const partialRows = closureRows.filter((row) => !row.statewide);
+
+  const monthPrefix = dateIST.slice(0, 7);
+  const monthDates = Array.from(new Set(entries.map((e) => e.date)))
+    .filter((d) => d.startsWith(monthPrefix))
+    .sort()
+    .map((d) => {
+      const dayEntries = getStatesDryOn(d).filter(
+        ({ state }) => state.regime !== 'prohibition'
+      );
+      return {
+        date: d,
+        short: formatDateDisplay(d, { showDayOfWeek: false, fullMonth: false }),
+        stateCount: dayEntries.length,
+        occasions: Array.from(new Set(dayEntries.map(({ entry }) => entry.occasion))).slice(0, 3),
+      };
+    });
+
+  const openSamples = popularStateSlugs
+    .filter((slug) => !eventDryDays.some(({ state }) => state.slug === slug))
+    .map((slug) => {
+      const info = getStateBySlug(slug);
+      const hours = getStateExciseTimings(slug)?.retailHours;
+      return info && hours ? { name: info.name, hours } : null;
+    })
+    .filter((item): item is { name: string; hours: string } => Boolean(item))
+    .slice(0, 3);
+
+  const regionOf = (slug: string) => getStateBySlug(slug)?.region ?? 'India';
+
+  const briefEntries = eventDryDays.map(({ state, entry }) => ({
+    stateName: state.name,
+    region: regionOf(state.slug),
+    occasion: entry.occasion,
+    status: entry.status,
+  }));
+
+  const regionTotals = allStaticStates.reduce<Record<string, number>>((acc, s) => {
+    if (s.regime === 'prohibition') return acc;
+    const region = regionOf(s.slug);
+    acc[region] = (acc[region] ?? 0) + 1;
+    return acc;
+  }, {});
+
+  const dryCountByDate = allUniqueDates.map((d) => ({
+    date: d,
+    count: getStatesDryOn(d).filter(({ state }) => state.regime !== 'prohibition').length,
+  }));
+
+  const brief = buildDateBrief({
+    dateIST,
+    entries: briefEntries,
+    totalOpen: nonProhibitionCount,
+    prohibitionNames: prohibitionStates.map((s) => s.name),
+    dryCountByDate,
+    regionTotals,
+  });
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -213,22 +282,39 @@ export default async function DatePage({ params }: Props) {
     ],
   };
 
+  const closedList = brief.dryNames.length ? list(brief.dryNames, 8) : '';
+  const openCount = nonProhibitionCount - brief.dryCount;
+  const regionBreakdown = brief.regions
+    .filter((row) => row.dry > 0)
+    .map((row) => `${row.region} ${row.dry}`)
+    .join(', ');
+  const comparisonLine =
+    brief.rank && brief.peak
+      ? `It is the ${ordinal(brief.rank)} widest of the ${brief.recordedDates} dates DryCheck records${
+          brief.peak.date !== dateIST
+            ? `, behind ${prettyDate(brief.peak.date)} with ${brief.peak.count}`
+            : ''
+        }.`
+      : '';
+  const prohibitionSentence = `${prohibitionStates.map((s) => s.name).join(', ')} stay closed year-round, including on ${formattedDate}.`;
+
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-        {
+      {
         '@type': 'Question',
         name: `Is ${formattedDate} a dry day in India?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: onlyExpected
-            ? `${formattedDate} is expected in ${eventDryDays.length} state(s) (not yet announced) for ${primaryReason}. Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) are always dry.`
-            : isAllIndia
-            ? `${formattedDate} is listed across all open states for ${primaryReason}.`
-            : eventDryDays.length > 0
-            ? `${formattedDate} has dry day listings in ${eventDryDays.length} state(s): ${eventDryDays.map((s) => s.state.name).join(', ')} (${primaryReason}). Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) are always dry.`
-            : `No dry days are listed on ${formattedDate} for open states. Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) remain dry year-round.`,
+          text:
+            brief.dryCount > 0
+              ? `Yes, partly. ${formattedDate} carries a dry day listing in ${brief.dryCount} of the ${nonProhibitionCount} open states and UTs — ${closedList} — for ${primaryReason}. ${comparisonLine}${
+                  brief.expectedCount > 0
+                    ? ` ${brief.expectedCount} of those listings are still awaiting an excise notification.`
+                    : ''
+                } ${prohibitionSentence}`
+              : `No. Every one of the ${nonProhibitionCount} states and UTs that permit alcohol retail trades normally on ${formattedDate}, so no date-specific closure applies. ${comparisonLine} ${prohibitionSentence}`,
         },
       },
       {
@@ -236,11 +322,10 @@ export default async function DatePage({ params }: Props) {
         name: `Are wine shops and thekas open or closed on ${formattedDate}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: isAllIndia
-            ? `Retail wine shops and thekas are listed closed across India on ${formattedDate} for ${primaryReason}.`
-            : eventDryDays.length > 0
-            ? `Wine shops have closure listings on ${formattedDate} in ${eventDryDays.map((s) => s.state.name).join(', ')}. In other open states, retail stores operate during standard excise hours unless local orders apply.`
-            : `No dry day is listed for ${formattedDate} in open states, so retail wine shops operate under regular state excise hours.`,
+          text:
+            brief.dryCount > 0
+              ? `Wine shops and thekas are listed closed on ${formattedDate} in ${closedList}, while the remaining ${openCount} open jurisdictions run their usual retail hours — so a shop a few kilometres across a state border may well be open that day.`
+              : `They are open. All ${nonProhibitionCount} open states and UTs keep standard retail excise hours on ${formattedDate}, with no statewide closure order in force.`,
         },
       },
       {
@@ -248,11 +333,10 @@ export default async function DatePage({ params }: Props) {
         name: `Are bars and restaurants serving alcohol on ${formattedDate}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: isAllIndia
-            ? `Licensed bars, pubs, and clubs follow dry day closure directives on ${formattedDate} across India.`
-            : eventDryDays.length > 0
-            ? `Bars and clubs follow local closure rules in listed states (${eventDryDays.map((s) => s.state.name).join(', ')}). In other open states, bars operate during normal permitted hours.`
-            : `Licensed bars, clubs, and hotel restaurants operate during normal permitted hours on ${formattedDate} in open states.`,
+          text:
+            brief.dryCount > 0
+              ? `Bars, pubs, clubs and hotel restaurants stop alcohol service on ${formattedDate} in the same states as retail (${closedList}), while venues elsewhere pour until their licensed closing time that night.`
+              : `Yes. Licensed bars, clubs and hotel restaurants serve until their normal permitted closing time on ${formattedDate} across every open state and UT.`,
         },
       },
       {
@@ -261,9 +345,9 @@ export default async function DatePage({ params }: Props) {
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            eventDryDays.length > 0
-              ? `Listed states on ${formattedDate}: ${eventDryDays.map((s) => s.state.name).join(', ')}. Statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) are closed year-round.`
-              : `No date-specific dry days are scheduled on ${formattedDate}, though statutory prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}) enforce permanent closure.`,
+            brief.dryCount > 0
+              ? `By region on ${formattedDate}: ${regionBreakdown} — that is ${brief.dryCount} of ${nonProhibitionCount} open jurisdictions, driven by ${primaryReason}. ${prohibitionSentence}`
+              : `None of the ${nonProhibitionCount} open states and UTs appear on the ${formattedDate} dry-day list. ${prohibitionSentence}`,
         },
       },
       {
@@ -271,11 +355,10 @@ export default async function DatePage({ params }: Props) {
         name: `Kya ${formattedDate} ko India me theka ya wine shop khuli hai? (Theka status today)`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: isAllIndia
-            ? `${formattedDate} ko ${primaryReason} ke karan poore desh mein dry day list hai.`
-            : eventDryDays.length > 0
-            ? `${formattedDate} ko ${eventDryDays.map((s) => s.state.name).join(', ')} me dry day entry darj hai. Baki open states me theke apne nirdharit samay par khule rehte hain.`
-            : `${formattedDate} ko koi all-India dry day list nahi hai. Sabhi open states me wine shops aur theke normal timings par khule rehte hain.`,
+          text:
+            brief.dryCount > 0
+              ? `${formattedDate} ko ${brief.dryCount} rajyon me dry day hai (${closedList}), jabki baaki ${openCount} open states me theke apne nirdharit samay par khulte hain — isliye border ke paar jaakar check karna zaroori hai.`
+              : `${formattedDate} ko kisi bhi open state me dry day nahi hai — sabhi ${nonProhibitionCount} rajyon me wine shop aur theka normal timings par khulta hai.`,
         },
       },
     ],
@@ -351,6 +434,101 @@ export default async function DatePage({ params }: Props) {
               : 'No event-based dry days listed for this date'}
           </p>
         </div>
+
+        <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
+          <h2 className="text-sm sm:text-base font-bold text-white border-b border-neutral-800 pb-3">
+            What happens on {formattedDate}
+          </h2>
+
+          <div className="mt-3 space-y-2.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            {brief.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          <dl className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 border-t border-neutral-800 pt-3">
+            {brief.facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-xl border border-neutral-800 bg-neutral-950/60 px-3 py-2"
+              >
+                <dt className="text-[10px] uppercase tracking-wider text-neutral-500">
+                  {fact.label}
+                </dt>
+                <dd className="mt-0.5 text-xs sm:text-sm font-semibold text-neutral-100">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {brief.regions.length > 0 && (
+            <div className="mt-4 border-t border-neutral-800 pt-3">
+              <h3 className="text-xs sm:text-sm font-bold text-white">Closures by region</h3>
+              <table className="mt-2 w-full text-xs">
+                <thead>
+                  <tr className="text-left text-neutral-500">
+                    <th className="pb-1.5 font-medium">Region</th>
+                    <th className="pb-1.5 text-right font-medium">Dry</th>
+                    <th className="pb-1.5 text-right font-medium">Open / not listed</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-800">
+                  {brief.regions.map((row) => (
+                    <tr key={row.region}>
+                      <td className="py-1.5 text-neutral-300">{row.region}</td>
+                      <td
+                        className={`py-1.5 text-right font-mono ${
+                          row.dry > 0 ? 'text-rose-300' : 'text-neutral-500'
+                        }`}
+                      >
+                        {row.dry}
+                      </td>
+                      <td className="py-1.5 text-right font-mono text-neutral-400">
+                        {row.open}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {monthDates.length > 0 && (
+            <div className="mt-4 border-t border-neutral-800 pt-3">
+              <h3 className="text-xs sm:text-sm font-bold text-white">
+                {monthDates.length === 1
+                  ? `The only recorded dry date in ${brief.pretty.split(' ').slice(1).join(' ')}`
+                  : `The rest of ${brief.pretty.split(' ').slice(1).join(' ')}`}
+              </h3>
+              <p className="mt-1.5 text-xs text-neutral-400 leading-relaxed">
+                {monthDates.length === 1
+                  ? `${formattedDate} is the only date in this month with an open-state closure on record, so the surrounding days run on standard excise hours.`
+                  : `${monthDates.length} dates in this month carry an open-state closure:`}{' '}
+                {monthDates.length > 1 &&
+                  monthDates.map((item, index) => (
+                    <span key={item.date}>
+                      {index > 0 ? '; ' : ''}
+                      <Link
+                        href={`/dry-days/${dateToSlug(item.date)}`}
+                        className={
+                          item.date === dateIST
+                            ? 'text-amber-300 font-medium'
+                            : 'text-amber-400 underline hover:text-white'
+                        }
+                      >
+                        {item.short}
+                      </Link>
+                      {' '}
+                      ({item.stateCount} {item.stateCount === 1 ? 'state' : 'states'}
+                      {item.occasions.length > 0 ? ` — ${item.occasions.join(', ')}` : ''})
+                    </span>
+                  ))}
+                .
+              </p>
+            </div>
+          )}
+        </section>
 
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
@@ -548,7 +726,9 @@ export default async function DatePage({ params }: Props) {
             </Link>
           </div>
           <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
-            Need local timings, retail theka open/closed status, or municipal orders for your city on {formattedDate}? Select your state tracker:
+            {brief.dryCount > 0
+              ? `Open a tracker for the shop hours that sit around ${formattedDate}: ${brief.dryCount} of these states are listed as dry and the rest trade normally.`
+              : `No state here is closed by order on ${formattedDate}, so open a tracker for local shop hours and licensing details:`}
           </p>
           <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
             {popularStates.map((st) => (
@@ -581,20 +761,85 @@ export default async function DatePage({ params }: Props) {
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5 space-y-3">
           <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 border-b border-neutral-800 pb-3">
             <Scale className="h-4 w-4 text-amber-400" />
-            <span>Excise &amp; Legal Scope on {formattedDate}</span>
+            <span>Closure Detail on {formattedDate}</span>
           </h2>
-          <div className="text-xs text-neutral-300 leading-relaxed space-y-2">
-            <p>
-              {isAllIndia
-                ? `On ${formattedDate}, nationwide prohibition of liquor sales applies across Indian states and union territories in observance of ${primaryReason}. Licensed retail wine shops (thekas), bars, pubs, clubs, and hotel lounges suspend alcohol service for the notified calendar window.`
-                : eventDryDays.length > 0
-                ? `Because alcohol regulation falls under the State List (Entry 8, List II) of the Constitution of India, dry-day entries on ${formattedDate} (${primaryReason}) apply specifically to ${eventDryDays.map((s) => s.state.name).join(', ')}. In open jurisdictions not listed above, retail wine shops and licensed commercial bars follow their standard state excise hours.`
-                : `No nationwide dry day is listed for ${formattedDate}. Outside permanent prohibition states (${prohibitionStates.map((s) => s.name).join(', ')}), licensed retail liquor shops, pubs, and restaurants operate during standard state excise timings unless a localized District Magistrate or Section 135C election order is issued.`}
+
+          {closureRows.length > 0 ? (
+            <>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                {closureRows.length === 1 ? 'The single listing on' : `Of the ${closureRows.length} listings on`}{' '}
+                {formattedDate}, {statewideCount}{' '}
+                {statewideCount === 1 ? 'closes licences across the whole state' : 'close licences across a whole state'}
+                {partialRows.length > 0
+                  ? ` and ${partialRows.length} ${partialRows.length === 1 ? 'is locality-specific' : 'are locality-specific'} (${partialRows
+                      .map((row) =>
+                        row.areas.length > 0
+                          ? `${row.name}: ${row.areas.join(', ')}`
+                          : row.name
+                      )
+                      .join('; ')})`
+                  : ', with none limited to a district, town or municipal ward'}.
+              </p>
+
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="text-left text-neutral-500">
+                      <th className="pb-2 font-medium">State / UT</th>
+                      <th className="pb-2 font-medium">Closure scope</th>
+                      <th className="pb-2 font-medium">Normal retail hours</th>
+                      <th className="pb-2 text-right font-medium">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-800">
+                    {closureRows.map((row) => (
+                      <tr key={row.slug}>
+                        <td className="py-2 pr-3">
+                          <Link
+                            href={`/india/${row.slug}`}
+                            className="text-neutral-100 hover:text-amber-400"
+                          >
+                            {row.name}
+                          </Link>
+                        </td>
+                        <td className="py-2 pr-3 text-neutral-400">
+                          {row.statewide
+                            ? 'Statewide'
+                            : row.areas.length > 0
+                              ? row.areas.join(', ')
+                              : 'Partial'}
+                        </td>
+                        <td className="py-2 pr-3 text-neutral-400">
+                          {row.hours ?? 'Not published'}
+                        </td>
+                        <td className="py-2 text-right text-neutral-400">
+                          {getEntryStatusLabel(row.status)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : (
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              No licence closure is notified on {formattedDate}, so there is no affected
+              state to list. Every open state and UT keeps its usual retail hours, and the
+              four prohibition states stay closed as they do all year.
             </p>
-            <p className="text-neutral-400">
-              <strong className="text-neutral-200">Establishments Covered &amp; Local Overrides:</strong> Whenever a statutory dry day is in effect in an affected jurisdiction, closures cover government and private retail stores, beer/wine shops, bars, and registered clubs. Additionally, District Collectors and Police Commissioners retain power under local excise acts and Section 135C of the Representation of the People Act, 1951 to declare short-notice localized dry zones during civic polls, processions, or law-and-order advisories.
-            </p>
-          </div>
+          )}
+
+          <p className="mt-3 border-t border-neutral-800 pt-3 text-xs leading-relaxed text-neutral-400">
+            {openSamples.length > 0
+              ? `Elsewhere, hours are unchanged for the remaining ${openCount} open jurisdictions — ${openSamples
+                  .map((item) => `${item.name} (${item.hours})`)
+                  .join(', ')}.`
+              : `Hours are unchanged in the ${openCount} open jurisdictions that are not listed for this date.`}{' '}
+            Short-notice district orders can still be added on {formattedDate}.{' '}
+            <Link href="/about" className="text-amber-400 underline hover:text-white">
+              How dry days are notified &rarr;
+            </Link>
+          </p>
         </section>
 
         <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
@@ -633,7 +878,7 @@ export default async function DatePage({ params }: Props) {
               </Link>
             </div>
             <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
-              Check state-wise wine shop, theka, and bar status for other recorded dates:
+              The other {allUniqueDates.length - 1} recorded dates, for comparison:
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {allUniqueDates.map((d) => {

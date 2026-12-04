@@ -18,6 +18,7 @@ const MONTHLY_FIRST_DATES = [
   "2027-09-01",
   "2027-10-01",
   "2027-11-01",
+  "2027-12-01",
 ];
 
 export default {
@@ -60,6 +61,20 @@ export default {
       scope: "statewide",
       status: "confirmed",
       source: BEVCO,
+    },
+    {
+      date: "2027-09-15",
+      occasion: "Sree Narayana Guru Jayanti",
+      scope: "statewide",
+      status: "expected",
+      note: "KSBC standing closure list includes the Guru's birthday; 2027 date (15 Sep, Wednesday) per Kerala Gazette G.O.(P) 22/2026/GAD. Confirm the 2027 BEVCO calendar.",
+    },
+    {
+      date: "2027-09-22",
+      occasion: "Sree Narayana Guru Samadhi Day",
+      scope: "statewide",
+      status: "expected",
+      note: "KSBC standing closure list includes the Samadhi day; 2027 date (22 Sep, Wednesday) per Kerala Gazette G.O.(P) 22/2026/GAD. Confirm the 2027 BEVCO calendar.",
     },
   ],
 } satisfies StateData;

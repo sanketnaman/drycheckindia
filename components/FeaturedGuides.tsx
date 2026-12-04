@@ -73,15 +73,22 @@ export default function FeaturedGuides() {
                   {guide.title}
                 </h3>
 
-                <p className="mt-1.5 text-xs text-neutral-400 line-clamp-2 leading-relaxed">
-                  {guide.excerpt}
+                <p className="mt-1.5 text-xs text-neutral-400">
+                  {guide.region} · {guide.readingTimeMinutes} min read ·{' '}
+                  {guide.faqs.length} answers
                 </p>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-neutral-850 flex items-center justify-between text-[11px] text-neutral-400">
+              <div className="mt-3 pt-2.5 border-t border-neutral-800/60 flex items-center justify-between text-[11px] text-neutral-400">
                 <span className="flex items-center gap-1 text-neutral-500">
                   <ShieldCheck className="h-3.5 w-3.5 text-amber-500/70" />
-                  <span>State guide</span>
+                  <span>
+                    Updated{' '}
+                    {new Date(`${guide.lastUpdatedDate}T00:00:00Z`).toLocaleDateString(
+                      'en-IN',
+                      { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
+                    )}
+                  </span>
                 </span>
                 <span className="text-amber-400 font-medium group-hover:underline flex items-center gap-0.5">
                   Read &rarr;
