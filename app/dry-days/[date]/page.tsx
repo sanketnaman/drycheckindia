@@ -298,70 +298,111 @@ export default async function DatePage({ params }: Props) {
       : '';
   const prohibitionSentence = `${prohibitionStates.map((s) => s.name).join(', ')} stay closed year-round, including on ${formattedDate}.`;
 
+  const openStateNames = allStaticStates
+    .filter((s) => s.regime !== 'prohibition')
+    .filter((s) => !eventDryDays.some(({ state }) => state.slug === s.slug))
+    .map((s) => s.name);
+
+  const monthLabel = brief.pretty.split(' ').slice(1).join(' ');
+  const nearestLabel = brief.nearest ? prettyDate(brief.nearest.date) : null;
+  const daysToNearest = brief.nearest
+    ? Math.round(
+        Math.abs(
+          new Date(`${brief.nearest.date}T12:00:00Z`).getTime() -
+            new Date(`${dateIST}T12:00:00Z`).getTime()
+        ) /
+          86400000
+      )
+    : 0;
+
+  const firstEntry = eventDryDays[0];
+  const firstAreas =
+    firstEntry && firstEntry.entry.scope !== 'statewide' ? firstEntry.entry.areas ?? [] : [];
+  const firstHours = firstEntry
+    ? getStateExciseTimings(firstEntry.state.slug)?.retailHours
+    : undefined;
+
+  const faqItems: Array<{ q: string; a: string }> = [
+    {
+      q: `Is ${formattedDate} a dry day in India?`,
+      a:
+        brief.dryCount > 0
+          ? `Yes, partly. ${formattedDate} carries a dry day listing in ${brief.dryCount} of the ${nonProhibitionCount} open states and UTs — ${closedList} — for ${primaryReason}. ${comparisonLine} By region: ${regionBreakdown}.${
+              brief.expectedCount > 0
+                ? ` ${brief.expectedCount} of those listings are still awaiting an excise notification.`
+                : ''
+            } ${prohibitionSentence}`
+          : `No. Every one of the ${nonProhibitionCount} states and UTs that permit alcohol retail trades normally on ${formattedDate}, so no date-specific closure applies. ${comparisonLine} ${prohibitionSentence}`,
+    },
+  ];
+
+  if (firstEntry) {
+    faqItems.push({
+      q: `Is ${firstEntry.state.name} dry on ${formattedDate}?`,
+      a: `Yes. ${firstEntry.entry.occasion} is listed for ${firstEntry.state.name} on ${formattedDate}${
+        firstAreas.length > 0
+          ? `, limited to ${firstAreas.join(', ')}`
+          : ' across the whole state'
+      }, marked ${getEntryStatusLabel(firstEntry.entry.status).toLowerCase()}${
+        firstHours
+          ? `, and outside this closure on ${formattedDate} ${firstEntry.state.name} retail normally runs ${firstHours}`
+          : ''
+      }.`,
+    });
+  } else {
+    faqItems.push({
+      q: `Why is ${formattedDate} not a dry day?`,
+      a: brief.peak
+        ? `Because no state excise order covers this date. The widest closure on record is ${prettyDate(brief.peak.date)} with ${brief.peak.count} states listed, and the recorded calendar holds ${brief.recordedDates} dates in total.`
+        : 'Because no state excise order covers this date, and no closures are recorded in this window yet.',
+    });
+  }
+
+  faqItems.push({
+    q: `Can I buy alcohol anywhere in India on ${formattedDate}?`,
+    a: `On ${formattedDate}, ${openStateNames.length} of the ${nonProhibitionCount} open jurisdictions are not listed: ${list(openStateNames, 10)}, while ${prohibitionStates
+      .map((s) => s.name)
+      .join(', ')} are closed year-round that day too.`,
+  });
+
+  if (brief.nearest && nearestLabel) {
+    faqItems.push({
+      q: `Is ${nearestLabel} a dry day too?`,
+      a: `${nearestLabel} is ${daysToNearest} ${daysToNearest === 1 ? 'day' : 'days'} from ${formattedDate} and has ${brief.nearest.count} ${brief.nearest.count === 1 ? 'state' : 'states'} listed, compared with ${brief.dryCount} here.`,
+    });
+  }
+
+  faqItems.push({
+    q: `Which other dry days fall in ${monthLabel}?`,
+    a:
+      monthDates.length > 1
+        ? `${monthDates.length} dates in ${monthLabel} carry an open-state closure: ${monthDates
+            .map(
+              (item) =>
+                `${item.short} (${item.stateCount} ${item.stateCount === 1 ? 'state' : 'states'}${
+                  item.occasions.length > 0 ? `, ${item.occasions.join(' and ')}` : ''
+                })`
+            )
+            .join('; ')}.`
+        : `${formattedDate} is the only date in ${monthLabel} with an open-state closure on record.`,
+  });
+
+  faqItems.push({
+    q: `Kya ${formattedDate} ko India me theka ya wine shop khuli hai? (Theka status today)`,
+    a:
+      brief.dryCount > 0
+        ? `${formattedDate} ko ${brief.dryCount} rajyon me dry day hai (${closedList}), jabki baaki ${openCount} open states me theke apne nirdharit samay par khulte hain — isliye border ke paar jaakar check karna zaroori hai.`
+        : `${formattedDate} ko kisi bhi open state me dry day nahi hai — sabhi ${nonProhibitionCount} rajyon me wine shop aur theka normal timings par khulta hai.`,
+  });
+
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `Is ${formattedDate} a dry day in India?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text:
-            brief.dryCount > 0
-              ? `Yes, partly. ${formattedDate} carries a dry day listing in ${brief.dryCount} of the ${nonProhibitionCount} open states and UTs — ${closedList} — for ${primaryReason}. ${comparisonLine}${
-                  brief.expectedCount > 0
-                    ? ` ${brief.expectedCount} of those listings are still awaiting an excise notification.`
-                    : ''
-                } ${prohibitionSentence}`
-              : `No. Every one of the ${nonProhibitionCount} states and UTs that permit alcohol retail trades normally on ${formattedDate}, so no date-specific closure applies. ${comparisonLine} ${prohibitionSentence}`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Are wine shops and thekas open or closed on ${formattedDate}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text:
-            brief.dryCount > 0
-              ? `Wine shops and thekas are listed closed on ${formattedDate} in ${closedList}, while the remaining ${openCount} open jurisdictions run their usual retail hours — so a shop a few kilometres across a state border may well be open that day.`
-              : `They are open. All ${nonProhibitionCount} open states and UTs keep standard retail excise hours on ${formattedDate}, with no statewide closure order in force.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Are bars and restaurants serving alcohol on ${formattedDate}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text:
-            brief.dryCount > 0
-              ? `Bars, pubs, clubs and hotel restaurants stop alcohol service on ${formattedDate} in the same states as retail (${closedList}), while venues elsewhere pour until their licensed closing time that night.`
-              : `Yes. Licensed bars, clubs and hotel restaurants serve until their normal permitted closing time on ${formattedDate} across every open state and UT.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Which Indian states have a dry day on ${formattedDate}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text:
-            brief.dryCount > 0
-              ? `By region on ${formattedDate}: ${regionBreakdown} — that is ${brief.dryCount} of ${nonProhibitionCount} open jurisdictions, driven by ${primaryReason}. ${prohibitionSentence}`
-              : `None of the ${nonProhibitionCount} open states and UTs appear on the ${formattedDate} dry-day list. ${prohibitionSentence}`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Kya ${formattedDate} ko India me theka ya wine shop khuli hai? (Theka status today)`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text:
-            brief.dryCount > 0
-              ? `${formattedDate} ko ${brief.dryCount} rajyon me dry day hai (${closedList}), jabki baaki ${openCount} open states me theke apne nirdharit samay par khulte hain — isliye border ke paar jaakar check karna zaroori hai.`
-              : `${formattedDate} ko kisi bhi open state me dry day nahi hai — sabhi ${nonProhibitionCount} rajyon me wine shop aur theka normal timings par khulta hai.`,
-        },
-      },
-    ],
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question' as const,
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer' as const, text: item.a },
+    })),
   };
 
   return (
