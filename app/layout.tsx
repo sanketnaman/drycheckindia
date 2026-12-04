@@ -7,6 +7,7 @@ import PublicNoticeBar from '@/components/PublicNoticeBar';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import BuyMeACoffee from '@/components/BuyMeACoffee';
 import PageTracker from '@/components/PageTracker';
+import GridReveal from '@/components/GridReveal';
 import { getPublishedNotices } from '@/lib/public-drydays';
 
 const SITE_URL = 'https://drycheck.in';
@@ -113,17 +114,14 @@ export default async function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col antialiased selection:bg-amber-500 selection:text-neutral-950 font-sans relative overflow-x-clip"
       >
-        {/* Subtle Gold Theme Ambient Glow on Top Header/Hero across all pages */}
+        {/* Soft monochrome halo behind the header, as on Higgsfield */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[550px] bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(245,158,11,0.12),transparent_75%)] z-0"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[550px] bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,255,255,0.06),transparent_70%)] z-0"
         />
 
-        {/* Global Gold Grid Pattern Background across all pages */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 bg-grid-gold"
-        />
+        {/* Cursor-reveal hairline grid across all pages */}
+        <GridReveal />
 
         <div className="relative z-10 flex min-h-screen flex-col">
           <Navbar />

@@ -32,41 +32,67 @@
   background: #525252;
 }
 
-/* Gold Theme Grid Pattern for Homepage */
-.bg-grid-gold {
-  background-size: 36px 36px;
-  background-image: 
-    linear-gradient(to right, rgba(245, 158, 11, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+/*
+ * Cursor-reveal grid backdrop (Framer "Hover Grid Reveal" style): a 100px
+ * 1px-line grid at ~5% white, with the lines brightening inside a radial window
+ * that follows the pointer, plus a soft glow. No colour tint.
+ */
+.grid-reveal {
+  --gx: 50%;
+  --gy: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-/* Animated Gold Border (#fac53f) for Celebration / Not Dry Status Card */
-@keyframes border-beam {
-  0% {
-    transform: rotate(0deg);
+.grid-reveal__base,
+.grid-reveal__spot {
+  position: absolute;
+  inset: 0;
+  background-size: 100px 100px;
+  background-repeat: repeat;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+}
+
+.grid-reveal__base {
+  color: rgba(255, 255, 255, 0.05);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.35) 60%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.35) 60%, transparent 92%);
+}
+
+.grid-reveal__glow {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle 300px at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.grid-reveal__spot {
+  color: rgba(255, 255, 255, 0.32);
+  -webkit-mask-image: radial-gradient(circle 280px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  mask-image: radial-gradient(circle 280px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.grid-reveal[data-active='true'] .grid-reveal__spot,
+.grid-reveal[data-active='true'] .grid-reveal__glow {
+  opacity: 1;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .grid-reveal__glow,
+  .grid-reveal__spot {
+    display: none;
   }
-  100% {
-    transform: rotate(360deg);
-  }
 }
-
-.animate-border-beam {
-  animation: border-beam 4s linear infinite;
-}
-
-@keyframes gold-border-pulse {
-  0%, 100% {
-    box-shadow: 0 0 18px rgba(250, 197, 63, 0.25), inset 0 0 14px rgba(250, 197, 63, 0.08);
-    border-color: rgba(250, 197, 63, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 32px rgba(250, 197, 63, 0.55), 0 0 10px rgba(250, 197, 63, 0.35), inset 0 0 22px rgba(250, 197, 63, 0.18);
-    border-color: #fac53f;
-  }
-}
-
-.animate-gold-border-pulse {
-  animation: gold-border-pulse 3s ease-in-out infinite;
-}
-
 
