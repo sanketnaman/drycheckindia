@@ -79,9 +79,9 @@ describe('Page Title & Metadata Formatting', () => {
     });
     expect(expectedOnlyFutureMeta.robots).toEqual({ index: false, follow: true });
 
-    // 25 December 2026 is in the future but has no non-prohibition state entries
+    // 24 December 2026 is in the future but has no non-prohibition state entries
     const emptyFutureMeta = await generateDateMetadata({
-      params: Promise.resolve({ date: '25-december-2026' }),
+      params: Promise.resolve({ date: '24-december-2026' }),
     });
     expect(emptyFutureMeta.robots).toEqual({ index: false, follow: true });
   });

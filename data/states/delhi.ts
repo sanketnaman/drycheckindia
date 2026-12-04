@@ -27,6 +27,13 @@ const ORDER_SEP_2026 = {
   url: "https://excise.delhi.gov.in/sites/default/files/Excise/circulars-orders/dry_day_notice_eng.pdf",
 };
 
+const NEWS24 = {
+  kind: "news" as const,
+  title: "News24 — Dry days in Delhi-NCR and Uttar Pradesh",
+  url: "https://news24online.com/india/liquor-shops-in-delhi-ncr-up-to-remain-closed-on-these-days-in-october-november-december-check-full-list-of-dry-days/942312",
+  publisher: "News24",
+};
+
 const CIRCULAR_OCT_2026 = {
   kind: "official" as const,
   title: "Delhi Excise Department circular",
@@ -122,25 +129,12 @@ export default {
       note: FESTIVAL_NOTE,
     },
     {
-      date: "2027-01-26",
-      occasion: "Republic Day",
+      date: "2026-12-25",
+      occasion: "Christmas",
       scope: "statewide",
-      status: "expected",
-      note: "National holiday, usually observed as a dry day. 2027 order not yet published.",
-    },
-    {
-      date: "2027-08-15",
-      occasion: "Independence Day",
-      scope: "statewide",
-      status: "expected",
-      note: "National holiday, usually observed as a dry day. 2027 order not yet published.",
-    },
-    {
-      date: "2027-10-02",
-      occasion: "Gandhi Jayanti",
-      scope: "statewide",
-      status: "expected",
-      note: "National holiday, usually observed as a dry day. 2027 order not yet published.",
+      status: "reported",
+      source: NEWS24,
+      note: "Annual Delhi dry day; confirm with the latest Delhi Excise order.",
     },
   ],
 } satisfies StateData;

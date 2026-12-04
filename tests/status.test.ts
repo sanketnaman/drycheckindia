@@ -351,7 +351,7 @@ describe('SEO helpers — indexability & excise timings', () => {
   test('isDatePageIndexable requires future/today IST and confirmed/reported non-prohibition entry', () => {
     expect(isDatePageIndexable('2026-10-27', '2026-11-29')).toBe(false);
     expect(isDatePageIndexable('2026-12-01', '2026-11-29')).toBe(false); // Kerala 2026-12-01 is 'expected'
-    expect(isDatePageIndexable('2026-12-25', '2026-11-29')).toBe(false); // No non-prohibition entries
+    expect(isDatePageIndexable('2026-12-24', '2026-11-29')).toBe(false); // No non-prohibition entries
   });
 
   test('getStateExciseTimings returns timings for listed states and undefined for unlisted states', () => {

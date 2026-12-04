@@ -228,11 +228,26 @@ export function dateToSlug(dateStr: string): string {
   return `${day}-${monthName}-${year}`;
 }
 
-/** Converts slug like '2-october-2026' or '2026-10-02' back to 'YYYY-MM-DD'. */
+/** True only for a real calendar date inside the range this site covers. */
+function isRealCalendarDate(year: number, month: number, day: number): boolean {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+  if (year < 2000 || year > 2100) return false;
+  if (month < 1 || month > 12) return false;
+  if (day < 1 || day > 31) return false;
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  return (
+    dt.getUTCFullYear() === year &&
+    dt.getUTCMonth() === month - 1 &&
+    dt.getUTCDate() === day
+  );
+}
+
+/** Converts slug like '2-october-2026' or '2026-10-02' back to 'YYYY-MM-DD'. Returns null for impossible dates so the route can 404. */
 export function slugToDate(slug: string): string | null {
   if (!slug) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(slug)) {
-    return slug;
+    const [y, m, d] = slug.split('-').map(Number);
+    return isRealCalendarDate(y, m, d) ? slug : null;
   }
   const parts = slug.toLowerCase().split('-');
   if (parts.length === 3) {
@@ -240,7 +255,7 @@ export function slugToDate(slug: string): string | null {
     const monthName = parts[1];
     const year = parseInt(parts[2], 10);
     const monthIdx = MONTH_NAMES.indexOf(monthName);
-    if (!isNaN(day) && monthIdx !== -1 && !isNaN(year)) {
+    if (!isNaN(day) && monthIdx !== -1 && !isNaN(year) && isRealCalendarDate(year, monthIdx + 1, day)) {
       const padM = String(monthIdx + 1).padStart(2, '0');
       const padD = String(day).padStart(2, '0');
       return `${year}-${padM}-${padD}`;

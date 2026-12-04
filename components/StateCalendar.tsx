@@ -5,6 +5,7 @@ import {
   formatEntrySourceLine,
   getEntryStatusLabel,
   getTodayIST,
+  isDatePageIndexable,
 } from '@/lib/dryday';
 import { Calendar, ExternalLink, ChevronDown } from 'lucide-react';
 
@@ -64,6 +65,10 @@ export default function StateCalendar({
     (m) => (entriesByMonth.get(m.key) ?? []).length > 0
   );
 
+  const emptyMonthLabels = months
+    .filter((m) => (entriesByMonth.get(m.key) ?? []).length === 0)
+    .map((m) => m.label);
+
   return (
     <section className="my-6 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-6">
       <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
@@ -94,27 +99,7 @@ export default function StateCalendar({
           {months.map((month, idx) => {
             const monthEntries = entriesByMonth.get(month.key) || [];
             if (monthEntries.length === 0) {
-              return (
-                <details
-                  key={month.key}
-                  className="group rounded-xl border border-neutral-800/80 bg-neutral-950 overflow-hidden"
-                >
-                  <summary className="list-none cursor-pointer w-full flex items-center justify-between p-3.5 sm:px-4 text-left hover:bg-neutral-900 transition-colors min-h-[44px]">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-sm font-bold text-white">{month.label}</span>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-500">
-                        0 dry days
-                      </span>
-                    </div>
-                    <ChevronDown className="h-4 w-4 text-neutral-400 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="p-3 sm:p-4 pt-1 border-t border-neutral-800/60 bg-neutral-950/40">
-                    <div className="py-3 text-center text-xs text-neutral-400">
-                      No dry days listed for {month.label} in {stateName}.
-                    </div>
-                  </div>
-                </details>
-              );
+              return null;
             }
 
             return (
@@ -155,12 +140,18 @@ export default function StateCalendar({
                               {displayDate}
                             </span>
                             <div>
-                              <Link
-                                href={`/dry-days/${dateSlug}`}
-                                className="text-xs sm:text-sm font-semibold text-white hover:text-amber-400 transition-colors"
-                              >
-                                {entry.reason}
-                              </Link>
+                              {isDatePageIndexable(entry.date) ? (
+                                <Link
+                                  href={`/dry-days/${dateSlug}`}
+                                  className="text-xs sm:text-sm font-semibold text-white hover:text-amber-400 transition-colors"
+                                >
+                                  {entry.reason}
+                                </Link>
+                              ) : (
+                                <span className="text-xs sm:text-sm font-semibold text-white">
+                                  {entry.reason}
+                                </span>
+                              )}
                               <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400 mt-0.5">
                                 <span>
                                   {entry.type === 'local'
@@ -205,12 +196,14 @@ export default function StateCalendar({
                           </div>
 
                           <div className="flex items-center gap-3 justify-end pt-1 sm:pt-0 text-xs">
-                            <Link
-                              href={`/dry-days/${dateSlug}`}
-                              className="text-neutral-400 hover:text-white transition-colors min-h-[36px] flex items-center"
-                            >
-                              Details &rarr;
-                            </Link>
+                            {isDatePageIndexable(entry.date) && (
+                              <Link
+                                href={`/dry-days/${dateSlug}`}
+                                className="text-neutral-400 hover:text-white transition-colors min-h-[36px] flex items-center"
+                              >
+                                Details &rarr;
+                              </Link>
+                            )}
                           </div>
                         </div>
                       );
@@ -220,6 +213,11 @@ export default function StateCalendar({
               </details>
             );
           })}
+          {emptyMonthLabels.length > 0 && (
+            <p className="text-xs text-neutral-500 pt-1">
+              No dry days listed for: {emptyMonthLabels.join(', ')}.
+            </p>
+          )}
         </div>
       )}
     </section>

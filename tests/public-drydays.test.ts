@@ -37,10 +37,10 @@ describe('getPublicDataset — static data/index.ts source', () => {
     expect(rows).toEqual(getAllEntries());
   });
 
-  test('never includes entries removed from static state files (e.g. UP Christmas)', async () => {
+  test('does not invent entries absent from static state files (e.g. UP 24 Dec 2026)', async () => {
     const rows = await getPublicEntries();
     expect(
-      rows.some((e) => e.state === 'uttar-pradesh' && e.date === '2026-12-25')
+      rows.some((e) => e.state === 'uttar-pradesh' && e.date === '2026-12-24')
     ).toBe(false);
   });
 

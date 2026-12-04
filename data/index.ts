@@ -1,4 +1,5 @@
 import type { DryDay, StateData } from './types';
+import { NATIONAL_DRY_DAYS } from '@/lib/national-dry-days';
 
 import andamanAndNicobarIslands from './states/andaman-and-nicobar-islands';
 import andhraPradesh from './states/andhra-pradesh';
@@ -74,7 +75,13 @@ const ALL_STATES: StateData[] = [
   uttarPradesh,
   uttarakhand,
   westBengal,
-];
+].map((s) => ({
+  ...s,
+  dryDays:
+    s.regime === 'prohibition'
+      ? s.dryDays
+      : [...s.dryDays, ...NATIONAL_DRY_DAYS],
+}));
 
 const SORTED_STATES: StateData[] = [...ALL_STATES].sort((a, b) =>
   a.name.localeCompare(b.name)
