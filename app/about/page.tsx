@@ -202,6 +202,21 @@ export default function AboutPage() {
             <p className="text-xs text-neutral-400 leading-relaxed">
               We aim to review submitted excise notices and links within <strong>48 hours</strong>.
             </p>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Full sourcing, labelling and correction rules are in our{' '}
+              <Link href="/editorial-policy" className="text-amber-400 underline hover:text-white">
+                Editorial Policy
+              </Link>
+              . Our{' '}
+              <Link href="/disclaimer" className="text-amber-400 underline hover:text-white">
+                Disclaimer
+              </Link>{' '}
+              and{' '}
+              <Link href="/advertising-disclosure" className="text-amber-400 underline hover:text-white">
+                Advertising Disclosure
+              </Link>{' '}
+              explain the limits of the information and how the site is funded.
+            </p>
           </div>
         </section>
 

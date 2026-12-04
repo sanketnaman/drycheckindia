@@ -22,6 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/contact` },
     { url: `${SITE_URL}/privacy-policy` },
     { url: `${SITE_URL}/terms` },
+    { url: `${SITE_URL}/disclaimer` },
+    { url: `${SITE_URL}/editorial-policy` },
+    { url: `${SITE_URL}/advertising-disclosure` },
   ];
 
   // Published State & UT Guides with genuine editorial update dates (excluding past-event guides)

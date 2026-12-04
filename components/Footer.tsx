@@ -45,6 +45,15 @@ export default function Footer() {
             <Link href="/terms" className="hover:text-white transition-colors min-h-[44px] flex items-center">
               Terms of Use
             </Link>
+            <Link href="/disclaimer" className="hover:text-white transition-colors min-h-[44px] flex items-center">
+              Disclaimer
+            </Link>
+            <Link href="/editorial-policy" className="hover:text-white transition-colors min-h-[44px] flex items-center">
+              Editorial Policy
+            </Link>
+            <Link href="/advertising-disclosure" className="hover:text-white transition-colors min-h-[44px] flex items-center">
+              Advertising Disclosure
+            </Link>
             <a
               href="https://www.buymeacoffee.com/drycheck"
               target="_blank"
