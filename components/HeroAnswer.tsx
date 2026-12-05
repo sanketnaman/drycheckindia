@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { formatDateDisplay } from '@/lib/dryday';
 import { AlertCircle, CheckCircle2, HelpCircle, MapPin } from 'lucide-react';
@@ -97,8 +98,23 @@ export default function HeroAnswer({
 
       {/* 2. Big Answer Card (short answers keep the >=96px poster scale; sentences wrap) */}
       <div
-        className={`relative w-full max-w-md sm:max-w-lg my-2 rounded-3xl border ${styleConfig.border} ${styleConfig.bgGlow} px-6 sm:px-10 py-5`}
+        className={`relative ${
+          statusType === 'not_dry'
+            ? 'w-[calc(100%-24px)] sm:w-full mt-6 sm:mt-8 mb-2 pl-12 pr-4 sm:px-10'
+            : 'w-full my-2 px-6 sm:px-10'
+        } max-w-md sm:max-w-lg rounded-3xl border ${styleConfig.border} ${styleConfig.bgGlow} py-5`}
       >
+        {statusType === 'not_dry' && (
+          <Image
+            src="/images/not-dry-mascot.png"
+            alt=""
+            aria-hidden="true"
+            width={908}
+            height={852}
+            priority
+            className="pointer-events-none select-none absolute -top-[26px] -left-[24px] w-[132px] sm:-top-[36px] sm:-left-[40px] sm:w-[176px] h-auto z-20 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)]"
+          />
+        )}
         <div className="relative z-10 flex flex-col items-center justify-center">
           <div className="flex flex-col items-center justify-center gap-1.5">
             <span
