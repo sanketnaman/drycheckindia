@@ -12,6 +12,8 @@ interface HeroAnswerProps {
   answer: string;
   englishAnswer?: string;
   statusType: 'dry' | 'not_dry' | 'maybe';
+  /** Overrides the status-type default caption under the answer. */
+  subtext?: string;
   secondaryLine: string;
   todayDateIST: string;
   tomorrowDateIST: string;
@@ -26,6 +28,7 @@ export default function HeroAnswer({
   answer,
   englishAnswer,
   statusType,
+  subtext,
   secondaryLine,
   todayDateIST,
   tomorrowDateIST,
@@ -67,6 +70,7 @@ export default function HeroAnswer({
     },
   }[statusType];
 
+  const caption = subtext ?? styleConfig.subtext;
   const StatusIcon = styleConfig.icon;
   // Full-sentence answers wrap; single words keep the giant poster scale.
   const isShortAnswer = answer.length <= 10;
@@ -137,7 +141,7 @@ export default function HeroAnswer({
             className={`mt-4 inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold ${styleConfig.badgeBg}`}
           >
             <StatusIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>{styleConfig.subtext}</span>
+            <span>{caption}</span>
           </div>
 
           {prohibitionNote && (

@@ -67,10 +67,16 @@ export default async function HomePage() {
   const tomorrowNationwide = getNationwideStatus(tomorrowIST, entries);
 
   const heroStatus: PublicStatus = todayNationwide.status;
-  const heroAnswer =
-    heroStatus === 'maybe' && todayNationwide.dryCount > 0
-      ? 'Aaj kuch rajyon mein theka band hai.'
-      : getStatusHeadline(heroStatus, todayIST);
+  const partialDry = heroStatus === 'maybe' && todayNationwide.dryCount > 0;
+  const heroAnswer = partialDry
+    ? 'Aaj kuch rajyon mein theka band hai.'
+    : getStatusHeadline(heroStatus, todayIST);
+  const heroEnglishAnswer = partialDry
+    ? `Wine shops closed in ${todayNationwide.dryCount} of ${todayNationwide.totalStates} states; the rest trade normally`
+    : getStatusEnglish(heroStatus);
+  const heroSubtext = partialDry
+    ? `Closed by excise order in ${todayNationwide.dryCount} ${todayNationwide.dryCount === 1 ? 'state' : 'states'}`
+    : undefined;
 
   const secondaryLine = datasetEmpty
     ? 'No dry-day entries scheduled yet. Check individual state calendars for updates.'
@@ -114,8 +120,9 @@ export default async function HomePage() {
         <HeroAnswer
           headline="Is today a dry day?"
           answer={heroAnswer}
-          englishAnswer={getStatusEnglish(heroStatus)}
+          englishAnswer={heroEnglishAnswer}
           statusType={heroStatus}
+          subtext={heroSubtext}
           secondaryLine={secondaryLine}
           todayDateIST={todayIST}
           tomorrowDateIST={tomorrowIST}

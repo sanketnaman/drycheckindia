@@ -118,12 +118,13 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     region: 'North',
     status: 'Open',
     legalDrinkingAge: 25,
-    drinkingAgeNote: 'Legal drinking age 25 under Delhi Excise Act, 2009',
+    drinkingAgeNote:
+      'Delhi drinking-age sources conflict: the Delhi Excise Act, 2009 sets 25 years, while the 2021-22 excise policy that lowered it to 21 was rolled back. We have not confirmed which figure vends currently enforce — check at the counter.',
     retailHours: '10:00 AM – 10:00 PM',
     possessionLimit: '9 Litres IMFL / Wine, 18 Litres Beer',
     retailModel: '100% Government Undertakings (DTTDC, DSIIDC, DCCWS, DSCSC)',
     primaryAgency: 'Department of Excise, Entertainment & Luxury Tax, GNCTD',
-    specialNotice: 'Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are restricted; confirm with the state excise department.',
+    specialNotice: 'Personal carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit; anything beyond that needs a Delhi excise permit.'
   },
   {
     slug: 'goa',
@@ -245,7 +246,7 @@ export const ALL_STATES_RULES_DATA: StateRuleItem[] = [
     drinkingAgeNote: 'Prohibition across all inhabited islands',
     retailHours: 'Closed (Exempt only at uninhabited Bangaram Island resort)',
     possessionLimit: '0 Litres on inhabited islands',
-    retailModel: 'Total Island Prohibition (Tourist Resort Exception)',
+    retailModel: 'Prohibition on all inhabited islands (Bangaram tourist resort exempt)',
     primaryAgency: 'Lakshadweep UT Administration',
     specialNotice: 'Alcohol is completely banned on all 10 inhabited islands (Kavaratti, Agatti, etc.). Only the resort on uninhabited Bangaram Island serves alcohol exclusively to registered tourists.',
   },
@@ -466,7 +467,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'How much alcohol can I legally carry from one state to another in India by road?',
     answer:
-      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), carrying liquor into Delhi from Haryana or Uttar Pradesh is restricted; confirm with the state excise department. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
+      'Because alcohol is a State subject under Entry 8 of the Indian Constitution, there is no universal all-India interstate allowance. By default, transporting duty-unpaid liquor across state lines is illegal without an interstate transit permit. In the National Capital Region (NCR), personal carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit, and anything more needs a Delhi excise permit. However, entering Uttar Pradesh with alcohol purchased in Haryana or Delhi violates Section 63 of the UP Excise Act (treated as illicit smuggling, leading to vehicle impoundment and non-bailable arrest). Furthermore, taking any alcohol into dry states like Bihar or Gujarat is strictly prohibited and carries heavy jail sentences.',
   },
   {
     question: 'Can we take alcohol from Goa to Karnataka or Maharashtra?',
@@ -491,7 +492,7 @@ export const STATE_DIRECTORY_FAQS: StateFaqItem[] = [
   {
     question: 'What is the minimum legal drinking age across different Indian states (18 vs 21 vs 25)?',
     answer:
-      'The minimum legal drinking age in India varies significantly by jurisdiction: \n• Age 18: Goa, Himachal Pradesh, Rajasthan, Sikkim, Puducherry, and Andaman & Nicobar Islands. \n• Age 21: Uttar Pradesh, Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, West Bengal, Madhya Pradesh, Uttarakhand, Assam, Odisha, Punjab, and Haryana (Haryana and Punjab amended the age from 25 to 21 in 2021). \n• Age 25: Delhi (statutorily 25 years under the Delhi Excise Act, 2009) and Maharashtra (25 years for spirits and hard liquor, 21 years for mild beer and wine). \n• Prohibited (N/A): Bihar, Gujarat, Nagaland, Mizoram, and Lakshadweep.',
+      'The minimum legal drinking age in India varies significantly by jurisdiction: \n• Age 18: Goa, Himachal Pradesh, Rajasthan, Sikkim, Puducherry, and Andaman & Nicobar Islands. \n• Age 21: Uttar Pradesh, Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, West Bengal, Madhya Pradesh, Uttarakhand, Assam, Odisha, Punjab, and Haryana (Haryana and Punjab amended the age from 25 to 21 in 2021). \n• Age 25: Maharashtra (25 years for spirits and hard liquor, 21 years for mild beer and wine). Delhi is disputed: the Delhi Excise Act, 2009 sets 25, while the 2021-22 policy that lowered it to 21 was rolled back. \n• Prohibited (N/A): Bihar, Gujarat, Nagaland, Mizoram, and Lakshadweep.',
   },
   {
     question: 'What are the typical wine shop (theka) opening and closing timings by state?',

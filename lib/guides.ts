@@ -333,7 +333,7 @@ export const GUIDES: Guide[] = [
     stateName: 'Delhi',
     region: 'North',
     excerpt:
-      'Guide to Delhi dry days in 2026, covering government vend hours (10 AM–10 PM), Gurugram/Noida cross-border transit rules, and legal drinking age 21.',
+      'Guide to Delhi dry days in 2026, covering government vend hours (10 AM–10 PM), Gurugram/Noida cross-border transit rules, and the disputed Delhi drinking-age figure.',
     primaryKeywords: [
       'delhi dry days 2026',
       'dry day in delhi tomorrow',
@@ -372,7 +372,7 @@ export const GUIDES: Guide[] = [
         url: 'https://delhi.gov.in',
         documentNumber: 'Act No. 07 of 2010',
         claimSupported:
-          'Framework establishing legal drinking age (21 years), personal possession allowances (up to 9 litres of IMFL and 18 litres of beer/wine), and Section 33 penalties for unlawful interstate transport from Haryana/UP without permit.',
+          'Framework establishing personal possession allowances (up to 9 litres of IMFL and 18 litres of beer/wine), the drinking-age provisions that sources still report as either 25 or 21, and Section 33 penalties for unlawful interstate transport from Haryana/UP without permit.',
       },
     ],
     faqs: [
@@ -394,12 +394,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Can I legally bring alcohol from Gurugram (Haryana) into Delhi on a dry day?',
         answer:
-          'Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009.',
+          'Carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit; anything beyond that needs a Delhi excise permit. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009.',
       },
       {
         question: 'What is the legal drinking age in Delhi?',
         answer:
-          'See Delhi liquor rules and today\'s dry day status at https://drycheck.in/india/delhi for the legal drinking age and personal possession rules.',
+          'Delhi drinking-age sources conflict: the Delhi Excise Act, 2009 sets 25 years, while the 2021-22 excise policy that lowered it to 21 was rolled back. We have not confirmed which figure vends currently enforce — check at the counter. Personal possession rules are listed at https://drycheck.in/india/delhi.',
       },
       {
         question: 'Which areas and localities of Delhi NCR are covered under these rules?',

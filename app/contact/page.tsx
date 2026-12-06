@@ -168,7 +168,7 @@ export default function ContactPage() {
               <div className="p-3 rounded-xl border border-amber-500/20 bg-amber-950/20 text-xs text-amber-200 flex items-start gap-2.5">
                 <AlertCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <p>
-                  <strong>Turnaround SLA:</strong> Our research team reviews submitted government gazettes and updates public status records within <strong>24 to 48 hours</strong> upon source verification.
+                  <strong>Turnaround SLA:</strong> Our research team reviews submitted government gazettes and updates public status records within <strong>48 hours</strong> upon source verification.
                 </p>
               </div>
             </section>

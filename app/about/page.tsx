@@ -101,7 +101,7 @@ export default function AboutPage() {
               <div>
                 <strong className="text-white">State-Specific &amp; Total Prohibition:</strong>
                 <p className="text-xs text-neutral-400 mt-0.5">
-                  States like Gujarat, Bihar, and Nagaland maintain total alcohol prohibition (special restricted regimes apply in Mizoram and Lakshadweep — check local rules). Some states, such as Kerala, have traditionally closed liquor outlets on the 1st of each month.
+                  States like Gujarat, Bihar, Nagaland and Mizoram maintain total alcohol prohibition, and Lakshadweep bans alcohol on all inhabited islands (only the Bangaram resort is exempt). Some states, such as Kerala, have traditionally closed liquor outlets on the 1st of each month.
                 </p>
               </div>
             </li>

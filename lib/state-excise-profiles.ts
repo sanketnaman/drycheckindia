@@ -40,8 +40,8 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
     "regulatoryAuthority": "Department of Excise, Entertainment & Luxury Tax, Government of NCT of Delhi",
     "officialPortal": "https://excise.delhi.gov.in",
     "retailModel": "100% State Corporation Retail (DTTDC, DSIIDC, DCCWS, DSCSC)",
-    "statutorySummary": "In the National Capital Territory of Delhi, retail liquor distribution is exclusively managed by four state government undertakings: DTTDC, DSIIDC, DCCWS, and DSCSC. The legal drinking age in Delhi is statutorily set at 21 years under the Delhi Excise Act, 2009. Retail vends operate strictly between 10:00 AM and 10:00 PM, while standalone hotel and restaurant bars holding L-16/L-17 licenses serve liquor until 1:00 AM (extended to 3:00 AM in designated hospitality hubs like Aerocity).",
-    "transitAndPossessionRule": "Under Rule 20 of the Delhi Excise Rules, 2010, an individual may possess up to 9 litres of foreign liquor/wine and 18 litres of beer or alcopop for domestic consumption. Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling.",
+    "statutorySummary": "In the National Capital Territory of Delhi, retail liquor distribution is exclusively managed by four state government undertakings: DTTDC, DSIIDC, DCCWS, and DSCSC. Delhi drinking-age sources conflict: the Delhi Excise Act, 2009 sets 25 years, while the 2021-22 excise policy that lowered it to 21 was rolled back, and we have not confirmed which figure vends currently enforce — check at the counter. Retail vends operate strictly between 10:00 AM and 10:00 PM, while standalone hotel and restaurant bars holding L-16/L-17 licenses serve liquor until 1:00 AM (extended to 3:00 AM in designated hospitality hubs like Aerocity).",
+    "transitAndPossessionRule": "Under Rule 20 of the Delhi Excise Rules, 2010, an individual may possess up to 9 litres of foreign liquor/wine and 18 litres of beer or alcopop for domestic consumption. Carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit; anything beyond that needs a Delhi excise permit.",
     "penaltiesNotice": "Possession beyond authorized quotas or unauthorized interstate bootlegging invites prosecution under Section 33 of the Delhi Excise Act, 2009, punishable with rigorous imprisonment of up to 3 years and heavy pecuniary fines.",
     "historyAndPolicy": "Delhi transitioned back to its legacy government-corporation retail regime in September 2022 following the rollback of the 2021-22 privatization policy. The current regulatory environment prioritizes strict revenue protection, regulated brand registration, standardized wholesale pricing, and state-controlled inventory dispatch via electronic excise portals.",
     "retailAndLicensingDetails": "Over 600 government vends are strategically distributed across municipal zones. Each vend operates computerized POS billing with real-time barcode authentication to prevent counterfeit products. Retail margins are statutorily fixed, and all bottles must carry the high-security hologram issued by the Delhi Excise Commissionerate.",
@@ -67,13 +67,13 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
         "description": "Temporary commercial liquor service license for weddings, farmhouses, and corporate parties."
       }
     ],
-    "interstateTransitGuidance": "Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Delhi Police and the Excise Flying Squad conduct vehicle inspections along NCR border points (DND Flyway, Kalindi Kunj, Badarpur, Sirhaul border).",
+    "interstateTransitGuidance": "Carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit; anything beyond that needs a Delhi excise permit. Delhi Police and the Excise Flying Squad conduct vehicle inspections along NCR border points (DND Flyway, Kalindi Kunj, Badarpur, Sirhaul border).",
     "onlineDeliveryPolicy": "Home delivery of liquor is completely illegal in the NCT of Delhi. Although legal draft provisions for app-based delivery were proposed during policy revisions, no licenses have been operationalized. Food delivery aggregators (Zomato, Swiggy, Blinkit) are prohibited from delivering alcohol; online liquor vendors operating in Delhi are fraudulent.",
     "districtAndCityNuances": "New Delhi Municipal Council (NDMC) and South Delhi zones (Connaught Place, Khan Market, Mehrauli, Aerocity) feature the highest density of L-16 restobars and extended night-time hospitality hours. In contrast, residential vends in East and North East Delhi face strict 10:00 PM shuttering with intense local community policing.",
     "bespokeFaqs": [
       {
         "question": "Can I bring liquor from Gurgaon (Haryana) or Noida (UP) into Delhi?",
-        "answer": "Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009."
+        "answer": "Carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit; anything beyond that needs a Delhi excise permit. Unauthorized interstate transport is prosecuted under Section 33 of the Delhi Excise Act, 2009."
       },
       {
         "question": "Why do retail liquor thekas in Delhi close strictly at 10:00 PM?",
@@ -89,7 +89,7 @@ export const STATE_EXCISE_PROFILES: Record<string, StateExciseProfile> = {
       },
       {
         "question": "What is the legal drinking age in Delhi?",
-        "answer": "Under the Delhi Excise Act, 2009, the regulatory minimum legal drinking age in the National Capital Territory of Delhi is 21 years."
+        "answer": "Delhi drinking-age sources conflict: the Delhi Excise Act, 2009 sets 25 years, while the 2021-22 excise policy that lowered it to 21 was rolled back. We have not confirmed which figure vends currently enforce — check at the counter."
       }
     ]
   },

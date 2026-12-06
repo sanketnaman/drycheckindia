@@ -215,7 +215,7 @@ export default function DelhiGuideArticle({ guide }: DelhiGuideArticleProps) {
             <span>4. The NCR Border Dilemma: Gurugram &amp; Noida Transit Rules</span>
           </h2>
           <p>
-            Rules on carrying liquor into Delhi from Haryana or Uttar Pradesh are strict. Confirm with the Delhi Excise Department before travelling. Unauthorized interstate bootlegging is prosecuted under Section 33 of the Delhi Excise Act, 2009, punishable with imprisonment of up to 3 years and fines. See{' '}
+            Carriage into Delhi from Haryana or Uttar Pradesh is capped at one sealed 750 ml bottle per adult for genuine transit, and anything beyond that needs a Delhi excise permit. Unauthorized interstate bootlegging is prosecuted under Section 33 of the Delhi Excise Act, 2009, punishable with imprisonment of up to 3 years and fines. See{' '}
             <Link href="/india/delhi" className="text-amber-400 font-semibold underline hover:text-white">
               Delhi liquor rules and today&apos;s dry day status
             </Link>
