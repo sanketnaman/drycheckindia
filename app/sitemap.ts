@@ -51,9 +51,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Date routes: include only dates matching the shared indexability rule
+  // Date routes: include only dates matching the shared indexability rule.
+  // The freshest state verification date doubles as each date page's lastModified,
+  // because these pages are generated from those same verified records.
   const entries = await getPublicEntries();
   const dateSlugs = Array.from(new Set(entries.map((entry) => dateToSlug(entry.date))));
+
+  const freshestVerification = states.reduce((latest, state) => {
+    const parsed = state.lastVerified ? Date.parse(state.lastVerified) : NaN;
+    return !Number.isNaN(parsed) && parsed > latest ? parsed : latest;
+  }, 0);
+  const dateLastModified = freshestVerification
+    ? new Date(freshestVerification).toISOString()
+    : undefined;
 
   const dateRoutes: MetadataRoute.Sitemap = dateSlugs
     .filter((dateSlug) => {
@@ -62,6 +72,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .map((dateSlug) => ({
       url: `${SITE_URL}/dry-days/${dateSlug}`,
+      ...(dateLastModified ? { lastModified: dateLastModified } : {}),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     }));
 
   return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...dateRoutes];

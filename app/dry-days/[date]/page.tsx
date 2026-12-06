@@ -189,6 +189,12 @@ export default async function DatePage({ params }: Props) {
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const allUniqueDates = Array.from(new Set(entries.map((e) => e.date))).sort();
+  // Only indexable dates are worth linking to; past entries are noindex.
+  const indexableDates = allUniqueDates.filter((d) => isDatePageIndexable(d));
+  const indexableIndex = indexableDates.indexOf(dateIST);
+  const previousIndexableDate = indexableIndex > 0 ? indexableDates[indexableIndex - 1] : undefined;
+  const nextIndexableDate =
+    indexableIndex >= 0 ? indexableDates[indexableIndex + 1] : undefined;
 
   const closureRows = eventDryDays.map(({ state, entry }) => ({
     slug: state.slug,
@@ -925,21 +931,60 @@ export default async function DatePage({ params }: Props) {
               {allUniqueDates.map((d) => {
                 const dSlug = dateToSlug(d);
                 const isCurrent = d === dateIST;
-                return (
+                const label = formatDateDisplay(d, { showDayOfWeek: false, fullMonth: false });
+                const chipClass = `px-3 py-1.5 rounded-lg border text-xs font-mono min-h-[36px] inline-flex items-center ${
+                  isCurrent
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold'
+                    : 'bg-neutral-950 border-neutral-800 text-neutral-500'
+                }`;
+                // Past dates are noindex, so they stay readable text rather than crawlable links.
+                return isDatePageIndexable(d) ? (
                   <Link
                     key={d}
                     href={`/dry-days/${dSlug}`}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors min-h-[36px] inline-flex items-center ${
-                      isCurrent
-                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold'
-                        : 'bg-neutral-950 border-neutral-800 text-neutral-300 hover:border-neutral-700 hover:text-white'
-                    }`}
+                    className={`${chipClass} transition-colors hover:border-neutral-700 hover:text-white`}
                   >
-                    {formatDateDisplay(d, { showDayOfWeek: false, fullMonth: false })}
+                    {label}
                   </Link>
+                ) : (
+                  <span key={d} className={chipClass}>
+                    {label}
+                  </span>
                 );
               })}
             </div>
+            {(previousIndexableDate || nextIndexableDate) && (
+              <div className="mt-3 flex items-center justify-between gap-2 text-xs">
+                {previousIndexableDate ? (
+                  <Link
+                    href={`/dry-days/${dateToSlug(previousIndexableDate)}`}
+                    className="text-amber-400 hover:underline"
+                  >
+                    &larr;{' '}
+                    {formatDateDisplay(previousIndexableDate, {
+                      showDayOfWeek: false,
+                      fullMonth: false,
+                    })}
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                {nextIndexableDate ? (
+                  <Link
+                    href={`/dry-days/${dateToSlug(nextIndexableDate)}`}
+                    className="text-amber-400 hover:underline"
+                  >
+                    {formatDateDisplay(nextIndexableDate, {
+                      showDayOfWeek: false,
+                      fullMonth: false,
+                    })}{' '}
+                    &rarr;
+                  </Link>
+                ) : (
+                  <span />
+                )}
+              </div>
+            )}
           </section>
         )}
 
