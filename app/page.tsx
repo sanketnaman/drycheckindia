@@ -23,7 +23,7 @@ import {
 } from '@/lib/dryday';
 import { getPublicDataset } from '@/lib/public-drydays';
 
-export const revalidate = 3600; // Hourly ISR for accurate midnight IST rollover
+export const dynamic = 'force-dynamic'; // Dynamic render for accurate midnight IST rollover without KV writes
 
 export const metadata: Metadata = {
   title: { absolute: 'Is Today a Dry Day in India? State-wise Check | DryCheck India' },

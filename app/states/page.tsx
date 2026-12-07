@@ -67,8 +67,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 86400;
-
 export default function StatesIndexPage() {
   const allStates = getAllStates();
   const prohibitionStates = allStates.filter((s) => s.regime === 'prohibition');

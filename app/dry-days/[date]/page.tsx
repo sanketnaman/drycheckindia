@@ -28,13 +28,7 @@ import {
   HelpCircle as QuestionIcon,
 } from 'lucide-react';
 
-export const revalidate = 1800;
-
-export async function generateStaticParams() {
-  const entries = await getPublicEntries();
-  const uniqueSlugs = Array.from(new Set(entries.map((e) => dateToSlug(e.date))));
-  return uniqueSlugs.map((date) => ({ date }));
-}
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{

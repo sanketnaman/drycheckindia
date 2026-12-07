@@ -1,8 +1,6 @@
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
-import kvIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/kv-incremental-cache';
-import memoryQueue from '@opennextjs/cloudflare/overrides/queue/memory-queue';
+import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
 
 export default defineCloudflareConfig({
-  incrementalCache: kvIncrementalCache,
-  queue: memoryQueue,
+  incrementalCache: staticAssetsIncrementalCache,
 });

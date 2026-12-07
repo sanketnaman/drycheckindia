@@ -64,11 +64,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 
-export const revalidate = 1800;
-
-export function generateStaticParams() {
-  return getAllStates().map((state) => ({ 'state-slug': state.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{

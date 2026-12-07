@@ -10,8 +10,8 @@ import { getPublishedGuides, isPastEventGuide } from '@/lib/guides';
 
 const SITE_URL = 'https://drycheck.in';
 
-// Revalidate hourly so /dry-days/<date> routes appear after new entries are published
-export const revalidate = 3600;
+// Render dynamically so /dry-days/<date> indexability and past-event guides stay accurate without KV writes
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

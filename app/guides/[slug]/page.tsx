@@ -32,8 +32,6 @@ interface Props {
 
 const SITE_URL = 'https://drycheck.in';
 
-export const revalidate = 3600;
-
 export async function generateStaticParams() {
   const guides = getPublishedGuides();
   return guides.map((g) => ({
